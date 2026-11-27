@@ -1,25 +1,41 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
-import type {Avatar} from '../types';
+import type {Avatar, Catalog} from '../types';
 import {useLibrary} from '../lib/data';
-import {thumbUrl, loadAnimation, formatBytes} from '../lib/pcloud';
+import {thumbUrl, loadAnimation, formatBytes, avatarDownloadUrl} from '../lib/pcloud';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Icon} from './Icon';
 
 type Status = 'loading' | 'loaded' | 'failed';
 
+/** Pack covers saved on the website itself (public/covers, made by scripts/build-covers.py). */
+const coverSets = new WeakMap<Catalog, Set<string>>();
+function covers(catalog: Catalog) {
+  let set = coverSets.get(catalog);
+  if (!set) {
+    set = new Set(catalog.packs.flatMap(p => p.preview.map(a => a.id)));
+    coverSets.set(catalog, set);
+  }
+  return set;
+}
+export const COVER_SIZE = 240;
+
 /**
  * Square pCloud thumbnail with a shimmer placeholder. A failed preview retries once by itself and
  * again when the connection returns; `retry` adds a button where the thumbnail is not inside a link.
+ * Pack covers come from the website; if one is missing, pCloud's thumbnail takes its place.
  */
 export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false}: {avatar: Pick<Avatar, 'id' | 'name'>; eager?: boolean; size?: number; alt?: string; retry?: boolean}) {
-  const {config} = useLibrary();
+  const {config, catalog} = useLibrary();
   const img = useRef<HTMLImageElement>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [local, setLocal] = useState(true);
+  const cover = local && size <= COVER_SIZE && covers(catalog).has(avatar.id);
 
   useEffect(() => {
     setAttempt(0);
+    setLocal(true);
     setStatus(img.current?.complete && img.current.naturalWidth ? 'loaded' : 'loading');
   }, [avatar.id, size]);
 
@@ -37,7 +53,7 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
     };
   }, [status, attempt]);
 
-  const src = thumbUrl(config, avatar, size) + (attempt ? `&retry=${attempt}` : '');
+  const src = cover ? `/covers/${avatar.id}.webp` : thumbUrl(config, avatar, size) + (attempt ? `&retry=${attempt}` : '');
   return (
     <div className={`thumbnail is-${status}`}>
       {status === 'failed' ? (
@@ -61,7 +77,7 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
           decoding="async"
           draggable={false}
           onLoad={() => setStatus('loaded')}
-          onError={() => setStatus('failed')}
+          onError={() => (cover ? setLocal(false) : setStatus('failed'))}
         />
       )}
     </div>
@@ -79,6 +95,19 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    setError('');
+    try {
+      location.assign(await avatarDownloadUrl(config, avatar));
+    } catch {
+      setError('The picture could not be downloaded. Try again or open the library on pCloud.');
+    } finally {
+      setTimeout(() => setSaving(false), 1500);
+    }
+  }
 
   const stop = useCallback(() => {
     abort.current?.abort();
@@ -204,6 +233,11 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
             onClick={() => (inPreview ? profiles.remove(avatar.id) : profiles.add({id: avatar.id, name: avatar.name, pack: packId}))}
           >
             <Icon name={inPreview ? 'check' : 'plus'} size={18} /> {inPreview ? 'In Who’s Watching' : 'Try in Who’s Watching'}
+          </button>
+        ) : null}
+        {config.downloadsEnabled ? (
+          <button className="button ghost" disabled={saving} onClick={save}>
+            <Icon name="download" size={18} /> {saving ? 'Starting download…' : 'Download picture'}
           </button>
         ) : null}
         <a className="button ghost" href={config.shareUrl} target="_blank" rel="noopener noreferrer">

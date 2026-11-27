@@ -5,7 +5,7 @@ import {createReadStream, existsSync, readFileSync, statSync} from 'node:fs';
 import {resolve, extname, sep} from 'node:path';
 
 const root = resolve('dist');
-const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.webmanifest': 'application/manifest+json'};
+const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.webmanifest': 'application/manifest+json'};
 
 // The same headers the static host sends, read from dist/_headers.
 const security = {};
@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
     status = 404;
     if (!isFile(file)) { res.writeHead(503); res.end('Build unavailable. Run npm run build.'); return; }
   }
-  res.writeHead(status, {'Content-Type': types[extname(file)] || 'application/octet-stream', 'Content-Length': statSync(file).size, 'Cache-Control': clean.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache', ...security});
+  res.writeHead(status, {'Content-Type': types[extname(file)] || 'application/octet-stream', 'Content-Length': statSync(file).size, 'Cache-Control': clean.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : clean.startsWith('/covers/') ? 'public, max-age=2592000' : 'no-cache', ...security});
   if (req.method === 'HEAD') { res.end(); return; }
   createReadStream(file).pipe(res);
 });

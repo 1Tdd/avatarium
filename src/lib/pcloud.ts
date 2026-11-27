@@ -46,14 +46,24 @@ export function selectionZip(c: Config, packs: Pack[]) {
  */
 export async function libraryArchiveUrl(c: Config) {
   if (!c.libraryArchive || !/^[A-Za-z0-9]+$/.test(c.libraryArchive)) throw Error('No ready-made archive.');
-  const response = await fetch(`${c.apiOrigin}/getpublinkdownload?code=${c.libraryArchive}&forcedownload=1`, {
+  return directLink(`${c.apiOrigin}/getpublinkdownload?code=${c.libraryArchive}&forcedownload=1`);
+}
+
+/** Address that saves one original picture, under its own file name. */
+export function avatarDownloadUrl(c: Config, a: Pick<Avatar, 'id'>) {
+  return directLink(apiUrl(c, 'getpublinkdownload', {fileid: a.id, forcedownload: 1}));
+}
+
+/** Asks pCloud for a short-lived direct download address and checks that it points to pCloud. */
+async function directLink(request: string) {
+  const response = await fetch(request, {
     // pCloud refuses this call when it carries the address of another website.
     referrerPolicy: 'no-referrer',
     signal: AbortSignal.timeout(15000),
   });
   const data = await response.json();
   const host = Array.isArray(data.hosts) ? data.hosts[0] : '';
-  if (data.result !== 0 || !/^[a-z0-9.-]+\.pcloud\.com$/i.test(host) || typeof data.path !== 'string' || !data.path.startsWith('/')) throw Error('pCloud could not provide the archive.');
+  if (data.result !== 0 || !/^[a-z0-9.-]+\.pcloud\.com$/i.test(host) || typeof data.path !== 'string' || !data.path.startsWith('/')) throw Error('pCloud could not provide the file.');
   return `https://${host}${data.path}`;
 }
 

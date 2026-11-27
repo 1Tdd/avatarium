@@ -35,7 +35,20 @@ const template = read('index.html');
 const image = escape(`${base}/og-image.png?v=${catalog.packCount}-${catalog.imageCount}`);
 const shared = `<meta property="og:site_name" content="Avatarium"/><meta property="og:image" content="${image}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Avatarium"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${image}"/>`;
 
-function page(path, meta) {
+// Structured data for search engines; "<" is escaped so the JSON can never close its script tag.
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...data}).replace(/</g, '\\u003c')}</script>`;
+
+/** "Peter Griffin, Stewie, Brian": the first distinct names that fit in about 70 characters. */
+function someNames(names) {
+  const picked = [];
+  for (const name of new Set(names)) {
+    if ([...picked, name].join(', ').length > 70) break;
+    picked.push(name);
+  }
+  return picked;
+}
+
+function page(path, meta, extra = {}) {
   let out = template;
   if (meta) {
     const title = escape(`${meta[0]} — Avatarium`);
@@ -48,21 +61,45 @@ function page(path, meta) {
   }
   const url = escape(base + path);
   const robots = UNLISTED.includes(path) ? '<meta name="robots" content="noindex"/>' : '';
-  return out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${shared}</head>`);
+  out = out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${shared}${extra.head ?? ''}</head>`);
+  return extra.body ? out.replace('<div id="root"></div>', `<div id="root"></div><noscript>${extra.body}</noscript>`) : out;
 }
 
 const listed = [];
 for (const [path, meta] of Object.entries(PAGES)) {
-  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path, meta));
+  const head = path === '/' ? jsonLd({'@type': 'WebSite', name: 'Avatarium', url: base + '/', description: `${catalog.packCount} avatar packs for your Jellyfin app.`}) : '';
+  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path, meta, {head}));
   if (!UNLISTED.includes(path)) listed.push(path);
 }
+const lastmod = {};
 for (const p of catalog.packs) {
   const path = `/packs/${p.id}`;
-  write(`packs/${p.id}.html`, page(path, [p.title, `${p.count} ${p.count === 1 ? 'avatar' : 'avatars'} from ${p.title} (${p.platform}) for your Jellyfin profiles. Preview the pack and download it from pCloud.`]));
+  const url = base + path;
+  const names = [...new Set(JSON.parse(read(`data/packs/${p.id}.json`)).images.filter(a => !a.provisional).map(a => a.name))];
+  const some = someNames(names);
+  const sample = some.length ? `: ${some.join(', ')}${names.length > some.length ? ' and more' : ''}` : '';
+  const amount = `${p.count} ${p.count === 1 ? 'avatar' : 'avatars'}`;
+  const description = `${amount} from ${p.title} (${p.platform}) for your Jellyfin profiles${sample}. Preview the pack and download it from pCloud.`;
+  const platformUrl = `${base}/packs?platform=${encodeURIComponent(p.platform)}`;
+  const head = jsonLd({
+    '@graph': [
+      {'@type': 'BreadcrumbList', itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'Explore', item: `${base}/packs`},
+        {'@type': 'ListItem', position: 2, name: p.platform, item: platformUrl},
+        {'@type': 'ListItem', position: 3, name: p.title, item: url},
+      ]},
+      {'@type': 'CollectionPage', name: p.title, description, url, ...(p.preview[0] ? {image: `${base}/covers/${p.preview[0].id}.webp`} : {}), isPartOf: {'@type': 'WebSite', name: 'Avatarium', url: base + '/'}},
+    ],
+  });
+  // Read by search engines and browsers without JavaScript; the app takes over for everyone else.
+  const list = names.length ? `<h2>Characters</h2><ul>${names.map(n => `<li>${escape(n)}</li>`).join('')}</ul>` : '';
+  const body = `<main class="page"><p class="eyebrow"><a href="${escape(platformUrl)}">${escape(p.platform)}</a> · ${escape(p.universe)}</p><h1>${escape(p.title)}</h1><p class="page-intro">${escape(amount)} for your Jellyfin profiles.</p>${list}<p><a href="${escape(base)}/packs">Explore all ${catalog.packCount} packs</a></p></main>`;
+  write(`packs/${p.id}.html`, page(path, [p.title, description], {head, body}));
   listed.push(path);
+  lastmod[path] = p.added;
 }
 
 write('404.html', template.replace(/<title>[^<]*<\/title>/, '<title>Page not found — Avatarium</title>').replace('</head>', `<meta name="robots" content="noindex"/>${shared}</head>`));
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `<url><loc>${escape(base + p)}</loc></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `<url><loc>${escape(base + p)}</loc>${lastmod[p] ? `<lastmod>${lastmod[p]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 console.log(`Prerendered ${listed.length + UNLISTED.length} pages for ${base}`);
