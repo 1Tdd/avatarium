@@ -1,0 +1,50 @@
+# Every Monday, checks that the website, the shared pCloud folder, the complete ZIP, thumbnails and
+# downloads still work. If something is broken or needs a look, it opens an issue (or adds the new
+# report to the one already open); when everything works again, it closes that issue.
+name: Weekly check
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  TITLE: 'Weekly check: something needs attention'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: check
+        run: node scripts/health-check.mjs
+        env:
+          REPORT: report.md
+      - name: Open or update the issue
+        if: always() && steps.check.outputs.problems == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi
+      - name: Close the issue when everything works again
+        if: steps.check.outputs.problems == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "The latest check found everything working."
+          fi
