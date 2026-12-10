@@ -72,11 +72,11 @@ summary=dict(version=TODAY.strftime('%Y.%m.%d'),auditedAt=TODAY.isoformat(),pack
 (out/'catalog.json').write_text(json.dumps(summary,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 (out/'search.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 (ROOT/'audit/english-label-review.json').write_text(json.dumps(translation_review,ensure_ascii=False,indent=2),encoding='utf8')
-config=dict(shareCode='kZKKkV7ZVz5DoM2iQT0H8FcDgRrkUFXp8boV',shareUrl='https://e.pcloud.link/publink/show?code=kZKKkV7ZVz5DoM2iQT0H8FcDgRrkUFXp8boV',apiOrigin='https://eapi.pcloud.com',downloadsEnabled=True,previewsEnabled=True,previewLimitBytes=16*1024*1024,siteUrl='',contactEmail='',contactUrl='',downloadAudit=None)
+config=dict(shareCode='kZKKkV7ZVz5DoM2iQT0H8FcDgRrkUFXp8boV',shareUrl='https://e.pcloud.link/publink/show?code=kZKKkV7ZVz5DoM2iQT0H8FcDgRrkUFXp8boV',apiOrigin='https://eapi.pcloud.com',downloadsEnabled=True,previewsEnabled=True,previewLimitBytes=16*1024*1024,siteUrl='',contactEmail='',contactUrl='',torboxReferralUrl='',downloadAudit=None)
 previous=ROOT/'public/site-config.json'
 if previous.exists():
  for k,v in json.loads(previous.read_text('utf8')).items():
-  if k in ('siteUrl','contactEmail','contactUrl','libraryArchive') and v:config[k]=v
+  if k in ('siteUrl','contactEmail','contactUrl','torboxReferralUrl','libraryArchive') and v:config[k]=v
 import runpy;runpy.run_path(str(ROOT/'scripts/sync-counts.py'))
 audit=ROOT/'audit/pcloud-download-audit.json'
 if audit.exists():config['downloadAudit']=json.loads(audit.read_text('utf8'))

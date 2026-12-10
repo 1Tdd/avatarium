@@ -21,3 +21,15 @@ export function LogoMark({size = 34}: {size?: number}) {
     </svg>
   );
 }
+
+/** Official TorBox cube symbol from torbox.app/brand-kit/torbox-symbol.svg. */
+export function TorBoxMark({size = 20, className = ''}: {size?: number; className?: string}) {
+  return (
+    <svg className={className} viewBox="0 0 765.5 883.92" width={size} height={size} aria-hidden="true">
+      <polygon fill="#00444D" points="382.74,441.95 382.74,883.92 0,662.93 0,220.97" />
+      <polygon fill="#34BA90" points="765.5,220.97 765.5,662.93 382.74,883.92 382.74,441.95 505.62,371.01 589.46,322.62" />
+      <polygon fill="#52A153" points="765.5,220.97 382.74,441.95 0,220.97 382.74,0" />
+      <polygon fill="#FFFFFF" points="675.79,431.32 591.41,749.04 585.15,543.8 472.46,607.35 505.62,371.01 589.46,322.62 564.56,491.17" />
+    </svg>
+  );
+}

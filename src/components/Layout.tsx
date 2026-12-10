@@ -1,16 +1,20 @@
 import {useEffect, useState} from 'react';
 import {Link, NavLink, Outlet, useLocation} from 'react-router-dom';
 import {useCloud} from './CloudDialog';
+import {useLibrary} from '../lib/data';
 import {useSelection} from '../lib/selection';
+import {torboxReferralUrl} from '../lib/text';
 import {Icon} from './Icon';
-import {LogoMark} from './Logo';
+import {LogoMark, TorBoxMark} from './Logo';
 
 export function Layout() {
   const [menu, setMenu] = useState(false);
   const location = useLocation();
+  const {config} = useLibrary();
   const cloud = useCloud();
   const selection = useSelection();
   const count = selection.ids.length;
+  const referralUrl = torboxReferralUrl(config.torboxReferralUrl);
 
   useEffect(() => {
     if (!menu) return;
@@ -68,7 +72,7 @@ export function Layout() {
               <LogoMark />
               <strong>AVATARIUM</strong>
             </Link>
-            <p>An unofficial community project. Not affiliated with Jellyfin, pCloud or the owners of the characters. All artwork and trademarks belong to their respective owners.</p>
+            <p>An unofficial community project. Not affiliated with Jellyfin, pCloud{referralUrl ? ', TorBox' : ''} or the owners of the characters. All artwork and trademarks belong to their respective owners.</p>
           </div>
           <nav aria-label="Library">
             <h2>Library</h2>
@@ -84,6 +88,11 @@ export function Layout() {
             <Link to="/help">Troubleshooting &amp; FAQ</Link>
             <Link to="/request">Request a pack</Link>
             <Link to="/about">About this library</Link>
+            {referralUrl ? (
+              <a href={referralUrl} target="_blank" rel="noopener noreferrer">
+                <TorBoxMark size={16} /> Support via TorBox <Icon name="external" size={14} />
+              </a>
+            ) : null}
           </nav>
         </div>
       </footer>

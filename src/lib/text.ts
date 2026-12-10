@@ -27,3 +27,14 @@ export function fillCounts(text: string, catalog: Catalog) {
   };
   return text.replace(/\{(\w+)\}/g, (all, key: string) => values[key] ?? all);
 }
+
+/** Returns the configured TorBox referral link only when it is a valid HTTPS torbox.app URL. */
+export function torboxReferralUrl(url?: string) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && (parsed.hostname === 'torbox.app' || parsed.hostname.endsWith('.torbox.app')) ? parsed.href : '';
+  } catch {
+    return '';
+  }
+}

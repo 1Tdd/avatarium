@@ -3,5 +3,5 @@ export interface Pack {id:string;title:string;folder:string;folderId:number;adde
 export interface PackDetail extends Pack {images:Avatar[]}
 export interface Catalog {version:string;auditedAt:string;packCount:number;imageCount:number;animatedCount:number;imageBytes:number;rootFolderId:number;globalManifestId:number;globalManifestBytes:number;packs:Pack[]}
 export interface DownloadAudit {bytes:number;entries:number;crc:string;filename:string}
-export interface Config {shareCode:string;shareUrl:string;apiOrigin:string;downloadsEnabled:boolean;previewsEnabled:boolean;previewLimitBytes:number;siteUrl:string;libraryArchive?:string;contactEmail?:string;contactUrl?:string;downloadAudit:null|{manifests?:DownloadAudit;library?:DownloadAudit}}
+export interface Config {shareCode:string;shareUrl:string;apiOrigin:string;downloadsEnabled:boolean;previewsEnabled:boolean;previewLimitBytes:number;siteUrl:string;libraryArchive?:string;contactEmail?:string;contactUrl?:string;torboxReferralUrl?:string;downloadAudit:null|{manifests?:DownloadAudit;library?:DownloadAudit}}
 export interface SearchEntry {pack:string;id:string;name:string;original:string;animated:boolean}
