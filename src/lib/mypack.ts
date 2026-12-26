@@ -8,7 +8,7 @@ export interface PickedAvatar {
   pack: string;
 }
 
-interface MyPack {
+export interface MyPack {
   title: string;
   avatars: PickedAvatar[];
 }
@@ -76,6 +76,7 @@ export const myPack = {
     else myPack.addMany([x]);
   },
   rename: (title: string) => write({...read(), title: title.slice(0, 40)}),
+  restore: (pack: MyPack) => write(pack),
   clear: () => write({title: DEFAULT_PACK_NAME, avatars: []}),
 };
 

@@ -8,7 +8,8 @@ import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
 import {LibraryButton} from '../components/DownloadButton';
 import {MyPack} from '../components/MyPack';
-import {useMyPack} from '../lib/mypack';
+import {myPack, useMyPack} from '../lib/mypack';
+import {focusNext} from '../lib/focus';
 
 const LIST_PREVIEW = 30;
 
@@ -22,6 +23,20 @@ export default function Selection() {
   const [expanded, setExpanded] = useState(false);
   const [shareNote, setShareNote] = useState('');
   const [params, setParams] = useSearchParams();
+  // Emptying a list is one click, so it can be taken back until the page is left.
+  const [undo, setUndo] = useState<{text: string; restore: () => void} | null>(null);
+  const undoNotice = undo ? (
+    <div className="notice undo-notice" role="status">
+      <p>{undo.text}</p>
+      <button className="button ghost small" onClick={() => { undo.restore(); setUndo(null); }}>Undo</button>
+    </div>
+  ) : null;
+  function clearPacks(text: string) {
+    const before = packs.map(p => p.id);
+    setUndo({text, restore: () => { clear(); addMany(before); }});
+    clear();
+  }
+  const singlesPack = <MyPack onEmptied={before => setUndo({text: `My Pack is empty: ${avatarCount(before.avatars.length)} removed.`, restore: () => myPack.restore(before)})} />;
 
   // A shared link never replaces the visitor's own selection without asking.
   const sharedIds = params.get('s') ? decodeSelection(catalog, params.get('s')!) : [];
@@ -42,7 +57,7 @@ export default function Selection() {
       )}
       <div className="actions">
         {sharedNew.length ? <button className="button small" onClick={() => { addMany(sharedNew); dismiss(); }}><Icon name="plus" size={16} /> Add {sharedNew.length === 1 ? 'it' : sharedNew.length === sharedIds.length ? 'them' : `the ${sharedNew.length} new`}</button> : null}
-        {sharedNew.length && packs.length ? <button className="button ghost small" onClick={() => { clear(); addMany(sharedIds); dismiss(); }}>Replace mine</button> : null}
+        {sharedNew.length && packs.length ? <button className="button ghost small" onClick={() => { clearPacks('Your selection was replaced with the shared one.'); addMany(sharedIds); dismiss(); }}>Replace mine</button> : null}
         <button className="text-link" onClick={dismiss}>Dismiss</button>
       </div>
     </div>
@@ -95,7 +110,8 @@ export default function Selection() {
           {shared}
           <p className="page-intro">Only the avatars you picked, in one ZIP that is ready for your Jellyfin app. You can add whole packs too: press the <Icon className="in-text" name="plus" size={18} /> on any pack.</p>
         </header>
-        <MyPack />
+        {undoNotice}
+        {singlesPack}
         <div className="actions after-grid">
           <Link className="button ghost" to="/packs">Explore packs <Icon name="arrow" size={18} /></Link>
         </div>
@@ -111,8 +127,9 @@ export default function Selection() {
           <p className="eyebrow">My selection</p>
           <h1>Nothing here yet.</h1>
           {shared}
-          <p className="page-intro">Tap the <Icon name="plus" size={18} /> on any pack, or on single avatars inside a pack, to collect them here. Then download everything ready for your Jellyfin app. Want it all? Add the whole library in one go.</p>
+          <p className="page-intro">Tap the <Icon className="in-text" name="plus" size={18} /> on any pack, or on single avatars inside a pack, to collect them here. Then download everything ready for your Jellyfin app. Want it all? Add the whole library in one go.</p>
         </header>
+        {undoNotice}
         <div className="actions">
           <Link className="button large" to="/packs">Explore packs <Icon name="arrow" /></Link>
           <button className="button ghost large" onClick={addEverything}><Icon name="plus" /> Add all {catalog.packCount} packs</button>
@@ -136,7 +153,8 @@ export default function Selection() {
       </header>
 
       {shared}
-      {singles ? <MyPack /> : null}
+      {undoNotice}
+      {singles ? singlesPack : null}
       {singles ? <header className="section-head packs-head"><h2>Whole packs</h2></header> : null}
       <div className="selection-layout">
         <div>
@@ -150,7 +168,7 @@ export default function Selection() {
                   <h3><Link to={`/packs/${p.id}`}>{p.title}</Link></h3>
                   <p className="pack-meta">{p.platform} · {avatarCount(p.count)} · {formatBytes(p.bytes)}</p>
                 </div>
-                <button className="icon-button" onClick={() => remove(p.id)} aria-label={`Remove ${p.title}`}>
+                <button className="icon-button" onClick={e => { focusNext(e.currentTarget); remove(p.id); }} aria-label={`Remove ${p.title}`}>
                   <Icon name="close" size={18} />
                 </button>
               </li>
@@ -208,7 +226,7 @@ export default function Selection() {
           {shareNote ? <p className="small muted share-note" role="status">{shareNote}</p> : null}
           {!all ? <button className="text-link" onClick={addEverything}><Icon name="plus" size={16} /> Add all {catalog.packCount} packs</button> : null}
           <Link className="text-link" to={all ? '/guide?path=manual&step=3' : '/guide?path=selected&step=3'}>{all ? 'Manual-upload guide' : 'Selected-packs guide'} <Icon name="arrow" size={18} /></Link>
-          <button className="text-link danger" onClick={clear}><Icon name="trash" size={16} /> Clear selection</button>
+          <button className="text-link danger" onClick={() => clearPacks(`Your selection is empty: ${packs.length} ${packs.length === 1 ? 'pack' : 'packs'} removed.`)}><Icon name="trash" size={16} /> Clear selection</button>
         </aside>
       </div>
       <p className="small muted">Your selection is stored only in this browser.</p>

@@ -2,8 +2,9 @@ import {useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import {useLibrary, useArchiveBytes} from '../lib/data';
 import {useSelection} from '../lib/selection';
+import {useMyPack} from '../lib/mypack';
 import {useCloud} from '../components/CloudDialog';
-import {manifestsZip, formatBytes, formatCount} from '../lib/pcloud';
+import {manifestsZip, formatBytes, formatCount, avatarCount} from '../lib/pcloud';
 import {Icon} from '../components/Icon';
 import {librarySpace} from '../lib/text';
 import {ManifestButton, LibraryButton} from '../components/DownloadButton';
@@ -11,6 +12,8 @@ import {ManifestButton, LibraryButton} from '../components/DownloadButton';
 export default function Downloads() {
   const {catalog, config} = useLibrary();
   const selection = useSelection();
+  const singles = useMyPack().avatars.length;
+  const chosen = [selection.ids.length ? `${selection.ids.length} ${selection.ids.length === 1 ? 'pack' : 'packs'} selected` : '', singles ? `${avatarCount(singles)} in My Pack` : ''].filter(Boolean).join(', ');
   const cloud = useCloud();
   const audit = config.downloadAudit;
   const archiveBytes = useArchiveBytes();
@@ -56,12 +59,12 @@ export default function Downloads() {
         <article className="route-card">
           <Icon name="stack" size={30} />
           <h2>Only what you want</h2>
-          <p>Collect packs while you browse, then download them together — folders and manifests already in place.</p>
+          <p>Collect packs or single avatars while you browse, then download them together — folders and manifests already in place.</p>
           <ul>
-            <li>{selection.ids.length ? `${selection.ids.length} ${selection.ids.length === 1 ? 'pack' : 'packs'} selected` : 'Nothing selected yet'}</li>
+            <li>{chosen || 'Nothing selected yet'}</li>
             <li>Smallest download, quickest setup</li>
           </ul>
-          <Link className="button ghost block" to={selection.ids.length ? '/selection' : '/packs'}>{selection.ids.length ? 'Open my selection' : 'Choose packs'} <Icon name="arrow" size={16} /></Link>
+          <Link className="button ghost block" to={chosen ? '/selection' : '/packs'}>{chosen ? 'Open my selection' : 'Choose packs'} <Icon name="arrow" size={16} /></Link>
         </article>
       </div>
 

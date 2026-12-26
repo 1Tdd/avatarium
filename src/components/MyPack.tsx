@@ -3,6 +3,8 @@ import {Link} from 'react-router-dom';
 import type {Avatar, PackDetail} from '../types';
 import {loadJson, useLibrary} from '../lib/data';
 import {myPack, useMyPack, MAX_PACK_BYTES, MAX_PICKS} from '../lib/mypack';
+import type {MyPack as Saved} from '../lib/mypack';
+import {focusNext} from '../lib/focus';
 import {BATCH_BYTES, DEFAULT_PACK_NAME, folderName} from '../lib/packfiles';
 import {fetchPictures, formatBytes, formatCount, saveBlob} from '../lib/pcloud';
 import {Thumbnail} from './Media';
@@ -13,7 +15,7 @@ const LIST_PREVIEW = 24;
 type Work = {state: 'idle'} | {state: 'busy'; bytes: number} | {state: 'done'; file: string} | {state: 'failed'; message: string};
 
 /** The visitor's own pack: single avatars from any pack, saved as one ZIP that is built in the browser. */
-export function MyPack() {
+export function MyPack({onEmptied}: {onEmptied: (before: Saved) => void}) {
   const {catalog, config} = useLibrary();
   const {title, avatars} = useMyPack();
   const [details, setDetails] = useState<Map<string, Avatar> | null>(null);
@@ -102,7 +104,7 @@ export function MyPack() {
                     <Link className="avatar-button" to={`/packs/${x.pack}?avatar=${x.id}`} aria-label={`${details?.get(x.id)?.name ?? x.name}, from ${packs.get(x.pack) ?? 'the library'}`}>
                       <Thumbnail avatar={x} size={240} alt="" />
                     </Link>
-                    <button className="pick-chip is-remove" disabled={busy} onClick={() => myPack.remove([x.id])} aria-label={`Remove ${x.name} from My Pack`} title="Remove">
+                    <button className="pick-chip is-remove" disabled={busy} onClick={e => { focusNext(e.currentTarget); myPack.remove([x.id]); }} aria-label={`Remove ${x.name} from My Pack`} title="Remove">
                       <Icon name="close" size={15} />
                     </button>
                   </div>
@@ -145,7 +147,7 @@ export function MyPack() {
           {work.state === 'failed' ? <p className="small error-text" role="alert">{work.message}</p> : null}
           {work.state === 'idle' ? <p className="small muted">The ZIP is put together in your browser, with its own manifest, ready for your Jellyfin app.{avatars.length >= MAX_PICKS ? ` It holds up to ${MAX_PICKS} avatars.` : ''}</p> : null}
           <Link className="text-link" to="/guide?path=selected&step=3">How to add it <Icon name="arrow" size={18} /></Link>
-          <button className="text-link danger" disabled={busy} onClick={() => { setGone(0); myPack.clear(); }}><Icon name="trash" size={16} /> Empty My Pack</button>
+          <button className="text-link danger" disabled={busy} onClick={() => { setGone(0); onEmptied({title, avatars}); myPack.clear(); }}><Icon name="trash" size={16} /> Empty My Pack</button>
         </aside>
       </div>
     </section>
