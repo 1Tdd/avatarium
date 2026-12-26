@@ -4,6 +4,7 @@ import {useCloud} from './CloudDialog';
 import {useLibrary} from '../lib/data';
 import {useSelection} from '../lib/selection';
 import {useMyPack} from '../lib/mypack';
+import {useScrollMemory} from '../lib/scroll';
 import {torboxReferralUrl} from '../lib/text';
 import {Icon} from './Icon';
 import {PickBar} from './PickButton';
@@ -18,6 +19,7 @@ export function Layout() {
   const singles = useMyPack().avatars.length;
   const count = selection.ids.length + singles;
   const referralUrl = torboxReferralUrl(config.torboxReferralUrl);
+  useScrollMemory();
 
   useEffect(() => {
     if (!menu) return;
@@ -32,7 +34,6 @@ export function Layout() {
 
   useEffect(() => {
     setMenu(false);
-    window.scrollTo({top: 0, behavior: 'instant'});
     if (location.key !== 'default') document.querySelector<HTMLElement>('#main')?.focus({preventScroll: true});
   }, [location.pathname]);
 

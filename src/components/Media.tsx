@@ -144,6 +144,19 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
     };
   }, [stop]);
 
+  // The back button or gesture closes the preview instead of leaving the page.
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    history.pushState({...history.state, lightbox: true}, '');
+    const onBack = () => close.current();
+    addEventListener('popstate', onBack);
+    return () => {
+      removeEventListener('popstate', onBack);
+      if (history.state?.lightbox) history.back();
+    };
+  }, []);
+
   // Moving to another avatar always stops the current animation.
   useEffect(() => {
     stop();
@@ -265,8 +278,8 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
       {link === 'shown' ? <p className="small share-note center">{address}</p> : null}
       {avatar.animated && !url && !error ? <p className="small muted center">Plays only on request and downloads {formatBytes(avatar.bytes)}.</p> : null}
       {error ? <p role="alert" className="error-text center">{error}</p> : null}
-      {packId && inPreview ? <p className="small center"><Link className="text-link" to="/preview">See your Who’s Watching preview <Icon name="arrow" size={16} /></Link></p> : null}
-      {packId ? <p className="small center lightbox-report"><Link className="muted" to={`/request?type=name&name=${encodeURIComponent(`${packTitle}, ${avatar.name}`)}`}>Wrong name or picture?</Link></p> : null}
+      {packId && inPreview ? <p className="small center"><Link className="text-link" to="/preview" replace>See your Who’s Watching preview <Icon name="arrow" size={16} /></Link></p> : null}
+      {packId ? <p className="small center lightbox-report"><Link className="muted" replace to={`/request?type=name&name=${encodeURIComponent(`${packTitle}, ${avatar.name}`)}`}>Wrong name or picture?</Link></p> : null}
     </dialog>
   );
 }
