@@ -224,12 +224,12 @@ export function fetchZip(url: string, limit: number, signal: AbortSignal, report
       throw Error('pCloud could not provide the ZIP.');
     }
     const total = Number(response.headers.get('content-length')) || 0;
+    report(0, total);
     if (total > limit) {
       void response.body.cancel();
       return null;
     }
     alive();
-    report(0, total);
     const reader = response.body.getReader();
     // Finished pieces become Blobs, which the browser may keep on disk instead of in memory.
     const pieces: Blob[] = [];

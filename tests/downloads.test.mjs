@@ -77,6 +77,7 @@ test('very large files go to the browser, sooner on phones', async () => {
     downloads.start(zip('Big.zip'));
     assert.equal((await settled('Big.zip')).state, state, `${length} bytes`);
     assert.equal(page.opened.length, state === 'handed' ? 1 : 0);
+    assert.equal(job('Big.zip').total, length, 'the size is shown in both cases');
   }
 });
 
