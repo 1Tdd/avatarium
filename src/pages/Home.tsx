@@ -17,6 +17,9 @@ function shuffled<T>(list: T[]) {
   return copy;
 }
 
+// Kept for the visit: going back to this page shows the same packs, not a new draw.
+let drawn: Pack[] = [];
+
 const WALL_COLUMNS = 4;
 const WALL_ROWS = 6;
 
@@ -43,8 +46,8 @@ export default function Home() {
     return [...groups.values()].sort((a, b) => b.packs.length - a.packs.length || b.avatars - a.avatars);
   }, [catalog]);
 
-  const [seed, setSeed] = useState(0);
-  const picks = useMemo(() => shuffled(catalog.packs.filter(p => p.preview.length >= 3)).slice(0, 8), [catalog, seed]);
+  const draw = () => (drawn = shuffled(catalog.packs.filter(p => p.preview.length >= 3)).slice(0, 8));
+  const [picks, setPicks] = useState(() => (drawn.length ? drawn : draw()));
   // Packs saved after the first upload, newest first, taking turns between platforms so one big batch does not fill the row.
   const recent = useMemo(() => {
     const first = catalog.packs.reduce((d, p) => (p.added < d ? p.added : d), catalog.packs[0]?.added ?? '');
@@ -95,14 +98,16 @@ export default function Home() {
             <div><dt>Platforms</dt><dd>{platforms.length}</dd></div>
           </dl>
         </div>
-        <div className="avatar-wall" aria-hidden="true">
-          {wall.map((column, c) => (
-            <div className={'wall-column' + (c % 2 ? ' reverse' : '')} key={c} style={{animationDuration: `${46 + c * 9}s`}}>
-              {[...column, ...column].map((a, i) => (
-                <Thumbnail key={`${a.id}-${i}`} avatar={a} size={240} eager alt="" />
-              ))}
-            </div>
-          ))}
+        <div className="wall-frame">
+          <div className="avatar-wall" aria-hidden="true">
+            {wall.map((column, c) => (
+              <div className={'wall-column' + (c % 2 ? ' reverse' : '')} key={c} style={{animationDuration: `${46 + c * 9}s`}}>
+                {[...column, ...column].map((a, i) => (
+                  <Thumbnail key={`${a.id}-${i}`} avatar={a} size={240} eager alt="" />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -124,7 +129,7 @@ export default function Home() {
               </div>
               <div>
                 <h3>{g.name}</h3>
-                <p>{g.packs.length} {g.packs.length === 1 ? 'pack' : 'packs'} · {avatarCount(g.avatars)}</p>
+                <p><span>{g.packs.length} {g.packs.length === 1 ? 'pack' : 'packs'} ·</span> <span>{avatarCount(g.avatars)}</span></p>
               </div>
               <Icon name="arrow" size={18} />
             </Link>
@@ -156,7 +161,7 @@ export default function Home() {
             <p className="eyebrow">Discover</p>
             <h2>Packs picked at random</h2>
           </div>
-          <button className="button ghost" onClick={() => setSeed(x => x + 1)}>
+          <button className="button ghost" onClick={() => setPicks(draw())}>
             <Icon name="shuffle" size={18} /> Shuffle
           </button>
         </header>
@@ -167,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="callout">
+      <section className="callout in-column">
         <div>
           <h2>See them on Who’s Watching first.</h2>
           <p>Pick up to five avatars and preview them as profiles on your Jellyfin app’s start screen, before you download a single file.</p>
@@ -180,7 +185,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section spotlight">
+      <section className="section spotlight in-column">
         <div>
           <p className="eyebrow">In motion</p>
           <h2>{formatCount(catalog.animatedCount)} avatars that move.</h2>

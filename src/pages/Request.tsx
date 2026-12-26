@@ -29,6 +29,9 @@ export default function Request() {
     document.title = 'Request a Pack — Avatarium';
   }, []);
 
+  // A changed request has to be copied again.
+  useEffect(() => setCopied(''), [kind, name, platform, link, details]);
+
   const platforms = useMemo(() => [...new Set(catalog.packs.map(p => p.platform))].filter(x => x !== 'Other').sort(), [catalog]);
   const titles = useMemo(() => buildIndex(catalog.packs, []), [catalog]);
   const similar = useMemo(() => {
@@ -146,7 +149,7 @@ export default function Request() {
             </a>
           ) : null}
           <button className={'button block' + (github || email ? ' ghost' : '')} disabled={!ready} onClick={copy}>
-            <Icon name="check" size={18} /> Copy the text
+            <Icon name={copied.startsWith('Copied') ? 'check' : 'copy'} size={18} /> Copy the text
           </button>
           {copied ? <p className="small muted" role="status">{copied}</p> : null}
           <p className="small muted">

@@ -128,7 +128,7 @@ export default function Preview() {
               <button disabled={chosen.has(x.id) || full} aria-label={`Add ${x.name} from ${packs.get(x.pack)?.title}`} onClick={() => profiles.add(x)}>
                 <Thumbnail avatar={x} size={128} alt="" />
                 <span className="hit-name">{x.name}</span>
-                <span className="hit-pack">{chosen.has(x.id) ? 'Added' : packs.get(x.pack)?.title}</span>
+                <span className="hit-pack" title={packs.get(x.pack)?.title}>{chosen.has(x.id) ? 'Added' : packs.get(x.pack)?.title}</span>
               </button>
             </li>
           ))}

@@ -265,7 +265,7 @@ export default function Catalog() {
                 <Link to={`/packs/${x.pack}?avatar=${x.id}`}>
                   <Thumbnail avatar={x} size={128} alt="" />
                   <span className="hit-name">{x.name}</span>
-                  <span className="hit-pack">{packTitle.get(x.pack)}</span>
+                  <span className="hit-pack" title={packTitle.get(x.pack)}>{packTitle.get(x.pack)}</span>
                 </Link>
               </li>
             ))}
