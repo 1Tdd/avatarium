@@ -9,6 +9,7 @@ import {Icon} from '../components/Icon';
 import {PickButton} from '../components/PickButton';
 import {buildIndex, search} from '../lib/search';
 import {ManifestButton} from '../components/DownloadButton';
+import {relatedPacks} from '../lib/related';
 
 const PAGE_SIZE = 60;
 
@@ -46,6 +47,7 @@ function PackNotFound({id}: {id: string}) {
       </header>
       {suggestions.length ? (
         <div className="pack-grid">
+          <h2 className="sr-only">Similar packs</h2>
           {suggestions.map(p => <PackCard key={p.id} pack={p} />)}
         </div>
       ) : null}
@@ -85,13 +87,7 @@ function PackContent({id}: {id: string}) {
     document.title = `${summary.title} — Avatarium`;
   }, [summary]);
 
-  const related = useMemo(() => {
-    const score = (x: typeof summary) => (x.franchises.some(f => summary.franchises.includes(f)) ? 2 : 0) + (x.platform === summary.platform ? 1 : 0);
-    return catalog.packs
-      .filter(x => x.id !== summary.id && score(x) > 0)
-      .sort((a, b) => score(b) - score(a) || Math.abs(a.title.localeCompare(summary.title)) - Math.abs(b.title.localeCompare(summary.title)))
-      .slice(0, 4);
-  }, [catalog, summary]);
+  const related = useMemo(() => relatedPacks(catalog.packs, summary), [catalog, summary]);
 
   const index = useMemo(() => (p ? buildIndex([], p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated}))) : null), [p]);
   const filtered = useMemo(() => {
