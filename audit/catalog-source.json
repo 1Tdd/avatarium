@@ -2582,16 +2582,16 @@
     "animated": false
    },
    {
-    "name": "Yuru Kv",
-    "path": "Crunchyroll - Daemons of the Shadow Realm/Yuru Kv.png",
+    "name": "Yuru - Key Visual 1",
+    "path": "Crunchyroll - Daemons of the Shadow Realm/Yuru - Key Visual 1.png",
     "bytes": 42324,
     "width": 170,
     "height": 170,
     "animated": false
    },
    {
-    "name": "Yuru Kv",
-    "path": "Crunchyroll - Daemons of the Shadow Realm/Yuru Kv - 2.png",
+    "name": "Yuru - Key Visual 2",
+    "path": "Crunchyroll - Daemons of the Shadow Realm/Yuru - Key Visual 2.png",
     "bytes": 59141,
     "width": 170,
     "height": 170,
@@ -3862,16 +3862,16 @@
     "animated": false
    },
    {
-    "name": "Izusu",
-    "path": "Crunchyroll - Hell's Paradise/Izusu.png",
+    "name": "Isuzu",
+    "path": "Crunchyroll - Hell's Paradise/Isuzu.png",
     "bytes": 49868,
     "width": 170,
     "height": 170,
     "animated": false
    },
    {
-    "name": "Jafu",
-    "path": "Crunchyroll - Hell's Paradise/Jafu.png",
+    "name": "Ju Fa",
+    "path": "Crunchyroll - Hell's Paradise/Ju Fa.png",
     "bytes": 42040,
     "width": 170,
     "height": 170,
@@ -3934,8 +3934,8 @@
     "animated": false
    },
    {
-    "name": "Taofu",
-    "path": "Crunchyroll - Hell's Paradise/Taofu.png",
+    "name": "Tao Fa",
+    "path": "Crunchyroll - Hell's Paradise/Tao Fa.png",
     "bytes": 38944,
     "width": 170,
     "height": 170,
@@ -4062,24 +4062,24 @@
   "platform": "Crunchyroll",
   "images": [
    {
-    "name": "Clarie",
-    "path": "Crunchyroll - I'm in Love with the Villainess/Clarie.png",
+    "name": "Claire",
+    "path": "Crunchyroll - I'm in Love with the Villainess/Claire.png",
     "bytes": 50555,
     "width": 170,
     "height": 170,
     "animated": false
    },
    {
-    "name": "Clarie - Key Visual 1",
-    "path": "Crunchyroll - I'm in Love with the Villainess/Clarie - Key Visual 1.png",
+    "name": "Claire - Key Visual 1",
+    "path": "Crunchyroll - I'm in Love with the Villainess/Claire - Key Visual 1.png",
     "bytes": 45426,
     "width": 170,
     "height": 170,
     "animated": false
    },
    {
-    "name": "Clarie - Key Visual 2",
-    "path": "Crunchyroll - I'm in Love with the Villainess/Clarie - Key Visual 2.png",
+    "name": "Claire - Key Visual 2",
+    "path": "Crunchyroll - I'm in Love with the Villainess/Claire - Key Visual 2.png",
     "bytes": 48686,
     "width": 170,
     "height": 170,
@@ -6086,8 +6086,8 @@
     "animated": false
    },
    {
-    "name": "Sirius Romanée-Conti - bende",
-    "path": "Crunchyroll - Re - ZERO -Starting Life in Another World- Season 3/Sirius Romanée-Conti - bende.jpg",
+    "name": "Sirius Romanée-Conti",
+    "path": "Crunchyroll - Re - ZERO -Starting Life in Another World- Season 3/Sirius Romanée-Conti.jpg",
     "bytes": 40446,
     "width": 170,
     "height": 170,
@@ -6102,8 +6102,8 @@
     "animated": false
    },
    {
-    "name": "Mimi Pearlbaton",
-    "path": "Crunchyroll - Re - ZERO -Starting Life in Another World- Season 3/Mimi Pearlbaton.jpg",
+    "name": "Meili Portroute",
+    "path": "Crunchyroll - Re - ZERO -Starting Life in Another World- Season 3/Meili Portroute.jpg",
     "bytes": 38289,
     "width": 170,
     "height": 170,
@@ -9126,8 +9126,8 @@
     "animated": false
    },
    {
-    "name": "Watanbe",
-    "path": "Crunchyroll - You and I Are Polar Opposites/Watanbe.png",
+    "name": "Watanabe",
+    "path": "Crunchyroll - You and I Are Polar Opposites/Watanabe.png",
     "bytes": 32469,
     "width": 170,
     "height": 170,
@@ -9910,8 +9910,8 @@
     "animated": false
    },
    {
-    "name": "The Emperors New Groove - Yzma",
-    "path": "Disney Plus - Disney Collection/The Emperors New Groove - Yzma.png",
+    "name": "The Emperor's New Groove - Yzma",
+    "path": "Disney Plus - Disney Collection/The Emperor's New Groove - Yzma.png",
     "bytes": 644496,
     "width": 600,
     "height": 600,
@@ -10374,25 +10374,9 @@
   "platform": "Disney Plus",
   "images": [
    {
-    "name": "Bluey - Bandit",
-    "path": "Disney Plus - Disney TV and Junior/Bluey - Bandit.png",
-    "bytes": 44483,
-    "width": 300,
-    "height": 300,
-    "animated": false
-   },
-   {
-    "name": "Bluey - Bingo Heeler",
-    "path": "Disney Plus - Disney TV and Junior/Bluey - Bingo Heeler.png",
-    "bytes": 40909,
-    "width": 300,
-    "height": 300,
-    "animated": false
-   },
-   {
     "name": "Bluey - Bluey",
     "path": "Disney Plus - Disney TV and Junior/Bluey - Bluey.png",
-    "bytes": 50752,
+    "bytes": 44483,
     "width": 300,
     "height": 300,
     "animated": false
@@ -10400,6 +10384,22 @@
    {
     "name": "Bluey - Chilli",
     "path": "Disney Plus - Disney TV and Junior/Bluey - Chilli.png",
+    "bytes": 40909,
+    "width": 300,
+    "height": 300,
+    "animated": false
+   },
+   {
+    "name": "Bluey - Bandit",
+    "path": "Disney Plus - Disney TV and Junior/Bluey - Bandit.png",
+    "bytes": 50752,
+    "width": 300,
+    "height": 300,
+    "animated": false
+   },
+   {
+    "name": "Bluey - Bingo",
+    "path": "Disney Plus - Disney TV and Junior/Bluey - Bingo.png",
     "bytes": 51283,
     "width": 300,
     "height": 300,
@@ -12318,8 +12318,8 @@
     "animated": false
    },
    {
-    "name": "Father",
-    "path": "Netflix - 3Below - Tales of Arcadia/Father.png",
+    "name": "Toby Domzalski",
+    "path": "Netflix - 3Below - Tales of Arcadia/Toby Domzalski.png",
     "bytes": 72329,
     "width": 200,
     "height": 200,
@@ -12614,8 +12614,8 @@
     "animated": false
    },
    {
-    "name": "Dave Mendoza",
-    "path": "Netflix - Alexa & Katie/Dave Mendoza.png",
+    "name": "Dylan Greene",
+    "path": "Netflix - Alexa & Katie/Dylan Greene.png",
     "bytes": 75566,
     "width": 200,
     "height": 200,
@@ -12646,8 +12646,8 @@
     "animated": false
    },
    {
-    "name": "Dr. Coperthwaite",
-    "path": "Netflix - Alexa & Katie/Dr. Coperthwaite.png",
+    "name": "Dave Mendoza",
+    "path": "Netflix - Alexa & Katie/Dave Mendoza.png",
     "bytes": 66579,
     "width": 200,
     "height": 200,
@@ -13494,8 +13494,8 @@
   "platform": "Netflix",
   "images": [
    {
-    "name": "Bojack",
-    "path": "Netflix - BoJack Horseman/Bojack.png",
+    "name": "BoJack",
+    "path": "Netflix - BoJack Horseman/BoJack.png",
     "bytes": 67651,
     "width": 200,
     "height": 200,
@@ -16350,8 +16350,8 @@
     "animated": false
    },
    {
-    "name": "Rose",
-    "path": "Netflix - Love Death & Robots/Rose.png",
+    "name": "Spider Rose",
+    "path": "Netflix - Love Death & Robots/Spider Rose.png",
     "bytes": 49429,
     "width": 190,
     "height": 190,
@@ -17590,8 +17590,8 @@
     "animated": false
    },
    {
-    "name": "Chicken ONB",
-    "path": "Netflix - Orange Is the New Black/Chicken ONB.png",
+    "name": "Chicken",
+    "path": "Netflix - Orange Is the New Black/Chicken.png",
     "bytes": 80078,
     "width": 200,
     "height": 200,
@@ -19470,8 +19470,8 @@
     "animated": false
    },
    {
-    "name": "Young-hee Doll",
-    "path": "Netflix - Squid Game/Young-hee Doll.png",
+    "name": "Cheol-su",
+    "path": "Netflix - Squid Game/Cheol-su.png",
     "bytes": 30797,
     "width": 160,
     "height": 160,
@@ -19484,6 +19484,30 @@
     "width": 200,
     "height": 200,
     "animated": false
+   },
+   {
+    "name": "Sang-woo",
+    "path": "Netflix - Squid Game/Sang-woo.png",
+    "bytes": 39114,
+    "width": 176,
+    "height": 176,
+    "animated": false
+   },
+   {
+    "name": "Ali",
+    "path": "Netflix - Squid Game/Ali.png",
+    "bytes": 50306,
+    "width": 176,
+    "height": 176,
+    "animated": false
+   },
+   {
+    "name": "Il-nam",
+    "path": "Netflix - Squid Game/Il-nam.png",
+    "bytes": 50263,
+    "width": 176,
+    "height": 176,
+    "animated": false
    }
   ]
  },
@@ -19494,8 +19518,8 @@
   "platform": "Netflix",
   "images": [
    {
-    "name": "Demogorgone",
-    "path": "Netflix - Stranger Things/Demogorgone.png",
+    "name": "Demogorgon",
+    "path": "Netflix - Stranger Things/Demogorgon.png",
     "bytes": 93385,
     "width": 200,
     "height": 200,
@@ -20646,8 +20670,8 @@
     "animated": false
    },
    {
-    "name": "Queen Elizabeth - Olivia Coleman",
-    "path": "Netflix - The Crown/Queen Elizabeth - Olivia Coleman.png",
+    "name": "Queen Elizabeth - Olivia Colman",
+    "path": "Netflix - The Crown/Queen Elizabeth - Olivia Colman.png",
     "bytes": 63407,
     "width": 190,
     "height": 190,
@@ -21152,14 +21176,14 @@
   ]
  },
  {
-  "folder": "Netflix - The Grimm Variations",
+  "folder": "Netflix - Family Pack",
   "title": "Netflix - The Grimm Variations",
-  "manifest": "pack - Netflix - The Grimm Variations.json",
+  "manifest": "pack - Netflix - Family Pack.json",
   "platform": "Netflix",
   "images": [
    {
     "name": "The Dad",
-    "path": "Netflix - The Grimm Variations/The Dad.png",
+    "path": "Netflix - Family Pack/The Dad.png",
     "bytes": 74550,
     "width": 200,
     "height": 200,
@@ -21167,7 +21191,7 @@
    },
    {
     "name": "The Hunter",
-    "path": "Netflix - The Grimm Variations/The Hunter.png",
+    "path": "Netflix - Family Pack/The Hunter.png",
     "bytes": 76997,
     "width": 200,
     "height": 200,
@@ -21175,7 +21199,7 @@
    },
    {
     "name": "The Little Girl",
-    "path": "Netflix - The Grimm Variations/The Little Girl.png",
+    "path": "Netflix - Family Pack/The Little Girl.png",
     "bytes": 72499,
     "width": 200,
     "height": 200,
@@ -21183,7 +21207,7 @@
    },
    {
     "name": "The Thief",
-    "path": "Netflix - The Grimm Variations/The Thief.png",
+    "path": "Netflix - Family Pack/The Thief.png",
     "bytes": 72600,
     "width": 200,
     "height": 200,
@@ -21191,7 +21215,7 @@
    },
    {
     "name": "The Tile",
-    "path": "Netflix - The Grimm Variations/The Tile.png",
+    "path": "Netflix - Family Pack/The Tile.png",
     "bytes": 76540,
     "width": 200,
     "height": 200,
@@ -21199,7 +21223,7 @@
    },
    {
     "name": "The Werewolf",
-    "path": "Netflix - The Grimm Variations/The Werewolf.png",
+    "path": "Netflix - Family Pack/The Werewolf.png",
     "bytes": 71401,
     "width": 200,
     "height": 200,
@@ -21207,7 +21231,7 @@
    },
    {
     "name": "The Witch",
-    "path": "Netflix - The Grimm Variations/The Witch.png",
+    "path": "Netflix - Family Pack/The Witch.png",
     "bytes": 75383,
     "width": 200,
     "height": 200,
@@ -21862,8 +21886,8 @@
   "platform": "Netflix",
   "images": [
    {
-    "name": "Kimmy Schmidt",
-    "path": "Netflix - Unbreakable Kimmy Schmidt/Kimmy Schmidt.png",
+    "name": "Lillian Kaushtupper",
+    "path": "Netflix - Unbreakable Kimmy Schmidt/Lillian Kaushtupper.png",
     "bytes": 88721,
     "width": 200,
     "height": 200,
@@ -24694,8 +24718,8 @@
     "animated": false
    },
    {
-    "name": "Doodlebob",
-    "path": "Paramount Plus - SpongeBob SquarePants/Doodlebob.png",
+    "name": "DoodleBob",
+    "path": "Paramount Plus - SpongeBob SquarePants/DoodleBob.png",
     "bytes": 69048,
     "width": 300,
     "height": 300,
@@ -24862,8 +24886,8 @@
     "animated": false
    },
    {
-    "name": "Staments",
-    "path": "Paramount Plus - Star Trek - Discovery/Staments.png",
+    "name": "Stamets",
+    "path": "Paramount Plus - Star Trek - Discovery/Stamets.png",
     "bytes": 100647,
     "width": 300,
     "height": 300,
@@ -27886,8 +27910,8 @@
     "animated": false
    },
    {
-    "name": "Blue Elf with Goggles",
-    "path": "PlayStation - General/Blue Elf with Goggles.png",
+    "name": "Dark Jak - Jak and Daxter",
+    "path": "PlayStation - General/Dark Jak - Jak and Daxter.png",
     "bytes": 106768,
     "width": 300,
     "height": 300,
@@ -28046,8 +28070,8 @@
   "platform": "PlayStation",
   "images": [
    {
-    "name": "Red Racing Helmet - Pixel",
-    "path": "PlayStation - PS One Classics/Red Racing Helmet - Pixel.png",
+    "name": "Hero with Red Helmet - Pixel",
+    "path": "PlayStation - PS One Classics/Hero with Red Helmet - Pixel.png",
     "bytes": 1359,
     "width": 96,
     "height": 96,
@@ -28134,8 +28158,8 @@
     "animated": false
    },
    {
-    "name": "Man with Black Headband - Pixel",
-    "path": "PlayStation - PS One Classics/Man with Black Headband - Pixel.png",
+    "name": "Tseng - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Tseng - Final Fantasy VII.png",
     "bytes": 938,
     "width": 96,
     "height": 96,
@@ -28150,16 +28174,16 @@
     "animated": false
    },
    {
-    "name": "Pink Dragon - Pixel",
-    "path": "PlayStation - PS One Classics/Pink Dragon - Pixel.png",
+    "name": "Pink Spiky Creature - Pixel",
+    "path": "PlayStation - PS One Classics/Pink Spiky Creature - Pixel.png",
     "bytes": 937,
     "width": 96,
     "height": 96,
     "animated": false
    },
    {
-    "name": "Old Man with Glasses - Pixel",
-    "path": "PlayStation - PS One Classics/Old Man with Glasses - Pixel.png",
+    "name": "Rude - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Rude - Final Fantasy VII.png",
     "bytes": 937,
     "width": 96,
     "height": 96,
@@ -28174,8 +28198,8 @@
     "animated": false
    },
    {
-    "name": "Girl with Headdress - Pixel",
-    "path": "PlayStation - PS One Classics/Girl with Headdress - Pixel.png",
+    "name": "Aerith Gainsborough - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Aerith Gainsborough - Final Fantasy VII.png",
     "bytes": 936,
     "width": 96,
     "height": 96,
@@ -28198,8 +28222,8 @@
     "animated": false
    },
    {
-    "name": "Blue Mask - Pixel",
-    "path": "PlayStation - PS One Classics/Blue Mask - Pixel.png",
+    "name": "Crossed Blades Emblem - Pixel",
+    "path": "PlayStation - PS One Classics/Crossed Blades Emblem - Pixel.png",
     "bytes": 933,
     "width": 96,
     "height": 96,
@@ -28270,8 +28294,8 @@
     "animated": false
    },
    {
-    "name": "Silver-Haired Warrior - Pixel",
-    "path": "PlayStation - PS One Classics/Silver-Haired Warrior - Pixel.png",
+    "name": "Sephiroth - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Sephiroth - Final Fantasy VII.png",
     "bytes": 926,
     "width": 96,
     "height": 96,
@@ -28302,8 +28326,8 @@
     "animated": false
    },
    {
-    "name": "Green Creature - Pixel",
-    "path": "PlayStation - PS One Classics/Green Creature - Pixel.png",
+    "name": "Golden Dragon Emblem - Pixel",
+    "path": "PlayStation - PS One Classics/Golden Dragon Emblem - Pixel.png",
     "bytes": 916,
     "width": 96,
     "height": 96,
@@ -28326,8 +28350,8 @@
     "animated": false
    },
    {
-    "name": "Moogle - Final Fantasy",
-    "path": "PlayStation - PS One Classics/Moogle - Final Fantasy.png",
+    "name": "White Dog with Pink Scarf - Pixel",
+    "path": "PlayStation - PS One Classics/White Dog with Pink Scarf - Pixel.png",
     "bytes": 915,
     "width": 96,
     "height": 96,
@@ -28366,8 +28390,8 @@
     "animated": false
    },
    {
-    "name": "Man with Helmet and Goggles - Pixel",
-    "path": "PlayStation - PS One Classics/Man with Helmet and Goggles - Pixel.png",
+    "name": "Cid Highwind - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Cid Highwind - Final Fantasy VII.png",
     "bytes": 908,
     "width": 96,
     "height": 96,
@@ -28398,8 +28422,8 @@
     "animated": false
    },
    {
-    "name": "Barret Wallace - Final Fantasy VII",
-    "path": "PlayStation - PS One Classics/Barret Wallace - Final Fantasy VII.png",
+    "name": "Bald Man with Moustache - Pixel",
+    "path": "PlayStation - PS One Classics/Bald Man with Moustache - Pixel.png",
     "bytes": 904,
     "width": 96,
     "height": 96,
@@ -28462,8 +28486,8 @@
     "animated": false
    },
    {
-    "name": "Red-Haired Man - Beard",
-    "path": "PlayStation - PS One Classics/Red-Haired Man - Beard.png",
+    "name": "Barret Wallace - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Barret Wallace - Final Fantasy VII.png",
     "bytes": 890,
     "width": 96,
     "height": 96,
@@ -28494,16 +28518,16 @@
     "animated": false
    },
    {
-    "name": "Sephiroth - Final Fantasy VII",
-    "path": "PlayStation - PS One Classics/Sephiroth - Final Fantasy VII.png",
+    "name": "Long Dark Hair Portrait - Pixel",
+    "path": "PlayStation - PS One Classics/Long Dark Hair Portrait - Pixel.png",
     "bytes": 1094,
     "width": 96,
     "height": 96,
     "animated": false
    },
    {
-    "name": "Vivi - Yellow Hat",
-    "path": "PlayStation - PS One Classics/Vivi - Yellow Hat.png",
+    "name": "Small Robot with Yellow Helmet - Pixel",
+    "path": "PlayStation - PS One Classics/Small Robot with Yellow Helmet - Pixel.png",
     "bytes": 880,
     "width": 96,
     "height": 96,
@@ -28558,8 +28582,8 @@
     "animated": false
    },
    {
-    "name": "Boy with Red Bandana - Pixel",
-    "path": "PlayStation - PS One Classics/Boy with Red Bandana - Pixel.png",
+    "name": "Reno - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Reno - Final Fantasy VII.png",
     "bytes": 867,
     "width": 96,
     "height": 96,
@@ -28710,16 +28734,16 @@
     "animated": false
    },
    {
-    "name": "Black-Haired Boy with White Jacket - Pixel",
-    "path": "PlayStation - PS One Classics/Black-Haired Boy with White Jacket - Pixel.png",
+    "name": "Tifa Lockhart - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Tifa Lockhart - Final Fantasy VII.png",
     "bytes": 839,
     "width": 96,
     "height": 96,
     "animated": false
    },
    {
-    "name": "Abe - Oddworld",
-    "path": "PlayStation - PS One Classics/Abe - Oddworld.png",
+    "name": "Gray Skull with Red Eyes - Pixel",
+    "path": "PlayStation - PS One Classics/Gray Skull with Red Eyes - Pixel.png",
     "bytes": 836,
     "width": 96,
     "height": 96,
@@ -28742,8 +28766,8 @@
     "animated": false
    },
    {
-    "name": "Warrior with Red Mask - Pixel",
-    "path": "PlayStation - PS One Classics/Warrior with Red Mask - Pixel.png",
+    "name": "Vincent Valentine - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Vincent Valentine - Final Fantasy VII.png",
     "bytes": 829,
     "width": 96,
     "height": 96,
@@ -28766,8 +28790,8 @@
     "animated": false
    },
    {
-    "name": "Red Figure - Pixel",
-    "path": "PlayStation - PS One Classics/Red Figure - Pixel.png",
+    "name": "Red X - Pixel",
+    "path": "PlayStation - PS One Classics/Red X - Pixel.png",
     "bytes": 824,
     "width": 96,
     "height": 96,
@@ -28806,8 +28830,8 @@
     "animated": false
    },
    {
-    "name": "Boy with Green Scarf - Pixel",
-    "path": "PlayStation - PS One Classics/Boy with Green Scarf - Pixel.png",
+    "name": "Yuffie Kisaragi - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Yuffie Kisaragi - Final Fantasy VII.png",
     "bytes": 818,
     "width": 96,
     "height": 96,
@@ -28910,8 +28934,8 @@
     "animated": false
    },
    {
-    "name": "Jack Skellington - Pixel",
-    "path": "PlayStation - PS One Classics/Jack Skellington - Pixel.png",
+    "name": "Gray Round Face - Pixel",
+    "path": "PlayStation - PS One Classics/Gray Round Face - Pixel.png",
     "bytes": 753,
     "width": 96,
     "height": 96,
@@ -28934,16 +28958,16 @@
     "animated": false
    },
    {
-    "name": "Green and Gold Crown - Pixel",
-    "path": "PlayStation - PS One Classics/Green and Gold Crown - Pixel.png",
+    "name": "Green Paw Print - Pixel",
+    "path": "PlayStation - PS One Classics/Green Paw Print - Pixel.png",
     "bytes": 1259,
     "width": 96,
     "height": 96,
     "animated": false
    },
    {
-    "name": "Red-Haired Girl with Headband - Pixel",
-    "path": "PlayStation - PS One Classics/Red-Haired Girl with Headband - Pixel.png",
+    "name": "Man with Black Moustache - Pixel",
+    "path": "PlayStation - PS One Classics/Man with Black Moustache - Pixel.png",
     "bytes": 1086,
     "width": 96,
     "height": 96,
@@ -28966,8 +28990,8 @@
     "animated": false
    },
    {
-    "name": "Gray Mask - Pixel",
-    "path": "PlayStation - PS One Classics/Gray Mask - Pixel.png",
+    "name": "Gray Sphere - Pixel",
+    "path": "PlayStation - PS One Classics/Gray Sphere - Pixel.png",
     "bytes": 730,
     "width": 96,
     "height": 96,
@@ -29022,8 +29046,8 @@
     "animated": false
    },
    {
-    "name": "Yellow Winged Symbol - Pixel",
-    "path": "PlayStation - PS One Classics/Yellow Winged Symbol - Pixel.png",
+    "name": "Wu-Tang Logo - Pixel",
+    "path": "PlayStation - PS One Classics/Wu-Tang Logo - Pixel.png",
     "bytes": 702,
     "width": 96,
     "height": 96,
@@ -29110,8 +29134,8 @@
     "animated": false
    },
    {
-    "name": "Girl with Blue Bandana - Pixel",
-    "path": "PlayStation - PS One Classics/Girl with Blue Bandana - Pixel.png",
+    "name": "Cloud Strife - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Cloud Strife - Final Fantasy VII.png",
     "bytes": 1076,
     "width": 96,
     "height": 96,
@@ -29142,8 +29166,8 @@
     "animated": false
    },
    {
-    "name": "Moomba - Final Fantasy VIII",
-    "path": "PlayStation - PS One Classics/Moomba - Final Fantasy VIII.png",
+    "name": "Cait Sith - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Cait Sith - Final Fantasy VII.png",
     "bytes": 1057,
     "width": 96,
     "height": 96,
@@ -29182,16 +29206,16 @@
     "animated": false
    },
    {
-    "name": "Black Mask - Pixel",
-    "path": "PlayStation - PS One Classics/Black Mask - Pixel.png",
+    "name": "Stone Arch - Pixel",
+    "path": "PlayStation - PS One Classics/Stone Arch - Pixel.png",
     "bytes": 1047,
     "width": 96,
     "height": 96,
     "animated": false
    },
    {
-    "name": "Green Warrior - Pixel",
-    "path": "PlayStation - PS One Classics/Green Warrior - Pixel.png",
+    "name": "Winding Road - Pixel",
+    "path": "PlayStation - PS One Classics/Winding Road - Pixel.png",
     "bytes": 1044,
     "width": 96,
     "height": 96,
@@ -29246,8 +29270,8 @@
     "animated": false
    },
    {
-    "name": "Clown with Red Nose - Pixel",
-    "path": "PlayStation - PS One Classics/Clown with Red Nose - Pixel.png",
+    "name": "Moogle - Pixel",
+    "path": "PlayStation - PS One Classics/Moogle - Pixel.png",
     "bytes": 1190,
     "width": 96,
     "height": 96,
@@ -29302,8 +29326,8 @@
     "animated": false
    },
    {
-    "name": "Blond Boy with Glasses - Pixel",
-    "path": "PlayStation - PS One Classics/Blond Boy with Glasses - Pixel.png",
+    "name": "Rufus Shinra - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Rufus Shinra - Final Fantasy VII.png",
     "bytes": 1022,
     "width": 96,
     "height": 96,
@@ -29414,8 +29438,8 @@
     "animated": false
    },
    {
-    "name": "Metal Mask - Pixel",
-    "path": "PlayStation - PS One Classics/Metal Mask - Pixel.png",
+    "name": "Biohazard Symbol - Pixel",
+    "path": "PlayStation - PS One Classics/Biohazard Symbol - Pixel.png",
     "bytes": 999,
     "width": 96,
     "height": 96,
@@ -29622,8 +29646,8 @@
     "animated": false
    },
    {
-    "name": "Red and Blue Race Car - Pixel",
-    "path": "PlayStation - PS One Classics/Red and Blue Race Car - Pixel.png",
+    "name": "Flying Boy with Red Cape - Pixel",
+    "path": "PlayStation - PS One Classics/Flying Boy with Red Cape - Pixel.png",
     "bytes": 972,
     "width": 96,
     "height": 96,
@@ -29654,8 +29678,8 @@
     "animated": false
    },
    {
-    "name": "Pink-Haired Girl - Pixel",
-    "path": "PlayStation - PS One Classics/Pink-Haired Girl - Pixel.png",
+    "name": "Man with Red Eyebrows - Pixel",
+    "path": "PlayStation - PS One Classics/Man with Red Eyebrows - Pixel.png",
     "bytes": 964,
     "width": 96,
     "height": 96,
@@ -29726,8 +29750,8 @@
     "animated": false
    },
    {
-    "name": "Warrior with Yellow Helmet - Pixel",
-    "path": "PlayStation - PS One Classics/Warrior with Yellow Helmet - Pixel.png",
+    "name": "Neo Cortex - Crash Bandicoot",
+    "path": "PlayStation - PS One Classics/Neo Cortex - Crash Bandicoot.png",
     "bytes": 955,
     "width": 96,
     "height": 96,
@@ -29766,8 +29790,8 @@
     "animated": false
    },
    {
-    "name": "Blond Boy with Black Jacket - Pixel",
-    "path": "PlayStation - PS One Classics/Blond Boy with Black Jacket - Pixel.png",
+    "name": "Elena - Final Fantasy VII",
+    "path": "PlayStation - PS One Classics/Elena - Final Fantasy VII.png",
     "bytes": 950,
     "width": 96,
     "height": 96,
@@ -30222,8 +30246,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 1",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 1.gif",
+    "name": "Dogmatix 1",
+    "path": "PlayStation - PS2 Classics/Dogmatix 1.gif",
     "bytes": 678386,
     "width": 418,
     "height": 470,
@@ -30734,8 +30758,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 2",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 2.gif",
+    "name": "Dogmatix 2",
+    "path": "PlayStation - PS2 Classics/Dogmatix 2.gif",
     "bytes": 2695994,
     "width": 338,
     "height": 478,
@@ -30798,8 +30822,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 3",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 3.gif",
+    "name": "Dogmatix 3",
+    "path": "PlayStation - PS2 Classics/Dogmatix 3.gif",
     "bytes": 2244179,
     "width": 454,
     "height": 352,
@@ -31086,8 +31110,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 4",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 4.gif",
+    "name": "Dogmatix 4",
+    "path": "PlayStation - PS2 Classics/Dogmatix 4.gif",
     "bytes": 2118252,
     "width": 450,
     "height": 308,
@@ -31918,8 +31942,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 5",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 5.gif",
+    "name": "Dogmatix 5",
+    "path": "PlayStation - PS2 Classics/Dogmatix 5.gif",
     "bytes": 2390766,
     "width": 390,
     "height": 710,
@@ -32046,8 +32070,8 @@
     "animated": true
    },
    {
-    "name": "White Dog with Sunglasses 6",
-    "path": "PlayStation - PS2 Classics/White Dog with Sunglasses 6.gif",
+    "name": "Dogmatix 6",
+    "path": "PlayStation - PS2 Classics/Dogmatix 6.gif",
     "bytes": 510472,
     "width": 256,
     "height": 316,
@@ -35222,8 +35246,8 @@
     "animated": false
    },
    {
-    "name": "Airondir",
-    "path": "Prime Video - The Rings of Power/Airondir.png",
+    "name": "Arondir",
+    "path": "Prime Video - The Rings of Power/Arondir.png",
     "bytes": 137167,
     "width": 300,
     "height": 300,
@@ -35374,8 +35398,8 @@
     "animated": false
    },
    {
-    "name": "Queen Regent Miriel",
-    "path": "Prime Video - The Rings of Power/Queen Regent Miriel.png",
+    "name": "Queen Regent Míriel",
+    "path": "Prime Video - The Rings of Power/Queen Regent Míriel.png",
     "bytes": 111457,
     "width": 300,
     "height": 300,
@@ -37310,8 +37334,8 @@
     "animated": false
    },
    {
-    "name": "Gonzales",
-    "path": "Rockstar Games - Grand Theft Auto - Vice City/Gonzales.png",
+    "name": "Gonzalez",
+    "path": "Rockstar Games - Grand Theft Auto - Vice City/Gonzalez.png",
     "bytes": 6893,
     "width": 128,
     "height": 128,
@@ -37654,8 +37678,8 @@
     "animated": false
    },
    {
-    "name": "Espantoso DJ Pete",
-    "path": "Rockstar Games - Grand Theft Auto - Vice City 10th Anniversary/Espantoso DJ Pete.png",
+    "name": "Espantoso DJ Pepe",
+    "path": "Rockstar Games - Grand Theft Auto - Vice City 10th Anniversary/Espantoso DJ Pepe.png",
     "bytes": 7124,
     "width": 128,
     "height": 128,
@@ -37686,8 +37710,8 @@
     "animated": false
    },
    {
-    "name": "V Rock DJ Laslow",
-    "path": "Rockstar Games - Grand Theft Auto - Vice City 10th Anniversary/V Rock DJ Laslow.png",
+    "name": "V Rock DJ Lazlow",
+    "path": "Rockstar Games - Grand Theft Auto - Vice City 10th Anniversary/V Rock DJ Lazlow.png",
     "bytes": 7660,
     "width": 128,
     "height": 128,
@@ -37830,8 +37854,8 @@
     "animated": false
    },
    {
-    "name": "Gonzales",
-    "path": "Rockstar Games - Grand Theft Auto - Vice City Stories/Gonzales.png",
+    "name": "Gonzalez",
+    "path": "Rockstar Games - Grand Theft Auto - Vice City Stories/Gonzalez.png",
     "bytes": 7169,
     "width": 128,
     "height": 128,
@@ -39030,8 +39054,8 @@
     "animated": false
    },
    {
-    "name": "Bahama Mammas logo",
-    "path": "Rockstar Games - Grand Theft Auto IV/Bahama Mammas logo.png",
+    "name": "Bahama Mamas logo",
+    "path": "Rockstar Games - Grand Theft Auto IV/Bahama Mamas logo.png",
     "bytes": 4933,
     "width": 128,
     "height": 128,
@@ -39830,8 +39854,8 @@
     "animated": false
    },
    {
-    "name": "CHINHUAHUA HOTDOGS logo",
-    "path": "Rockstar Games - Grand Theft Auto IV/CHINHUAHUA HOTDOGS logo.png",
+    "name": "CHIHUAHUA HOTDOGS logo",
+    "path": "Rockstar Games - Grand Theft Auto IV/CHIHUAHUA HOTDOGS logo.png",
     "bytes": 5718,
     "width": 128,
     "height": 128,
@@ -41214,8 +41238,8 @@
     "animated": false
    },
    {
-    "name": "Doomsday Heist Khanjai",
-    "path": "Rockstar Games - Grand Theft Auto Online/Doomsday Heist Khanjai.png",
+    "name": "Doomsday Heist Khanjali",
+    "path": "Rockstar Games - Grand Theft Auto Online/Doomsday Heist Khanjali.png",
     "bytes": 98278,
     "width": 256,
     "height": 256,
@@ -41302,8 +41326,8 @@
     "animated": false
    },
    {
-    "name": "Southern San Andreas Super Sport Series Thuster Race",
-    "path": "Rockstar Games - Grand Theft Auto Online/Southern San Andreas Super Sport Series Thuster Race.png",
+    "name": "Southern San Andreas Super Sport Series Thruster Race",
+    "path": "Rockstar Games - Grand Theft Auto Online/Southern San Andreas Super Sport Series Thruster Race.png",
     "bytes": 92501,
     "width": 256,
     "height": 256,
@@ -41422,8 +41446,8 @@
     "animated": false
    },
    {
-    "name": "Casino Avery Duggen",
-    "path": "Rockstar Games - Grand Theft Auto Online/Casino Avery Duggen.png",
+    "name": "Casino Avery Duggan",
+    "path": "Rockstar Games - Grand Theft Auto Online/Casino Avery Duggan.png",
     "bytes": 83632,
     "width": 256,
     "height": 256,
@@ -41934,8 +41958,8 @@
     "animated": false
    },
    {
-    "name": "Agents of Sabotage Jodie",
-    "path": "Rockstar Games - Grand Theft Auto Online/Agents of Sabotage Jodie.jpg",
+    "name": "Agents of Sabotage Jodi",
+    "path": "Rockstar Games - Grand Theft Auto Online/Agents of Sabotage Jodi.jpg",
     "bytes": 46557,
     "width": 256,
     "height": 256,
@@ -42542,8 +42566,8 @@
     "animated": false
    },
    {
-    "name": "Smart Frankin with SMG",
-    "path": "Rockstar Games - Grand Theft Auto V/Smart Frankin with SMG.png",
+    "name": "Smart Franklin with SMG",
+    "path": "Rockstar Games - Grand Theft Auto V/Smart Franklin with SMG.png",
     "bytes": 9794,
     "width": 128,
     "height": 128,
@@ -42686,8 +42710,8 @@
     "animated": false
    },
    {
-    "name": "Baelux",
-    "path": "Rockstar Games - Grand Theft Auto VI/Baelux.png",
+    "name": "Bae-Luxe",
+    "path": "Rockstar Games - Grand Theft Auto VI/Bae-Luxe.png",
     "bytes": 101787,
     "width": 256,
     "height": 256,
@@ -42702,8 +42726,8 @@
     "animated": false
    },
    {
-    "name": "Drequan",
-    "path": "Rockstar Games - Grand Theft Auto VI/Drequan.png",
+    "name": "Dre'Quan",
+    "path": "Rockstar Games - Grand Theft Auto VI/Dre'Quan.png",
     "bytes": 73940,
     "width": 256,
     "height": 256,
@@ -42942,8 +42966,8 @@
     "animated": false
    },
    {
-    "name": "Florescent Tube Logo",
-    "path": "Rockstar Games - L.A. Noire/Florescent Tube Logo.png",
+    "name": "Fluorescent Tube Logo",
+    "path": "Rockstar Games - L.A. Noire/Fluorescent Tube Logo.png",
     "bytes": 3380,
     "width": 128,
     "height": 128,
@@ -42998,8 +43022,8 @@
     "animated": false
    },
    {
-    "name": "Bekowksy",
-    "path": "Rockstar Games - L.A. Noire/Bekowksy.png",
+    "name": "Bekowsky",
+    "path": "Rockstar Games - L.A. Noire/Bekowsky.png",
     "bytes": 8075,
     "width": 128,
     "height": 128,
@@ -43366,8 +43390,8 @@
     "animated": false
    },
    {
-    "name": "Max Payne Hawaian Shirt",
-    "path": "Rockstar Games - Max Payne 3/Max Payne Hawaian Shirt.png",
+    "name": "Max Payne Hawaiian Shirt",
+    "path": "Rockstar Games - Max Payne 3/Max Payne Hawaiian Shirt.png",
     "bytes": 11384,
     "width": 128,
     "height": 128,
@@ -43470,16 +43494,16 @@
     "animated": false
    },
    {
-    "name": "Wall Graffiti Filhos DeOhum",
-    "path": "Rockstar Games - Max Payne 3/Wall Graffiti Filhos DeOhum.png",
+    "name": "Wall Graffiti Filhos de Ogum",
+    "path": "Rockstar Games - Max Payne 3/Wall Graffiti Filhos de Ogum.png",
     "bytes": 13732,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Wall Graffiti Tropaz",
-    "path": "Rockstar Games - Max Payne 3/Wall Graffiti Tropaz.png",
+    "name": "Wall Graffiti Tropa Z",
+    "path": "Rockstar Games - Max Payne 3/Wall Graffiti Tropa Z.png",
     "bytes": 16135,
     "width": 128,
     "height": 128,
@@ -43494,16 +43518,16 @@
     "animated": false
    },
    {
-    "name": "MP3 Balaklava Thug",
-    "path": "Rockstar Games - Max Payne 3/MP3 Balaklava Thug.jpg",
+    "name": "MP3 Balaclava Thug",
+    "path": "Rockstar Games - Max Payne 3/MP3 Balaclava Thug.jpg",
     "bytes": 9566,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "MP3 Grimissing Thug",
-    "path": "Rockstar Games - Max Payne 3/MP3 Grimissing Thug.jpg",
+    "name": "MP3 Grimacing Thug",
+    "path": "Rockstar Games - Max Payne 3/MP3 Grimacing Thug.jpg",
     "bytes": 10205,
     "width": 128,
     "height": 128,
@@ -43958,8 +43982,8 @@
     "animated": false
    },
    {
-    "name": "Mitsubushi Lancer Evolution VIII",
-    "path": "Rockstar Games - Midnight Club 3 - DUB Edition/Mitsubushi Lancer Evolution VIII.png",
+    "name": "Mitsubishi Lancer Evolution VIII",
+    "path": "Rockstar Games - Midnight Club 3 - DUB Edition/Mitsubishi Lancer Evolution VIII.png",
     "bytes": 7310,
     "width": 128,
     "height": 128,
@@ -44278,40 +44302,40 @@
     "animated": false
    },
    {
-    "name": "Josh Pig In Game Shot 1",
-    "path": "Rockstar Games - Red Dead Redemption/Josh Pig In Game Shot 1.png",
+    "name": "Pig Josh In Game Shot 1",
+    "path": "Rockstar Games - Red Dead Redemption/Pig Josh In Game Shot 1.png",
     "bytes": 10064,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Josh Pig In Game Shot 2",
-    "path": "Rockstar Games - Red Dead Redemption/Josh Pig In Game Shot 2.png",
+    "name": "Pig Josh In Game Shot 2",
+    "path": "Rockstar Games - Red Dead Redemption/Pig Josh In Game Shot 2.png",
     "bytes": 13554,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Josh Pig In Game Shot 3",
-    "path": "Rockstar Games - Red Dead Redemption/Josh Pig In Game Shot 3.png",
+    "name": "Pig Josh In Game Shot 3",
+    "path": "Rockstar Games - Red Dead Redemption/Pig Josh In Game Shot 3.png",
     "bytes": 9889,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Josh Pig In Game Shot 4",
-    "path": "Rockstar Games - Red Dead Redemption/Josh Pig In Game Shot 4.png",
+    "name": "Pig Josh In Game Shot 4",
+    "path": "Rockstar Games - Red Dead Redemption/Pig Josh In Game Shot 4.png",
     "bytes": 9927,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Josh Pig In Game Shot 5",
-    "path": "Rockstar Games - Red Dead Redemption/Josh Pig In Game Shot 5.png",
+    "name": "Pig Josh In Game Shot 5",
+    "path": "Rockstar Games - Red Dead Redemption/Pig Josh In Game Shot 5.png",
     "bytes": 11623,
     "width": 128,
     "height": 128,
@@ -44382,32 +44406,32 @@
     "animated": false
    },
    {
-    "name": "Moustached Gentlemen Gunslinger 1",
-    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentlemen Gunslinger 1.png",
+    "name": "Moustached Gentleman Gunslinger 1",
+    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentleman Gunslinger 1.png",
     "bytes": 10784,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Moustached Gentlemen Gunslinger 2",
-    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentlemen Gunslinger 2.png",
+    "name": "Moustached Gentleman Gunslinger 2",
+    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentleman Gunslinger 2.png",
     "bytes": 11361,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Moustached Gentlemen Gunslinger 3",
-    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentlemen Gunslinger 3.png",
+    "name": "Moustached Gentleman Gunslinger 3",
+    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentleman Gunslinger 3.png",
     "bytes": 11107,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Moustached Gentlemen Gunslinger 4",
-    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentlemen Gunslinger 4.png",
+    "name": "Moustached Gentleman Gunslinger 4",
+    "path": "Rockstar Games - Red Dead Redemption/Moustached Gentleman Gunslinger 4.png",
     "bytes": 9724,
     "width": 128,
     "height": 128,
@@ -44710,8 +44734,8 @@
     "animated": false
    },
    {
-    "name": "Spurr Icon Red",
-    "path": "Rockstar Games - Red Dead Redemption/Spurr Icon Red.png",
+    "name": "Spur Icon Red",
+    "path": "Rockstar Games - Red Dead Redemption/Spur Icon Red.png",
     "bytes": 13640,
     "width": 128,
     "height": 128,
@@ -44958,8 +44982,8 @@
     "animated": false
    },
    {
-    "name": "Spurr Icon Black and White",
-    "path": "Rockstar Games - Red Dead Redemption/Spurr Icon Black and White.png",
+    "name": "Spur Icon Black and White",
+    "path": "Rockstar Games - Red Dead Redemption/Spur Icon Black and White.png",
     "bytes": 10217,
     "width": 128,
     "height": 128,
@@ -45078,8 +45102,8 @@
     "animated": false
    },
    {
-    "name": "Spurr Icon Grey",
-    "path": "Rockstar Games - Red Dead Redemption/Spurr Icon Grey.png",
+    "name": "Spur Icon Grey",
+    "path": "Rockstar Games - Red Dead Redemption/Spur Icon Grey.png",
     "bytes": 14376,
     "width": 128,
     "height": 128,
@@ -45750,8 +45774,8 @@
     "animated": false
    },
    {
-    "name": "Aquila Close 3",
-    "path": "Rockstar Games - Red Dead Redemption/Aquila Close 3.png",
+    "name": "Aquila Close up 3",
+    "path": "Rockstar Games - Red Dead Redemption/Aquila Close up 3.png",
     "bytes": 7710,
     "width": 128,
     "height": 128,
@@ -45966,8 +45990,8 @@
     "animated": false
    },
    {
-    "name": "John Martson in game Smart clothing",
-    "path": "Rockstar Games - Red Dead Redemption/John Martson in game Smart clothing.png",
+    "name": "John Marston in game Smart clothing",
+    "path": "Rockstar Games - Red Dead Redemption/John Marston in game Smart clothing.png",
     "bytes": 9348,
     "width": 128,
     "height": 128,
@@ -46574,8 +46598,8 @@
     "animated": false
    },
    {
-    "name": "Sean Macguire Character Art",
-    "path": "Rockstar Games - Red Dead Redemption 2/Sean Macguire Character Art.png",
+    "name": "Sean MacGuire Character Art",
+    "path": "Rockstar Games - Red Dead Redemption 2/Sean MacGuire Character Art.png",
     "bytes": 103158,
     "width": 256,
     "height": 256,
@@ -46686,8 +46710,8 @@
     "animated": false
    },
    {
-    "name": "Frontier Pursuits Madam Nazzar",
-    "path": "Rockstar Games - Red Dead Redemption 2/Frontier Pursuits Madam Nazzar.png",
+    "name": "Frontier Pursuits Madam Nazar",
+    "path": "Rockstar Games - Red Dead Redemption 2/Frontier Pursuits Madam Nazar.png",
     "bytes": 91679,
     "width": 256,
     "height": 256,
@@ -47022,8 +47046,8 @@
     "animated": false
    },
    {
-    "name": "Niko Belic Art",
-    "path": "Rockstar Games - Rockstar Icons/Niko Belic Art.png",
+    "name": "Niko Bellic Art",
+    "path": "Rockstar Games - Rockstar Icons/Niko Bellic Art.png",
     "bytes": 2907,
     "width": 128,
     "height": 128,
@@ -47038,8 +47062,8 @@
     "animated": false
    },
    {
-    "name": "Vladimir Glepov Art",
-    "path": "Rockstar Games - Rockstar Icons/Vladimir Glepov Art.png",
+    "name": "Vladimir Glebov Art",
+    "path": "Rockstar Games - Rockstar Icons/Vladimir Glebov Art.png",
     "bytes": 2978,
     "width": 128,
     "height": 128,
@@ -47478,8 +47502,8 @@
     "animated": false
    },
    {
-    "name": "Rockstar Natural Pepple Beach",
-    "path": "Rockstar Games - Rockstar Icons/Rockstar Natural Pepple Beach.png",
+    "name": "Rockstar Natural Pebble Beach",
+    "path": "Rockstar Games - Rockstar Icons/Rockstar Natural Pebble Beach.png",
     "bytes": 16849,
     "width": 128,
     "height": 128,
@@ -47654,24 +47678,24 @@
     "animated": false
    },
    {
-    "name": "Rockstar Logo Green L E D's",
-    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Green L E D's.png",
+    "name": "Rockstar Logo Green LEDs",
+    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Green LEDs.png",
     "bytes": 5220,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Rockstar Logo Red L E D's",
-    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Red L E D's.png",
+    "name": "Rockstar Logo Red LEDs",
+    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Red LEDs.png",
     "bytes": 3478,
     "width": 128,
     "height": 128,
     "animated": false
    },
    {
-    "name": "Rockstar Logo Purple L E D's",
-    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Purple L E D's.png",
+    "name": "Rockstar Logo Purple LEDs",
+    "path": "Rockstar Games - Rockstar Icons/Rockstar Logo Purple LEDs.png",
     "bytes": 5283,
     "width": 128,
     "height": 128,
@@ -50382,8 +50406,8 @@
     "animated": true
    },
    {
-    "name": "Sauyouri Phone",
-    "path": "Steam - Animated Avatars/Sauyouri Phone.gif",
+    "name": "Sayouri Phone",
+    "path": "Steam - Animated Avatars/Sayouri Phone.gif",
     "bytes": 1911323,
     "width": 184,
     "height": 184,
@@ -51272,7 +51296,7 @@
    {
     "name": "Qian Sui",
     "path": "Steam - Animated Avatars/Qian Sui.gif",
-    "bytes": 1766801,
+    "bytes": 1766802,
     "width": 184,
     "height": 184,
     "animated": true
@@ -52176,7 +52200,7 @@
    {
     "name": "Lei Luo",
     "path": "Steam - Animated Avatars/Lei Luo.gif",
-    "bytes": 2083983,
+    "bytes": 2083984,
     "width": 184,
     "height": 184,
     "animated": true
@@ -52248,7 +52272,7 @@
    {
     "name": "Qing Yan",
     "path": "Steam - Animated Avatars/Qing Yan.gif",
-    "bytes": 1570402,
+    "bytes": 1570403,
     "width": 184,
     "height": 184,
     "animated": true
@@ -52312,7 +52336,7 @@
    {
     "name": "Crown Prince",
     "path": "Steam - Animated Avatars/Crown Prince.gif",
-    "bytes": 1547580,
+    "bytes": 1547581,
     "width": 184,
     "height": 184,
     "animated": true
@@ -53950,8 +53974,8 @@
     "animated": true
    },
    {
-    "name": "Hemierdinger Ponder - Hextech Mayhem",
-    "path": "Steam - Animated Avatars/Hemierdinger Ponder - Hextech Mayhem.gif",
+    "name": "Heimerdinger Ponder - Hextech Mayhem",
+    "path": "Steam - Animated Avatars/Heimerdinger Ponder - Hextech Mayhem.gif",
     "bytes": 1006745,
     "width": 184,
     "height": 184,
@@ -55542,8 +55566,8 @@
     "animated": true
    },
    {
-    "name": "Franklin Roosvelt",
-    "path": "Steam - Animated Avatars/Franklin Roosvelt.gif",
+    "name": "Franklin Roosevelt",
+    "path": "Steam - Animated Avatars/Franklin Roosevelt.gif",
     "bytes": 2063891,
     "width": 184,
     "height": 184,
@@ -55862,8 +55886,8 @@
     "animated": true
    },
    {
-    "name": "Сlassic poop",
-    "path": "Steam - Animated Avatars/Сlassic poop.gif",
+    "name": "Classic poop",
+    "path": "Steam - Animated Avatars/Classic poop.gif",
     "bytes": 301814,
     "width": 184,
     "height": 184,
@@ -55950,7 +55974,7 @@
     "animated": true
    },
    {
-    "name": "Maple  Avatar",
+    "name": "Maple Avatar",
     "path": "Steam - Animated Avatars/Maple Avatar.gif",
     "bytes": 280922,
     "width": 184,
@@ -56344,7 +56368,7 @@
    {
     "name": "Ao Bai",
     "path": "Steam - Animated Avatars/Ao Bai.gif",
-    "bytes": 2058846,
+    "bytes": 2058847,
     "width": 184,
     "height": 184,
     "animated": true
@@ -57206,8 +57230,8 @@
     "animated": false
    },
    {
-    "name": "Panda with Drinking Glasses",
-    "path": "Xbox One - General/Panda with Drinking Glasses.png",
+    "name": "Panda on Bamboo",
+    "path": "Xbox One - General/Panda on Bamboo.png",
     "bytes": 210381,
     "width": 1080,
     "height": 1080,
@@ -57414,8 +57438,8 @@
     "animated": false
    },
    {
-    "name": "Geometric Shark",
-    "path": "Xbox One - General/Geometric Shark.png",
+    "name": "Geometric Wizard",
+    "path": "Xbox One - General/Geometric Wizard.png",
     "bytes": 142709,
     "width": 1080,
     "height": 1080,
@@ -59118,8 +59142,8 @@
     "animated": false
    },
    {
-    "name": "Blue Spaceship",
-    "path": "Xbox One - General/Blue Spaceship.png",
+    "name": "Blue Flying Robot",
+    "path": "Xbox One - General/Blue Flying Robot.png",
     "bytes": 822346,
     "width": 1080,
     "height": 1080,
