@@ -6,7 +6,7 @@ import {packZip, formatBytes, formatCount} from '../lib/pcloud';
 import {Thumbnail, Lightbox} from '../components/Media';
 import {PackCard, SelectButton, formatLabel} from '../components/PackCard';
 import {Icon} from '../components/Icon';
-import {PickBar, PickButton} from '../components/PickButton';
+import {PickButton} from '../components/PickButton';
 import {buildIndex, search} from '../lib/search';
 import {ManifestButton} from '../components/DownloadButton';
 
@@ -135,7 +135,7 @@ function PackContent({id}: {id: string}) {
             <SelectButton pack={summary} />
             <ManifestButton id={summary.manifestId} filename={summary.manifest} label="Manifest only" />
           </div>
-          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Building a set? Add packs to your selection, or press <Icon name="plus" size={14} /> on single avatars to collect them in a pack of your own.</p>
+          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Building a set? Add packs to your selection, or press <Icon className="in-text" name="plus" size={14} /> on single avatars to collect them in a pack of your own.</p>
         </div>
       </header>
 
@@ -171,11 +171,15 @@ function PackContent({id}: {id: string}) {
           <ul className="avatar-grid">
             {shown.map((a, i) => (
               <li className="avatar" key={a.id}>
-                <button className="avatar-button" onClick={() => setSelected(i)} aria-label={`Preview ${a.name}${a.animated ? ', animated' : ''}`}>
-                  <Thumbnail avatar={a} size={240} alt="" />
-                  {a.animated ? <span className="badge badge-animated"><Icon name="play" size={11} /><span className="sr-only">Animated</span></span> : null}
-                </button>
-                <PickButton compact avatar={{id: a.id, name: a.name, pack: summary.id}} />
+                <div className="avatar-tile">
+                  <div className="avatar-face">
+                    <button className="avatar-button" onClick={() => setSelected(i)} aria-label={`Preview ${a.name}${a.animated ? ', animated' : ''}`}>
+                      <Thumbnail avatar={a} size={240} alt="" />
+                      {a.animated ? <span className="badge badge-animated"><Icon name="play" size={11} /><span className="sr-only">Animated</span></span> : null}
+                    </button>
+                    <PickButton compact avatar={{id: a.id, name: a.name, pack: summary.id}} />
+                  </div>
+                </div>
                 <p title={a.name}>{a.name}</p>
               </li>
             ))}
@@ -228,7 +232,6 @@ function PackContent({id}: {id: string}) {
       <p className="small muted">Character names come from the source library; descriptive labels are not confirmed identities. Original filenames and manifest references are preserved.</p>
 
       {selected !== null && filtered[selected] ? <Lightbox avatars={filtered} index={selected} onIndex={setSelected} onClose={() => setSelected(null)} packId={summary.id} /> : null}
-      <PickBar />
     </section>
   );
 }

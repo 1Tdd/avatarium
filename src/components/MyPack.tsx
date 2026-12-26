@@ -97,12 +97,16 @@ export function MyPack() {
           <ul className="avatar-grid pick-grid">
             {(expanded ? avatars : avatars.slice(0, LIST_PREVIEW)).map(x => (
               <li className="avatar" key={x.id}>
-                <Link className="avatar-button" to={`/packs/${x.pack}?avatar=${x.id}`} aria-label={`${details?.get(x.id)?.name ?? x.name}, from ${packs.get(x.pack) ?? 'the library'}`}>
-                  <Thumbnail avatar={x} size={240} alt="" />
-                </Link>
-                <button className="pick-chip is-remove" disabled={busy} onClick={() => myPack.remove([x.id])} aria-label={`Remove ${x.name} from My Pack`} title="Remove">
-                  <Icon name="close" size={15} />
-                </button>
+                <div className="avatar-tile">
+                  <div className="avatar-face">
+                    <Link className="avatar-button" to={`/packs/${x.pack}?avatar=${x.id}`} aria-label={`${details?.get(x.id)?.name ?? x.name}, from ${packs.get(x.pack) ?? 'the library'}`}>
+                      <Thumbnail avatar={x} size={240} alt="" />
+                    </Link>
+                    <button className="pick-chip is-remove" disabled={busy} onClick={() => myPack.remove([x.id])} aria-label={`Remove ${x.name} from My Pack`} title="Remove">
+                      <Icon name="close" size={15} />
+                    </button>
+                  </div>
+                </div>
                 <p title={x.name}>{details?.get(x.id)?.name ?? x.name}</p>
               </li>
             ))}

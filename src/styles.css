@@ -259,9 +259,14 @@ select:hover { border-color: var(--line-strong); }
 .pack-tools p { margin-left: auto; }
 .avatar-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 22px 16px; }
 .avatar { min-width: 0; }
-.avatar-button { position: relative; display: block; width: 100%; border-radius: 22%; overflow: hidden; transition: transform .18s, box-shadow .18s; }
-.avatar-button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 0 2px var(--lime), 0 16px 30px -14px #000; }
-.avatar p { font-size: 13.5px; line-height: 1.3; text-align: center; margin-top: 9px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The tile stays still and catches the pointer; the face inside it moves, and everything on the picture moves with it. */
+.avatar-tile { --move: cubic-bezier(.2, .8, .2, 1); position: relative; }
+.avatar-face { position: relative; border-radius: 22%; box-shadow: 0 0 0 0 transparent; transition: transform .32s var(--move), box-shadow .32s var(--move); }
+.avatar-button { position: relative; display: block; width: 100%; border-radius: 22%; overflow: hidden; isolation: isolate; }
+.avatar-button .thumbnail img { transition: opacity .35s, transform .55s var(--move); }
+/* A soft shade in the corner keeps the round button readable on bright pictures. */
+.avatar-button::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0, #000000a6, transparent 58%); opacity: 0; transition: opacity .32s; pointer-events: none; }
+.avatar p { transition: color .2s; font-size: 13.5px; line-height: 1.3; text-align: center; margin-top: 9px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .avatar.skeleton .thumbnail { border-radius: 22%; }
 .load-more { display: flex; justify-content: center; margin-top: 36px; }
 .install-strip { display: grid; grid-template-columns: 1fr 1.5fr auto; gap: 28px; align-items: center; margin: 56px 0 8px; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
@@ -641,14 +646,42 @@ a.button[aria-busy="true"] { opacity: .7; cursor: progress; }
 @container (max-width: 579.98px) { .pack-row .pack-grid > :nth-child(n + 5) { display: none; } }
 
 /* ---------- Single avatars: the visitor's own pack ---------- */
-.avatar { position: relative; }
-.pick-chip { position: absolute; top: 6px; right: 6px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #0c0e0fcc; border: 1px solid #ffffff40; color: var(--text); backdrop-filter: blur(6px); transition: background .15s, color .15s, border-color .15s, transform .15s; }
-/* The finger gets a larger area than the eye sees. */
-.pick-chip::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
-.pick-chip:hover:not(:disabled) { border-color: var(--lime); color: var(--lime); transform: scale(1.08); }
-.pick-chip.is-picked { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
-.pick-chip.is-remove:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
-.avatar:has(.pick-chip.is-picked) .avatar-button { box-shadow: 0 0 0 2px var(--lime); }
+.pick-chip { position: absolute; top: 7px; right: 7px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #0c0e0fd9; box-shadow: inset 0 0 0 1px #ffffff4d, 0 2px 8px #0006; color: #fff; transition: opacity .22s, transform .32s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s, box-shadow .2s; }
+.in-text { display: inline-block; vertical-align: -.15em; }
+.pick-chip svg { grid-area: 1 / 1; transition: opacity .18s, transform .32s cubic-bezier(.2, .8, .2, 1); }
+.pick-chip :is(.pick-check, .pick-cross) { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.pick-chip.is-picked { background: var(--lime); box-shadow: inset 0 0 0 1px #10130a1f, 0 2px 8px #0006; color: var(--lime-ink); }
+.pick-chip.is-picked .pick-plus { opacity: 0; transform: rotate(90deg) scale(.4); }
+.pick-chip.is-picked .pick-check { opacity: 1; transform: none; }
+.pick-chip.is-picked.is-fresh { animation: pick-pop .42s cubic-bezier(.2, .8, .2, 1); }
+.pick-chip:active:not(:disabled) { transform: scale(.9); }
+@keyframes pick-pop { 0% { transform: scale(.82); } 45% { transform: scale(1.2); } 100% { transform: scale(1); } }
+/* Picked: a lime frame. It is kept for this, so hovering never looks like a choice already made. */
+.avatar-face:has(.pick-chip.is-picked) { box-shadow: 0 0 0 2.5px var(--lime); }
+
+/* With a mouse the button appears with the picture it belongs to; on touch screens it is always there. */
+@media (hover: hover) and (pointer: fine) {
+  .pick-chip:not(.is-picked) { opacity: 0; transform: translate(4px, -4px) scale(.7); }
+  .avatar-tile:is(:hover, :has(:focus-visible)) .pick-chip:not(.is-picked) { opacity: 1; transform: none; }
+  .avatar-tile:hover .avatar-face { transform: translateY(-5px); box-shadow: 0 0 0 1.5px #ffffff66, 0 20px 32px -18px #000; }
+  .avatar-tile:hover .avatar-face:has(.pick-chip.is-picked) { box-shadow: 0 0 0 2.5px var(--lime), 0 20px 32px -18px #000; }
+  .avatar-tile:hover .thumbnail img { transform: scale(1.07); }
+  .avatar-tile:hover .avatar-button::after { opacity: 1; }
+  .avatar-tile:hover + p { color: var(--text); }
+  .avatar-tile .pick-chip:hover:not(:disabled, :active) { transform: scale(1.12); }
+  .pick-chip:not(.is-picked, .is-remove):hover:not(:disabled) { background: var(--lime); box-shadow: 0 4px 14px -2px #d8f36a66; color: var(--lime-ink); }
+  .pick-chip.is-remove:hover:not(:disabled), .pick-chip.is-picked:not(.is-fresh):hover { background: var(--danger); box-shadow: 0 4px 14px -2px #ffb59c66; color: #2a0f06; }
+  .pick-chip.is-picked:not(.is-fresh):hover .pick-check { opacity: 0; transform: rotate(90deg) scale(.4); }
+  .pick-chip.is-picked:not(.is-fresh):hover .pick-cross { opacity: 1; transform: none; }
+}
+/* A finger gets a larger area than the eye sees. */
+@media (pointer: coarse) {
+  .pick-chip::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+  .avatar-button::after { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-tile:hover .avatar-face, .avatar-tile:hover .thumbnail img { transform: none; }
+}
 .pick-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 @media (max-width: 600px) { .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .my-pack { margin-bottom: clamp(28px, 5vw, 56px); }
@@ -665,11 +698,17 @@ a.button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .pack-progress progress::-moz-progress-bar { background: var(--lime); }
 .pick-bar { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: 0 18px 50px -12px #000; white-space: nowrap; font-size: 15px; animation: dialog-in .22s ease-out; }
 .pick-bar .icon-button { width: 36px; height: 36px; }
+.pick-bar strong { display: inline-block; animation: count-in .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes count-in { from { opacity: 0; transform: translateY(6px); } }
+/* The end of the page stays readable above the bar. */
+body:has(.pick-bar) .site-footer { padding-bottom: 76px; }
 .lightbox-report { margin-top: 14px; }
 
 /* ---------- Privacy and removals ---------- */
 .removal { align-items: end; scroll-margin-top: 90px; }
 .removal > div:first-child { max-width: 74ch; }
+.removal h3 { margin-top: 22px; }
+.removal li strong { color: var(--text); }
 .removal ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
 
 /* ---------- Links large enough for a finger ---------- */

@@ -6,6 +6,7 @@ import {useSelection} from '../lib/selection';
 import {useMyPack} from '../lib/mypack';
 import {torboxReferralUrl} from '../lib/text';
 import {Icon} from './Icon';
+import {PickBar} from './PickButton';
 import {LogoMark, TorBoxMark} from './Logo';
 
 export function Layout() {
@@ -67,6 +68,7 @@ export function Layout() {
       <main id="main" tabIndex={-1} key={location.pathname.split('/')[1]}>
         <Outlet />
       </main>
+      <PickBar />
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-brand">

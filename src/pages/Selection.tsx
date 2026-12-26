@@ -93,7 +93,7 @@ export default function Selection() {
           <p className="eyebrow">My selection</p>
           <h1>Your own pack.</h1>
           {shared}
-          <p className="page-intro">Only the avatars you picked, in one ZIP that is ready for your Jellyfin app. You can add whole packs too: press the <Icon name="plus" size={18} /> on any pack.</p>
+          <p className="page-intro">Only the avatars you picked, in one ZIP that is ready for your Jellyfin app. You can add whole packs too: press the <Icon className="in-text" name="plus" size={18} /> on any pack.</p>
         </header>
         <MyPack />
         <div className="actions after-grid">
