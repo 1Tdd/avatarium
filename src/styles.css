@@ -239,11 +239,17 @@ select:hover { border-color: var(--line-strong); }
 .breadcrumb [aria-current] { color: var(--text); }
 .pack-hero { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-bottom: 36px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
 .pack-hero-art { position: relative; aspect-ratio: 1; }
-.pack-hero-art .thumbnail { position: absolute; width: 66%; border-radius: 22px; box-shadow: 0 20px 44px -18px #000; border: 3px solid var(--bg); }
+.pack-hero-art .thumbnail { position: absolute; width: 66%; border-radius: 22px; box-shadow: 0 20px 44px -18px #000; border: 3px solid var(--bg); transition: transform .32s cubic-bezier(.2, .9, .3, 1.15), filter .25s, box-shadow .25s, z-index 0s .07s; }
 .pack-hero-art .thumbnail:nth-child(1) { left: 17%; top: 4%; z-index: 3; }
 .pack-hero-art .thumbnail:nth-child(2) { left: 0; top: 30%; z-index: 2; transform: rotate(-8deg); }
 .pack-hero-art .thumbnail:nth-child(3) { right: 0; top: 30%; z-index: 1; transform: rotate(8deg); }
 .pack-hero-art .thumbnail:only-child { left: 12%; top: 12%; width: 76%; }
+/* Hovering a card at the back brings it forward. The raised card must cover its resting outline (tilt kept, scaled up), or its corners would slip from under the pointer and flicker. */
+.pack-hero-art .thumbnail:nth-child(n+2):hover { z-index: 4; box-shadow: 0 28px 56px -16px #000; }
+.pack-hero-art .thumbnail:nth-child(2):hover { transform: rotate(-3deg) scale(1.1); }
+.pack-hero-art .thumbnail:nth-child(3):hover { transform: rotate(3deg) scale(1.1); }
+.pack-hero-art:has(.thumbnail:nth-child(n+2):hover) .thumbnail:not(:hover) { filter: brightness(.62); }
+.pack-hero-art:has(.thumbnail:nth-child(n+2):hover) .thumbnail:nth-child(1) { transform: scale(.95); }
 .pack-hero h1 { font-size: clamp(36px, 5vw, 68px); }
 .fact-row { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; }
 .fact-row li { padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
