@@ -1,0 +1,53 @@
+name: Ask for artwork to be removed
+description: You own the artwork, or act for its owner, and want it taken down.
+title: "Removal request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public: please leave out private details such as addresses or phone numbers.
+        Requests are read by volunteers, so an answer can take a few days.
+        Sent from the website? The fields are already filled in: check them and press **Create**.
+  - type: input
+    id: name
+    attributes:
+      label: Pack or picture
+      description: What should be removed. A link to the pack page helps.
+      placeholder: e.g. Attack on Titan, Eren
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Not sure
+        - Apple TV
+        - Crunchyroll
+        - Disney Plus
+        - Netflix
+        - Paramount Plus
+        - PlayStation
+        - Prime Video
+        - Rockstar Games
+        - Steam
+        - Xbox 360
+        - Xbox One
+        - Other
+  - type: textarea
+    id: details
+    attributes:
+      label: Your connection to the work
+      description: Say whether you own the rights or for whom you are writing.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Reference
+      description: A page that shows the original work or its owner, if you have one.
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: Filled in by the website. Leave empty if you are writing here directly.

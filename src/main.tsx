@@ -19,6 +19,7 @@ const Help = lazy(() => import('./pages/Help'));
 const About = lazy(() => import('./pages/About'));
 const Preview = lazy(() => import('./pages/Preview'));
 const Request = lazy(() => import('./pages/Request'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 function NotFound() {
   React.useEffect(() => {
@@ -76,6 +77,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                   <Route path="about" element={<Suspense fallback={<Loading />}><About /></Suspense>} />
                   <Route path="preview" element={<Suspense fallback={<Loading />}><Preview /></Suspense>} />
                   <Route path="request" element={<Suspense fallback={<Loading />}><Request /></Suspense>} />
+                  <Route path="privacy" element={<Suspense fallback={<Loading />}><Privacy /></Suspense>} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
               </Routes>

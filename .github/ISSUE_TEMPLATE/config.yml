@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Ask for artwork to be removed, privately
+    url: https://avatars.italianodoc.eu/privacy#removal
+    about: For rights holders. Issues here are public; the page explains how to write by email instead.
   - name: Use the request form on the website
     url: https://avatars.italianodoc.eu/request
     about: The same request, with a check for packs that already exist.

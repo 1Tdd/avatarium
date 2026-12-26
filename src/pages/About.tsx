@@ -32,11 +32,12 @@ export default function About() {
         <section>
           <h2>Your library, on your storage</h2>
           <p>Images and downloads are served by pCloud. Save a copy to your account, or download the files and upload them to any WebDAV storage. Your Jellyfin app then reads the packs from there.</p>
-          <p>This website never asks for your password or storage credentials, and uses no analytics or advertising scripts. Your pack selection is kept only in your browser.</p>
+          <p>This website never asks for your password or storage credentials, and uses no analytics or advertising scripts. Your selection is kept only in your browser. <Link to="/privacy">Privacy in detail</Link></p>
         </section>
         <section>
           <h2>Independent community project</h2>
           <p>This project is not affiliated with, endorsed by or operated by Jellyfin, pCloud{referralUrl ? ', TorBox,' : ','} or the owners of any depicted characters. Artwork and trademarks belong to their respective owners.</p>
+          <p>If some of this artwork is yours and you want it removed, <Link to="/privacy#removal">ask here</Link>.</p>
         </section>
       </div>
       {referralUrl ? (

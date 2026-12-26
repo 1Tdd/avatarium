@@ -28,6 +28,9 @@ export function fillCounts(text: string, catalog: Catalog) {
   return text.replace(/\{(\w+)\}/g, (all, key: string) => values[key] ?? all);
 }
 
+/** The configured contact address, or nothing when it is missing or not a plain email address. */
+export const contactEmail = (value?: string) => (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(value ?? '') ? value! : '');
+
 /** Returns the configured TorBox referral link only when it is a valid HTTPS torbox.app URL. */
 export function torboxReferralUrl(url?: string) {
   if (!url) return '';
