@@ -58,7 +58,12 @@ export default function Privacy() {
             <li>that the work is yours, or for whom you are writing;</li>
             <li>how we can reach you, if we need to ask something.</li>
           </ul>
-          <p>Once a request is confirmed, the pictures are removed from this website, from the shared pCloud folder and from the complete ZIP. Copies that people saved to their own storage earlier are out of our reach. Requests are read by volunteers, so an answer can take a few days.</p>
+          <p>Once a request is confirmed, the pictures are removed from this website, from the shared pCloud folder and from the complete ZIP. Copies that people saved to their own storage earlier are out of our reach.</p>
+          <h3>How long it takes</h3>
+          <ul>
+            <li><strong>Copyright:</strong> for a request sent to us the law sets no number of days, it asks for prompt action. Requests are handled without undue delay.</li>
+            <li><strong>Your personal data,</strong> for example a picture of you or a message you sent: you get an answer without undue delay and within one month at the latest, as set by <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Article 12(3) of the GDPR</a>. Complex cases may take up to two more months; you would be told why within the first one.</li>
+          </ul>
         </div>
         <div className="actions">
           <Link className="button" to="/request?type=removal">Start a removal request <Icon name="arrow" size={18} /></Link>

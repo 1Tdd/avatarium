@@ -158,7 +158,11 @@ export default function Request() {
           </p>
         </aside>
       </div>
-      <p className="small muted measure">Requests are read by volunteers, so a pack may take time or may not be possible. Artwork always belongs to its owners.</p>
+      <p className="small muted measure">
+        {kind === 'removal'
+          ? <>Copyright requests are handled without undue delay; requests about your personal data are answered within one month. <Link to="/privacy#removal">Details</Link></>
+          : 'Requests are read by volunteers, so a pack may take time or may not be possible. Artwork always belongs to its owners.'}
+      </p>
     </section>
   );
 }

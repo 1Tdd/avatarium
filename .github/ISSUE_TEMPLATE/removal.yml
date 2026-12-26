@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Issues are public: please leave out private details such as addresses or phone numbers.
-        Requests are read by volunteers, so an answer can take a few days.
+        Copyright requests are handled without undue delay. Requests about your personal data are answered within one month.
         Sent from the website? The fields are already filled in: check them and press **Create**.
   - type: input
     id: name
