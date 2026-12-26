@@ -14364,6 +14364,14 @@
     "width": 160,
     "height": 160,
     "animated": false
+   },
+   {
+    "name": "Kids",
+    "path": "Netflix - Classics/Kids.png",
+    "bytes": 20116,
+    "width": 190,
+    "height": 190,
+    "animated": false
    }
   ]
  },
@@ -15342,8 +15350,8 @@
     "animated": false
    },
    {
-    "name": "Clay Jensen - 13 Reasons Why",
-    "path": "Netflix - General/Clay Jensen - 13 Reasons Why.png",
+    "name": "Denver - Money Heist",
+    "path": "Netflix - General/Denver - Money Heist.png",
     "bytes": 65569,
     "width": 190,
     "height": 190,
