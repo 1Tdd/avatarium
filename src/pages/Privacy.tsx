@@ -29,7 +29,7 @@ export default function Privacy() {
       <div className="prose-grid">
         <section>
           <h2>What stays in your browser</h2>
-          <p>Your selected packs, your My Pack avatars and your Who’s Watching preview are saved in your own browser, so they are still there next time. They are never sent to this website.</p>
+          <p>Your selected packs, your My Pack avatars and your Who’s Watching preview are saved in your own browser, so they are still there next time. So is your choice to hide a message. They are never sent to this website.</p>
           <p>To erase them, empty them on <Link to="/selection">My selection</Link> and on the <Link to="/preview">preview</Link>, or clear this site’s data in your browser.</p>
         </section>
         <section>

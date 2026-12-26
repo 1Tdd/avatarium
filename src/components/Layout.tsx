@@ -8,6 +8,7 @@ import {useScrollMemory} from '../lib/scroll';
 import {torboxReferralUrl} from '../lib/text';
 import {Icon} from './Icon';
 import {PickBar} from './PickButton';
+import {DownloadTray} from './DownloadTray';
 import {LogoMark, TorBoxMark} from './Logo';
 
 export function Layout() {
@@ -70,6 +71,7 @@ export function Layout() {
         <Outlet />
       </main>
       <PickBar />
+      <DownloadTray />
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-brand">

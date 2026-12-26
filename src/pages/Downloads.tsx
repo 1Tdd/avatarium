@@ -7,7 +7,7 @@ import {useCloud} from '../components/CloudDialog';
 import {manifestsZip, formatBytes, formatCount, avatarCount} from '../lib/pcloud';
 import {Icon} from '../components/Icon';
 import {librarySpace} from '../lib/text';
-import {ManifestButton, LibraryButton} from '../components/DownloadButton';
+import {ManifestButton, LibraryButton, ZipButton} from '../components/DownloadButton';
 
 export default function Downloads() {
   const {catalog, config} = useLibrary();
@@ -77,7 +77,7 @@ export default function Downloads() {
               <h3>Separate pack manifests</h3>
               <p>{catalog.packCount} JSON files · one pack each · {audit?.manifests ? formatBytes(audit.manifests.bytes) : 'small ZIP'}</p>
             </div>
-            {config.downloadsEnabled ? <div className="row-actions">{manifestsZip(config, catalog).map((part, i, all) => <a className="button ghost" key={i} href={part.url}>{all.length > 1 ? `Part ${i + 1} (${part.count})` : 'Download'} <Icon name="download" size={16} /></a>)}</div> : <button className="button ghost" disabled>Unavailable</button>}
+            {config.downloadsEnabled ? <div className="row-actions">{manifestsZip(config, catalog).map((part, i, all) => <ZipButton className="button ghost" key={i} url={part.url}>{all.length > 1 ? `Part ${i + 1} (${part.count})` : 'Download'} <Icon name="download" size={16} /></ZipButton>)}</div> : <button className="button ghost" disabled>Unavailable</button>}
           </div>
           <div className="download-row">
             <div>

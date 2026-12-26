@@ -2,7 +2,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import type {Avatar, Catalog} from '../types';
 import {useLibrary} from '../lib/data';
-import {thumbUrl, loadAnimation, formatBytes, avatarDownloadUrl} from '../lib/pcloud';
+import {thumbUrl, loadAnimation, formatBytes, avatarDownloadUrl, savePicture} from '../lib/pcloud';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Icon} from './Icon';
 import {PickButton} from './PickButton';
@@ -97,7 +97,9 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [saving, setSaving] = useState(false);
+  const [saving, setSaving] = useState<'' | 'busy' | 'done'>('');
+  const current = useRef(avatar.id);
+  current.current = avatar.id;
   const [link, setLink] = useState<'' | 'copied' | 'shown'>('');
   const address = packId ? `${location.origin}/packs/${packId}?avatar=${avatar.id}` : '';
 
@@ -111,14 +113,20 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   }
 
   async function save() {
-    setSaving(true);
+    const mine = () => current.current === avatar.id;
+    setSaving('busy');
     setError('');
     try {
-      location.assign(await avatarDownloadUrl(config, avatar));
+      await savePicture(config, avatar);
+      if (mine()) setSaving('done');
     } catch {
-      setError('The picture could not be downloaded. Please try again in a moment.');
-    } finally {
-      setTimeout(() => setSaving(false), 1500);
+      // Second way: pCloud's own address, which the browser downloads by itself.
+      try {
+        location.assign(await avatarDownloadUrl(config, avatar));
+      } catch {
+        if (mine()) setError('The picture could not be downloaded. Please try again in a moment.');
+      }
+      if (mine()) setSaving('');
     }
   }
 
@@ -162,6 +170,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
     stop();
     setError('');
     setLink('');
+    setSaving('');
   }, [avatar.id, stop]);
 
   const go = useCallback((step: number) => onIndex((index + step + avatars.length) % avatars.length), [index, avatars.length, onIndex]);
@@ -264,8 +273,8 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
           </button>
         ) : null}
         {config.downloadsEnabled ? (
-          <button className="button ghost" disabled={saving} onClick={save}>
-            <Icon name="download" size={18} /> {saving ? 'Starting download…' : 'Download picture'}
+          <button className="button ghost" disabled={saving === 'busy'} onClick={save}>
+            <Icon name={saving === 'done' ? 'check' : 'download'} size={18} /> {saving === 'busy' ? 'Downloading…' : saving === 'done' ? 'Picture saved' : 'Download picture'}
           </button>
         ) : null}
         {packId ? (
@@ -274,7 +283,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
           </button>
         ) : null}
       </div>
-      <p className="sr-only" role="status">{link === 'copied' ? 'Link copied' : ''}</p>
+      <p className="sr-only" role="status">{saving === 'done' ? 'Picture saved' : link === 'copied' ? 'Link copied' : ''}</p>
       {link === 'shown' ? <p className="small share-note center">{address}</p> : null}
       {avatar.animated && !url && !error ? <p className="small muted center">Plays only on request and downloads {formatBytes(avatar.bytes)}.</p> : null}
       {error ? <p role="alert" className="error-text center">{error}</p> : null}

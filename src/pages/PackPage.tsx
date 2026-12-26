@@ -8,7 +8,7 @@ import {PackCard, SelectButton, formatLabel} from '../components/PackCard';
 import {Icon} from '../components/Icon';
 import {PickButton} from '../components/PickButton';
 import {buildIndex, search} from '../lib/search';
-import {ManifestButton} from '../components/DownloadButton';
+import {ManifestButton, ZipButton} from '../components/DownloadButton';
 import {relatedPacks} from '../lib/related';
 
 const PAGE_SIZE = 60;
@@ -122,9 +122,9 @@ function PackContent({id}: {id: string}) {
           </ul>
           <div className="actions">
             {config.downloadsEnabled ? (
-              <a className="button" href={packZip(config, summary)}>
+              <ZipButton url={packZip(config, summary)} guide="/guide?path=selected&step=3">
                 <Icon name="download" size={18} /> Download pack
-              </a>
+              </ZipButton>
             ) : (
               <button className="button" disabled>Download unavailable</button>
             )}

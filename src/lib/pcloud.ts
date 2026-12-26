@@ -31,11 +31,11 @@ export function packZip(c: Config, p: Pack) {
  * so one ZIP holds at most 140 packs; larger selections are split into parts.
  */
 export const SELECTION_ZIP_LIMIT = 140;
-export function selectionZip(c: Config, packs: Pack[]) {
+export function selectionZip(c: Config, packs: Pack[], part?: number) {
   return zipUrl(c, {
     folderids: packs.map(p => p.folderId).join(','),
     fileids: packs.map(p => p.manifestId).join(','),
-    filename: 'AVATARIUM.zip',
+    filename: part ? `AVATARIUM_part_${part}.zip` : 'AVATARIUM.zip',
   });
 }
 
@@ -123,15 +123,6 @@ export const formatCount = (n: number) => n.toLocaleString('en-US');
 /** "1 avatar", "12 avatars". */
 export const avatarCount = (n: number) => `${formatCount(n)} ${n === 1 ? 'avatar' : 'avatars'}`;
 
-export async function downloadManifest(c: Config, id: number, name: string) {
-  const response = await fetch(apiUrl(c, 'getpubtextfile', {fileid: id, forcedownload: 1}), {signal: AbortSignal.timeout(25000)});
-  if (!response.ok) throw Error('pCloud could not provide the manifest.');
-  const text = await response.text();
-  const parsed = JSON.parse(text);
-  if (!parsed.title || !Array.isArray(parsed.images)) throw Error('pCloud returned an unavailable or invalid manifest.');
-  saveBlob(new Blob([text], {type: 'application/json'}), name);
-}
-
 /** Hands a file made in the browser to its downloads. */
 export function saveBlob(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -175,19 +166,17 @@ async function readAll(r: Response, limit: number, onBytes?: (n: number) => void
 
 const STALLED = 45000;
 
-/** Some pictures as one small ZIP packed by pCloud. Gives up when nothing arrives for a while. */
-export async function fetchPictures(c: Config, ids: string[], limit: number, signal: AbortSignal, onBytes: (n: number) => void) {
+/** Runs a transfer that is given up when nothing arrives for a while; "alive" is called for every piece received. */
+async function guarded<T>(signal: AbortSignal, transfer: (signal: AbortSignal, alive: () => void) => Promise<T>) {
   const control = new AbortController();
   const stop = () => control.abort();
   signal.addEventListener('abort', stop);
   if (signal.aborted) stop();
   let timer = setTimeout(stop, STALLED);
   try {
-    const response = await fetch(zipUrl(c, {fileids: ids.join(','), filename: 'pictures.zip'}), {signal: control.signal});
-    return await readAll(response, limit, n => {
+    return await transfer(control.signal, () => {
       clearTimeout(timer);
       timer = setTimeout(stop, STALLED);
-      onBytes(n);
     });
   } catch (e) {
     // Only the visitor's own "Cancel" counts as an abort; a stalled download may be tried again.
@@ -199,17 +188,94 @@ export async function fetchPictures(c: Config, ids: string[], limit: number, sig
   }
 }
 
-/** Fetches one original animated file (wrapped in a ZIP by pCloud) and returns a temporary Blob URL. */
-export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
-  if (a.bytes > c.previewLimitBytes) throw Error('This animation is too large for an inline preview. Open it on pCloud instead.');
-  const r = await fetch(zipUrl(c, {fileids: a.id, filename: 'preview.zip'}), {signal});
-  const bytes = await readAll(r, c.previewLimitBytes + 1048576);
+/** Some pictures as one small ZIP packed by pCloud. */
+export function fetchPictures(c: Config, ids: string[], limit: number, signal: AbortSignal, onBytes: (n: number) => void = () => {}) {
+  return guarded(signal, async (own, alive) => {
+    const response = await fetch(zipUrl(c, {fileids: ids.join(','), filename: 'pictures.zip'}), {signal: own});
+    return readAll(response, limit, n => {
+      alive();
+      onBytes(n);
+    });
+  });
+}
+
+/** One manifest as a file, checked before it is saved. */
+export function fetchManifest(c: Config, id: number, signal: AbortSignal) {
+  return guarded(signal, async own => {
+    const response = await fetch(apiUrl(c, 'getpubtextfile', {fileid: id, forcedownload: 1}), {signal: own});
+    if (!response.ok) throw Error('pCloud could not provide the manifest.');
+    const text = await response.text();
+    const parsed = JSON.parse(text);
+    if (!parsed.title || !Array.isArray(parsed.images)) throw Error('pCloud returned an unavailable or invalid manifest.');
+    return new Blob([text], {type: 'application/json'});
+  });
+}
+
+/**
+ * Receives a ZIP packed by pCloud, reporting its progress. Returns nothing when the ZIP is larger than
+ * the limit, and fails when pCloud answers with an error (which it sends as a normal page) or when the
+ * file is not complete.
+ */
+export function fetchZip(url: string, limit: number, signal: AbortSignal, report: (received: number, total: number) => void) {
+  return guarded(signal, async (own, alive) => {
+    const response = await fetch(url, {signal: own, cache: 'no-store'});
+    if (!response.ok || !response.body || !/zip/.test(response.headers.get('content-type') ?? '')) {
+      void response.body?.cancel();
+      throw Error('pCloud could not provide the ZIP.');
+    }
+    const total = Number(response.headers.get('content-length')) || 0;
+    if (total > limit) {
+      void response.body.cancel();
+      return null;
+    }
+    alive();
+    report(0, total);
+    const reader = response.body.getReader();
+    // Finished pieces become Blobs, which the browser may keep on disk instead of in memory.
+    const pieces: Blob[] = [];
+    let chunks: BlobPart[] = [];
+    let held = 0;
+    let received = 0;
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      alive();
+      chunks.push(value);
+      held += value.length;
+      received += value.length;
+      if (held >= 8e6) {
+        pieces.push(new Blob(chunks));
+        chunks = [];
+        held = 0;
+      }
+      report(received, total);
+    }
+    if (!received || (total && received !== total)) throw Error('The ZIP is not complete.');
+    return new Blob([...pieces, ...chunks], {type: 'application/zip'});
+  });
+}
+
+/** One original file: pCloud wraps it in a ZIP, because only its ZIPs may be read by a website. */
+async function fetchOriginal(c: Config, a: Avatar, limit: number, signal: AbortSignal) {
+  const bytes = await fetchPictures(c, [a.id], limit + 1048576, signal);
   const {unzipSync} = await import('fflate');
   const filename = a.path.split('/').pop()!;
-  const extracted = unzipSync(bytes, {filter: file => file.name === filename && file.originalSize === a.bytes});
-  const file = extracted[filename];
-  if (!file || file.length !== a.bytes) throw Error('pCloud could not provide the expected preview.');
+  const file = unzipSync(bytes, {filter: f => f.name === filename && f.originalSize === a.bytes})[filename];
+  if (!file || file.length !== a.bytes) throw Error('pCloud could not provide the expected picture.');
+  const type = {png: 'image/png', gif: 'image/gif', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg'}[filename.split('.').pop()!.toLowerCase()] ?? 'application/octet-stream';
+  return {filename, blob: new Blob([file.slice().buffer as ArrayBuffer], {type})};
+}
+
+/** Saves one original picture under its own file name, and returns once it has been received completely. */
+export async function savePicture(c: Config, a: Avatar) {
+  const {filename, blob} = await fetchOriginal(c, a, a.bytes, new AbortController().signal);
+  saveBlob(blob, filename);
+}
+
+/** Fetches one original animated file and returns a temporary Blob URL. */
+export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
+  if (a.bytes > c.previewLimitBytes) throw Error('This animation is too large for an inline preview. Open it on pCloud instead.');
+  const {blob} = await fetchOriginal(c, a, c.previewLimitBytes, signal);
   if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-  const type = filename.toLowerCase().endsWith('.gif') ? 'image/gif' : 'image/webp';
-  return URL.createObjectURL(new Blob([file.slice().buffer as ArrayBuffer], {type}));
+  return URL.createObjectURL(blob);
 }

@@ -1,66 +1,70 @@
-import {useState} from 'react';
-import {useLibrary} from '../lib/data';
-import {downloadManifest, fullZip, libraryArchiveUrl} from '../lib/pcloud';
+import type {ReactNode} from 'react';
+import {useArchiveBytes, useLibrary} from '../lib/data';
+import {downloads, hand, useDownloading, zipRequest} from '../lib/downloads';
+import {fetchManifest, fullZip, libraryArchiveUrl} from '../lib/pcloud';
 import {Icon} from './Icon';
 
-export function ManifestButton({id, filename, label = 'Download manifest'}: {id: number; filename: string; label?: string}) {
-  const {config} = useLibrary();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+/**
+ * A link to a ZIP packed by pCloud. A plain click downloads it with progress and a finished message; the
+ * address stays a normal link for everything else, such as copying it or opening it in a new tab.
+ */
+export function ZipButton({url, guide, className = 'button', children}: {url: string; guide?: string; className?: string; children: ReactNode}) {
+  const busy = useDownloading(url);
   return (
-    <div className="download-control">
-      <button
-        className="button ghost"
-        disabled={busy || !config.downloadsEnabled}
-        onClick={async () => {
-          setBusy(true);
-          setError('');
-          try {
-            await downloadManifest(config, id, filename);
-          } catch {
-            setError('Download unavailable. Try again, or');
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        {!config.downloadsEnabled ? 'Unavailable' : busy ? 'Preparing…' : label}
-      </button>
-      {error ? (
-        <p role="alert" className="error-text small">
-          {error} <a href={config.shareUrl} target="_blank" rel="noopener noreferrer">open the library on pCloud</a>.
-        </p>
-      ) : null}
-    </div>
+    <a
+      className={className}
+      href={url}
+      aria-busy={busy || undefined}
+      onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        downloads.start(zipRequest(url, guide));
+      }}
+    >
+      {busy ? 'Downloading…' : children}
+    </a>
   );
 }
 
-/** Downloads the complete library: the ready-made archive when there is one, otherwise a ZIP packed on request. */
+export function ManifestButton({id, filename, label = 'Download manifest', className = 'button ghost'}: {id: number; filename: string; label?: string; className?: string}) {
+  const {config} = useLibrary();
+  const key = `manifest-${id}`;
+  const busy = useDownloading(key);
+  return (
+    <button className={className} disabled={busy || !config.downloadsEnabled} onClick={() => downloads.start({key, name: filename, run: signal => fetchManifest(config, id, signal)})}>
+      {!config.downloadsEnabled ? 'Unavailable' : busy ? 'Downloading…' : label}
+    </button>
+  );
+}
+
+/**
+ * Downloads the complete library: the ready-made archive when there is one, otherwise a ZIP packed on
+ * request. pCloud does not let a website read the archive, so the browser downloads it by itself.
+ */
 export function LibraryButton({className = 'button ghost block', label = 'Download ZIP'}: {className?: string; label?: string}) {
   const {config, catalog} = useLibrary();
-  const [busy, setBusy] = useState(false);
+  const bytes = useArchiveBytes();
   const packed = fullZip(config, catalog);
+  const busy = useDownloading(packed);
   if (!config.downloadsEnabled) return <button className={className} disabled>Unavailable</button>;
-  if (!config.libraryArchive) {
-    return <a className={className} href={packed}>{label} <Icon name="download" size={16} /></a>;
-  }
   return (
     <a
       className={className}
       href={packed}
-      aria-busy={busy}
-      onClick={async e => {
-        // Without JavaScript, or if pCloud refuses, the link still downloads the ZIP packed on request.
+      aria-busy={busy || undefined}
+      onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        if (busy) return;
-        setBusy(true);
-        try {
-          location.assign(await libraryArchiveUrl(config));
-        } catch {
-          location.assign(packed);
-        } finally {
-          setTimeout(() => setBusy(false), 4000);
-        }
+        const onRequest = zipRequest(packed, '/guide?path=manual&step=3');
+        downloads.start({
+          ...onRequest,
+          total: bytes,
+          run: async (signal, report) => {
+            const ready = await libraryArchiveUrl(config).catch(() => '');
+            if (signal.aborted) throw Error('Cancelled.');
+            return ready ? hand(ready) : onRequest.run(signal, report);
+          },
+        });
       }}
     >
       {busy ? 'Starting download…' : label} <Icon name="download" size={16} />

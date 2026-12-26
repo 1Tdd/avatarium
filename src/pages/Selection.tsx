@@ -3,10 +3,10 @@ import {Link, useSearchParams} from 'react-router-dom';
 import {encodeSelection, decodeSelection} from '../lib/share';
 import {useLibrary, useArchiveBytes} from '../lib/data';
 import {useSelection} from '../lib/selection';
-import {selectionZip, manifestsZip, manifestsZipFor, formatBytes, formatCount, avatarCount, downloadManifest, SELECTION_ZIP_LIMIT} from '../lib/pcloud';
+import {selectionZip, manifestsZip, manifestsZipFor, formatBytes, formatCount, avatarCount, SELECTION_ZIP_LIMIT} from '../lib/pcloud';
 import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
-import {LibraryButton} from '../components/DownloadButton';
+import {LibraryButton, ManifestButton, ZipButton} from '../components/DownloadButton';
 import {MyPack} from '../components/MyPack';
 import {myPack, useMyPack} from '../lib/mypack';
 import {focusNext} from '../lib/focus';
@@ -18,8 +18,6 @@ export default function Selection() {
   const archiveBytes = useArchiveBytes();
   const {packs, remove, clear, addMany, all} = useSelection();
   const singles = useMyPack().avatars.length;
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState('');
   const [expanded, setExpanded] = useState(false);
   const [shareNote, setShareNote] = useState('');
   const [params, setParams] = useSearchParams();
@@ -82,24 +80,13 @@ export default function Selection() {
   // pCloud builds each ZIP from the IDs in the URL, so very large selections are split into parts.
   const manifestParts = (list: {url: string; count: number}[]) =>
     list.map((part, i) => (
-      <a className="button ghost block" key={i} href={part.url}>
+      <ZipButton className="button ghost block" key={i} url={part.url}>
         {list.length > 1 ? `Manifests only, part ${i + 1} of ${list.length} (ZIP)` : 'Manifests only (ZIP)'}
-      </a>
+      </ZipButton>
     ));
   const parts = Array.from({length: Math.ceil(packs.length / SELECTION_ZIP_LIMIT)}, (_, i) => packs.slice(i * SELECTION_ZIP_LIMIT, (i + 1) * SELECTION_ZIP_LIMIT));
   const listed = expanded ? packs : packs.slice(0, LIST_PREVIEW);
   const addEverything = () => addMany(catalog.packs.map(p => p.id));
-
-  async function manifest() {
-    setBusy(true);
-    setNote('');
-    try {
-      await downloadManifest(config, packs[0].manifestId, packs[0].manifest);
-    } catch {
-      setNote('The manifest could not be downloaded. Try again, or open the library on pCloud.');
-    }
-    setBusy(false);
-  }
 
   if (!packs.length && singles) {
     return (
@@ -194,15 +181,15 @@ export default function Selection() {
           ) : all ? (
             <LibraryButton className="button block" label="Download complete ZIP" />
           ) : parts.length === 1 ? (
-            <a className="button block" href={selectionZip(config, packs)}>
+            <ZipButton className="button block" url={selectionZip(config, packs)} guide="/guide?path=selected&step=3">
               <Icon name="download" size={18} /> Download selection ZIP
-            </a>
+            </ZipButton>
           ) : (
             <div className="zip-parts">
               {parts.map((part, i) => (
-                <a className={'button block' + (i ? ' ghost' : '')} key={i} href={selectionZip(config, part)}>
+                <ZipButton className={'button block' + (i ? ' ghost' : '')} key={i} url={selectionZip(config, part, i + 1)} guide="/guide?path=selected&step=3">
                   <Icon name="download" size={18} /> ZIP part {i + 1} of {parts.length} <span className="small">({part.length} packs)</span>
-                </a>
+                </ZipButton>
               ))}
               <p className="small muted">Large selections come in {parts.length} parts. Extract them all into the same folder.</p>
             </div>
@@ -212,14 +199,11 @@ export default function Selection() {
           ) : packs.length > 1 ? (
             config.downloadsEnabled ? manifestParts(manifestsZipFor(config, packs)) : null
           ) : (
-            <button className="button ghost block" disabled={busy || !config.downloadsEnabled} onClick={manifest}>
-              {busy ? 'Downloading…' : 'Manifest only'}
-            </button>
+            <ManifestButton className="button ghost block" id={packs[0].manifestId} filename={packs[0].manifest} label="Manifest only" />
           )}
-          {note ? <p className="small muted" role="status">{note}</p> : null}
           <p className="small muted">
             {all
-              ? <>The ZIP contains the <code>AVATARIUM</code> folder. Extract it and upload that folder to your storage. It is a single large file, so keep the tab open until the download finishes.</>
+              ? <>The ZIP contains the <code>AVATARIUM</code> folder. Extract it and upload that folder to your storage. It is a single large file: your browser shows its progress and tells you when it is complete.</>
               : <>Extract the ZIP, then upload its contents into <code>AVATARIUM</code> on your storage. pCloud packs the archive on request, so it downloads as one file.</>}
           </p>
           <button className="text-link" onClick={share}><Icon name="external" size={16} /> Copy a link to this selection</button>
