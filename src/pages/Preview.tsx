@@ -41,7 +41,7 @@ export default function Preview() {
   const results = useMemo(() => {
     const q = normalize(deferred.trim());
     if (!index || q.length < 2) return [];
-    const found = index.filter(x => normalize(x.name + ' ' + x.original + ' ' + (packs.get(x.pack)?.title ?? '')).includes(q));
+    const found = index.filter(x => normalize(x.name + ' ' + (packs.get(x.pack)?.title ?? '')).includes(q));
     return found.sort((a, b) => Number(normalize(b.name).startsWith(q)) - Number(normalize(a.name).startsWith(q))).slice(0, RESULTS);
   }, [index, deferred, packs]);
 

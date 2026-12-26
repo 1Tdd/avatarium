@@ -19,6 +19,17 @@ try {
   /* No header file: serve without the extra headers. */
 }
 
+// Old addresses of renamed packs, read from dist/_redirects.
+const moved = new Map();
+try {
+  for (const line of readFileSync(resolve(root, '_redirects'), 'utf8').split('\n')) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    if (to) moved.set(from, {to, code: Number(code) || 302});
+  }
+} catch {
+  /* No redirect file: nothing has moved. */
+}
+
 const isFile = file => existsSync(file) && statSync(file).isFile();
 
 const server = http.createServer((req, res) => {
@@ -31,9 +42,12 @@ const server = http.createServer((req, res) => {
   const target = resolve(root, '.' + clean);
   if (target !== root && !target.startsWith(root + sep)) { res.writeHead(403); res.end('Forbidden'); return; }
 
+  const move = moved.get(clean);
+  if (move) { res.writeHead(move.code, {Location: move.to, ...security}); res.end(); return; }
+
   let file = clean === '/' ? resolve(root, 'index.html') : isFile(target) ? target : isFile(target + '.html') ? target + '.html' : null;
   let status = 200;
-  if (!file || clean === '/_headers') {
+  if (!file || clean === '/_headers' || clean === '/_redirects') {
     if (extname(clean) && extname(clean) !== '.html') { res.writeHead(404); res.end('File not found'); return; }
     file = resolve(root, '404.html');
     status = 404;

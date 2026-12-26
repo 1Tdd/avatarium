@@ -110,7 +110,7 @@ export default function Catalog() {
     const found: SearchEntry[] = [];
     if (q && searchIndex) {
       for (const x of searchIndex) {
-        if (normalize(x.name + ' ' + x.original).includes(q)) {
+        if (normalize(x.name).includes(q)) {
           const list = matches.get(x.pack) ?? [];
           if (!list.includes(x.name)) list.push(x.name);
           matches.set(x.pack, list);
