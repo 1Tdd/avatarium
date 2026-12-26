@@ -7,15 +7,17 @@ remote=json.loads((ROOT/'audit/pcloud-share-current.json').read_text('utf8'))['m
 files={f['name']:f for f in remote['contents']}
 rows=json.loads((ROOT/'audit/label-provenance.json').read_text('utf8'))
 provenance={(r['pack'],r['nome_nuovo']):r['metodo'] for r in rows}
+categories=json.loads((ROOT/'scripts/categories.json').read_text('utf8'))
+CATEGORY={folder:name for name,folders in categories['packs'].items() for folder in folders}
 out=ROOT/'public/data';(out/'packs').mkdir(parents=True,exist_ok=True)
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 pack_summaries=[];search=[];all_images=[]
 for p in source:
  folder=p['folder'];pid=slug(folder);rf=files[folder];rfiles={f['name']:f for f in rf['contents']};images=[]
- title=folder.split(' - ',1)[1];universe=title if p['platform']=='Disney Plus' else 'Independent collections'
- if title in ['Disney Collection','Disney TV and Junior']:universe='Disney'
- if p['platform'] in ['PlayStation','Xbox One','Xbox 360','Steam','Rockstar Games']:universe='Games'
- if p['platform']=='Crunchyroll':universe='Anime'
+ title=folder.split(' - ',1)[1]
+ # The category filter of the site. A new pack must be placed in scripts/categories.json first, so none ends up in a vague group.
+ universe=CATEGORY.get(folder) or categories['platforms'].get(p['platform'])
+ assert universe,f'{folder}: add it to a category in scripts/categories.json'
  franchises=[]
  if title not in ['General','Other','PS One Classics','PS2 Classics','Adults','Animated Avatars','Pop Culture Animated','Disney Collection','Disney TV and Junior','Wildlife','20th Century','Marvel','Pixar','Star Wars','Rockstar Icons','Classics']:
   franchise=re.sub(r' (Season \d+|S\d+.*|II|III|IV)$','',title);franchises.append(franchise)

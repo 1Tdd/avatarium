@@ -44,7 +44,7 @@ export default function Home() {
   }, [catalog]);
 
   const [seed, setSeed] = useState(0);
-  const picks = useMemo(() => shuffled(catalog.packs.filter(p => p.preview.length >= 3)).slice(0, 6), [catalog, seed]);
+  const picks = useMemo(() => shuffled(catalog.packs.filter(p => p.preview.length >= 3)).slice(0, 8), [catalog, seed]);
   // Packs saved after the first upload, newest first, taking turns between platforms so one big batch does not fill the row.
   const recent = useMemo(() => {
     const first = catalog.packs.reduce((d, p) => (p.added < d ? p.added : d), catalog.packs[0]?.added ?? '');
@@ -56,7 +56,7 @@ export default function Home() {
       const lists = [...groups.values()];
       return Array.from({length: Math.max(...lists.map(l => l.length))}, (_, i) => lists.map(l => l[i]).filter(Boolean)).flat();
     });
-    return {packs: ordered.slice(0, 6), count: newer.length, since: first};
+    return {packs: ordered.slice(0, 8), count: newer.length, since: first};
   }, [catalog]);
   const animatedPacks = useMemo(() => catalog.packs.filter(p => p.animated > 0).sort((a, b) => b.animated - a.animated), [catalog]);
 
@@ -85,7 +85,7 @@ export default function Home() {
           </div>
           <form className="search-field hero-search" role="search" onSubmit={e => { e.preventDefault(); navigate(search.trim() ? `/packs?q=${encodeURIComponent(search.trim())}` : '/packs'); }}>
             <Icon name="search" />
-            <input type="search" aria-label="Search a character or a show" placeholder="Search a character: Eren, Joker, Pikachu…" value={search} onChange={e => setSearch(e.target.value)} />
+            <input type="search" aria-label="Search a character or a show" placeholder="Search a character: Eren, Joker…" value={search} onChange={e => setSearch(e.target.value)} />
             <button className="button small" type="submit">Search</button>
           </form>
           <dl className="hero-stats">
@@ -142,8 +142,10 @@ export default function Home() {
             </div>
             <Link className="text-link" to="/packs?sort=new">All new packs <Icon name="arrow" size={18} /></Link>
           </header>
-          <div className="pack-grid">
-            {recent.packs.map(p => <PackCard key={p.id} pack={p} />)}
+          <div className="pack-row">
+            <div className="pack-grid">
+              {recent.packs.map(p => <PackCard key={p.id} pack={p} />)}
+            </div>
           </div>
         </section>
       ) : null}
@@ -152,14 +154,16 @@ export default function Home() {
         <header className="section-head">
           <div>
             <p className="eyebrow">Discover</p>
-            <h2>Six packs, picked at random</h2>
+            <h2>Packs picked at random</h2>
           </div>
           <button className="button ghost" onClick={() => setSeed(x => x + 1)}>
             <Icon name="shuffle" size={18} /> Shuffle
           </button>
         </header>
-        <div className="pack-grid">
-          {picks.map(p => <PackCard key={p.id} pack={p} />)}
+        <div className="pack-row">
+          <div className="pack-grid">
+            {picks.map(p => <PackCard key={p.id} pack={p} />)}
+          </div>
         </div>
       </section>
 
@@ -213,7 +217,7 @@ export default function Home() {
           <li>
             <span className="step-number">1</span>
             <h3>Pick your packs</h3>
-            <p>Browse the catalog and add favourites to your selection — or simply take the whole library.</p>
+            <p>Browse the catalog and add favourites to your selection, collect single avatars in a pack of your own, or simply take the whole library.</p>
             <Link className="text-link" to="/packs">Explore packs</Link>
           </li>
           <li>

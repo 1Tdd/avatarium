@@ -6,7 +6,8 @@ import {useSelection} from '../lib/selection';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
-import {normalize} from '../lib/text';
+import {buildIndex, search} from '../lib/search';
+import {myPack, useMyPack, MAX_PICKS} from '../lib/mypack';
 
 const RESULTS = 24;
 
@@ -38,17 +39,19 @@ export default function Preview() {
   }, [attempt]);
 
   const packs = useMemo(() => new Map(catalog.packs.map(p => [p.id, p])), [catalog]);
-  const results = useMemo(() => {
-    const q = normalize(deferred.trim());
-    if (!index || q.length < 2) return [];
-    const found = index.filter(x => normalize(x.name + ' ' + (packs.get(x.pack)?.title ?? '')).includes(q));
-    return found.sort((a, b) => Number(normalize(b.name).startsWith(q)) - Number(normalize(a.name).startsWith(q))).slice(0, RESULTS);
-  }, [index, deferred, packs]);
+  const searchable = useMemo(() => (index ? buildIndex(catalog.packs, index) : null), [catalog, index]);
+  const {results, corrected} = useMemo(() => {
+    if (!searchable || deferred.trim().length < 2) return {results: [], corrected: ''};
+    const found = search(searchable, deferred, {byPack: true});
+    return {results: found.hits.slice(0, RESULTS), corrected: found.corrected};
+  }, [searchable, deferred]);
 
   const full = list.length >= MAX_PROFILES;
   const chosen = new Set(list.map(x => x.id));
   const sources = [...new Set(list.map(x => x.pack))].map(id => packs.get(id)).filter(p => !!p);
   const missing = sources.filter(p => !selection.has(p.id));
+  const picked = useMyPack().avatars;
+  const unpicked = list.filter(x => !picked.some(p => p.id === x.id));
 
   function surprise() {
     if (!index) return;
@@ -116,7 +119,7 @@ export default function Preview() {
         </div>
       ) : null}
       <p className="small muted" role="status">
-        {full ? `The preview holds ${MAX_PROFILES} profiles. Remove one to add another.` : deferred.trim().length < 2 ? 'Type at least two letters. You can also add avatars from any pack page.' : !index ? 'Searching…' : results.length ? `Pick an avatar to add it.` : 'No character found.'}
+        {full ? `The preview holds ${MAX_PROFILES} profiles. Remove one to add another.` : deferred.trim().length < 2 ? 'Type at least two letters. You can also add avatars from any pack page.' : !index ? 'Searching…' : results.length ? (corrected ? `Showing results for “${corrected}”.` : 'Pick an avatar to add it.') : 'No character found.'}
       </p>
       {results.length ? (
         <ul className="hit-grid">
@@ -144,16 +147,23 @@ export default function Preview() {
                   <Link to={`/packs/${p.id}`}>{p.title}</Link>
                 </span>
               ))}
-              . Add {sources.length === 1 ? 'that pack' : 'those packs'} to your selection to download {sources.length === 1 ? 'it' : 'them'} for your Jellyfin app.
+              . Take just {list.length === 1 ? 'this avatar' : `these ${list.length}`} as a small pack of your own, or add {sources.length === 1 ? 'the whole pack' : 'the whole packs'}.
             </p>
           </div>
-          {missing.length ? (
-            <button className="button" onClick={() => selection.addMany(missing.map(p => p.id))}>
-              <Icon name="plus" size={18} /> Add {missing.length} {missing.length === 1 ? 'pack' : 'packs'}
-            </button>
-          ) : (
-            <Link className="button" to="/selection">Open my selection <Icon name="arrow" size={18} /></Link>
-          )}
+          <div className="actions">
+            {unpicked.length ? (
+              <button className="button" disabled={picked.length + unpicked.length > MAX_PICKS} onClick={() => myPack.addMany(unpicked.map(x => ({id: x.id, name: x.avatar, pack: x.pack})))}>
+                <Icon name="plus" size={18} /> Add {unpicked.length === 1 ? 'it' : `the ${unpicked.length}`} to My Pack
+              </button>
+            ) : (
+              <Link className="button" to="/selection">Open my pack <Icon name="arrow" size={18} /></Link>
+            )}
+            {missing.length ? (
+              <button className="button ghost" onClick={() => selection.addMany(missing.map(p => p.id))}>
+                <Icon name="plus" size={18} /> Add {missing.length} {missing.length === 1 ? 'pack' : 'packs'}
+              </button>
+            ) : null}
+          </div>
         </div>
       ) : null}
       <p className="small muted">An illustration of your Jellyfin app’s screen, not the app itself. Your preview is stored only in this browser.</p>

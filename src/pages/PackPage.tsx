@@ -6,7 +6,8 @@ import {packZip, formatBytes, formatCount} from '../lib/pcloud';
 import {Thumbnail, Lightbox} from '../components/Media';
 import {PackCard, SelectButton, formatLabel} from '../components/PackCard';
 import {Icon} from '../components/Icon';
-import {normalize} from '../lib/text';
+import {PickBar, PickButton} from '../components/PickButton';
+import {buildIndex, search} from '../lib/search';
 import {ManifestButton} from '../components/DownloadButton';
 
 const PAGE_SIZE = 60;
@@ -89,13 +90,15 @@ function PackContent({id}: {id: string}) {
     return catalog.packs
       .filter(x => x.id !== summary.id && score(x) > 0)
       .sort((a, b) => score(b) - score(a) || Math.abs(a.title.localeCompare(summary.title)) - Math.abs(b.title.localeCompare(summary.title)))
-      .slice(0, 3);
+      .slice(0, 4);
   }, [catalog, summary]);
 
+  const index = useMemo(() => (p ? buildIndex([], p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated}))) : null), [p]);
   const filtered = useMemo(() => {
-    const q = normalize(query.trim());
-    return (p?.images ?? []).filter(x => (!q || normalize(x.name).includes(q)) && (!onlyAnimated || x.animated));
-  }, [p, query, onlyAnimated]);
+    const images = p?.images ?? [];
+    const hits = index && query.trim() ? new Set(search(index, query).hits.map(x => x.id)) : null;
+    return images.filter(x => (!hits || hits.has(x.id)) && (!onlyAnimated || x.animated));
+  }, [p, index, query, onlyAnimated]);
   const shown = filtered.slice(0, limit);
   const mixed = summary.animated > 0 && summary.animated < summary.count;
 
@@ -132,7 +135,7 @@ function PackContent({id}: {id: string}) {
             <SelectButton pack={summary} />
             <ManifestButton id={summary.manifestId} filename={summary.manifest} label="Manifest only" />
           </div>
-          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Building a set? Add packs to your selection and download them together.</p>
+          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Building a set? Add packs to your selection, or press <Icon name="plus" size={14} /> on single avatars to collect them in a pack of your own.</p>
         </div>
       </header>
 
@@ -172,6 +175,7 @@ function PackContent({id}: {id: string}) {
                   <Thumbnail avatar={a} size={240} alt="" />
                   {a.animated ? <span className="badge badge-animated"><Icon name="play" size={11} /><span className="sr-only">Animated</span></span> : null}
                 </button>
+                <PickButton compact avatar={{id: a.id, name: a.name, pack: summary.id}} />
                 <p title={a.name}>{a.name}</p>
               </li>
             ))}
@@ -213,8 +217,10 @@ function PackContent({id}: {id: string}) {
             <h2>More like this</h2>
             <Link className="text-link" to={`/packs?platform=${encodeURIComponent(summary.platform)}`}>All {summary.platform} packs <Icon name="arrow" size={18} /></Link>
           </header>
-          <div className="pack-grid">
-            {related.map(x => <PackCard key={x.id} pack={x} />)}
+          <div className="pack-row is-four">
+            <div className="pack-grid">
+              {related.map(x => <PackCard key={x.id} pack={x} />)}
+            </div>
           </div>
         </section>
       ) : null}
@@ -222,6 +228,7 @@ function PackContent({id}: {id: string}) {
       <p className="small muted">Character names come from the source library; descriptive labels are not confirmed identities. Original filenames and manifest references are preserved.</p>
 
       {selected !== null && filtered[selected] ? <Lightbox avatars={filtered} index={selected} onIndex={setSelected} onClose={() => setSelected(null)} packId={summary.id} /> : null}
+      <PickBar />
     </section>
   );
 }

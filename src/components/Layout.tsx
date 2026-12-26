@@ -3,6 +3,7 @@ import {Link, NavLink, Outlet, useLocation} from 'react-router-dom';
 import {useCloud} from './CloudDialog';
 import {useLibrary} from '../lib/data';
 import {useSelection} from '../lib/selection';
+import {useMyPack} from '../lib/mypack';
 import {torboxReferralUrl} from '../lib/text';
 import {Icon} from './Icon';
 import {LogoMark, TorBoxMark} from './Logo';
@@ -13,7 +14,8 @@ export function Layout() {
   const {config} = useLibrary();
   const cloud = useCloud();
   const selection = useSelection();
-  const count = selection.ids.length;
+  const singles = useMyPack().avatars.length;
+  const count = selection.ids.length + singles;
   const referralUrl = torboxReferralUrl(config.torboxReferralUrl);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export function Layout() {
             <NavLink to="/help">Help</NavLink>
             <NavLink to="/selection" className="nav-selection">
               <Icon name="stack" size={18} /> My selection
-              <span className={'count-pill' + (count ? ' has-items' : '')} aria-label={`${count} packs selected`}>{count}</span>
+              <span className={'count-pill' + (count ? ' has-items' : '')} aria-label={`${selection.ids.length} packs and ${singles} single avatars selected`}>{count}</span>
             </NavLink>
             <button className="button small" onClick={cloud}>
               <Icon name="cloud" size={18} /> Add to pCloud
@@ -88,6 +90,7 @@ export function Layout() {
             <Link to="/help">Troubleshooting &amp; FAQ</Link>
             <Link to="/request">Request a pack</Link>
             <Link to="/about">About this library</Link>
+            <Link to="/privacy">Privacy &amp; removal requests</Link>
             {referralUrl ? (
               <a href={referralUrl} target="_blank" rel="noopener noreferrer">
                 <TorBoxMark size={16} /> Support via TorBox <Icon name="external" size={14} />

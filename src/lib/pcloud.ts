@@ -129,19 +129,23 @@ export async function downloadManifest(c: Config, id: number, name: string) {
   const text = await response.text();
   const parsed = JSON.parse(text);
   if (!parsed.title || !Array.isArray(parsed.images)) throw Error('pCloud returned an unavailable or invalid manifest.');
-  const url = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
+  saveBlob(new Blob([text], {type: 'application/json'}), name);
+}
+
+/** Hands a file made in the browser to its downloads. */
+export function saveBlob(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  // Phones may ask before saving: keep the file available for a while.
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-/** Fetches one original animated file (wrapped in a ZIP by pCloud) and returns a temporary Blob URL. */
-export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
-  if (a.bytes > c.previewLimitBytes) throw Error('This animation is too large for an inline preview. Open it on pCloud instead.');
-  const r = await fetch(zipUrl(c, {fileids: a.id, filename: 'preview.zip'}), {signal});
-  if (!r.ok || !r.body) throw Error('The preview is unavailable.');
+/** Reads a whole answer, reporting its progress and refusing anything larger than expected. */
+async function readAll(r: Response, limit: number, onBytes?: (n: number) => void) {
+  if (!r.ok || !r.body) throw Error('pCloud did not answer.');
   const reader = r.body.getReader();
   let size = 0;
   const chunks: Uint8Array[] = [];
@@ -150,11 +154,12 @@ export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
       const part = await reader.read();
       if (part.done) break;
       size += part.value.length;
-      if (size > c.previewLimitBytes + 1048576) {
+      if (size > limit) {
         await reader.cancel();
-        throw Error('The preview exceeds the download limit.');
+        throw Error('The file exceeds the download limit.');
       }
       chunks.push(part.value);
+      onBytes?.(part.value.length);
     }
   } finally {
     reader.releaseLock();
@@ -165,6 +170,40 @@ export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
     bytes.set(x, offset);
     offset += x.length;
   }
+  return bytes;
+}
+
+const STALLED = 45000;
+
+/** Some pictures as one small ZIP packed by pCloud. Gives up when nothing arrives for a while. */
+export async function fetchPictures(c: Config, ids: string[], limit: number, signal: AbortSignal, onBytes: (n: number) => void) {
+  const control = new AbortController();
+  const stop = () => control.abort();
+  signal.addEventListener('abort', stop);
+  if (signal.aborted) stop();
+  let timer = setTimeout(stop, STALLED);
+  try {
+    const response = await fetch(zipUrl(c, {fileids: ids.join(','), filename: 'pictures.zip'}), {signal: control.signal});
+    return await readAll(response, limit, n => {
+      clearTimeout(timer);
+      timer = setTimeout(stop, STALLED);
+      onBytes(n);
+    });
+  } catch (e) {
+    // Only the visitor's own "Cancel" counts as an abort; a stalled download may be tried again.
+    if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+    throw e instanceof DOMException ? Error('The download stalled.') : e;
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', stop);
+  }
+}
+
+/** Fetches one original animated file (wrapped in a ZIP by pCloud) and returns a temporary Blob URL. */
+export async function loadAnimation(c: Config, a: Avatar, signal: AbortSignal) {
+  if (a.bytes > c.previewLimitBytes) throw Error('This animation is too large for an inline preview. Open it on pCloud instead.');
+  const r = await fetch(zipUrl(c, {fileids: a.id, filename: 'preview.zip'}), {signal});
+  const bytes = await readAll(r, c.previewLimitBytes + 1048576);
   const {unzipSync} = await import('fflate');
   const filename = a.path.split('/').pop()!;
   const extracted = unzipSync(bytes, {filter: file => file.name === filename && file.originalSize === a.bytes});

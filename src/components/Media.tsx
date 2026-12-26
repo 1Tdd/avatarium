@@ -5,6 +5,7 @@ import {useLibrary} from '../lib/data';
 import {thumbUrl, loadAnimation, formatBytes, avatarDownloadUrl} from '../lib/pcloud';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Icon} from './Icon';
+import {PickButton} from './PickButton';
 
 type Status = 'loading' | 'loaded' | 'failed';
 
@@ -86,7 +87,8 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
 
 /** Full preview with keyboard navigation. Animations download only on request. */
 export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: Avatar[]; index: number; onIndex: (i: number) => void; onClose: () => void; packId?: string}) {
-  const {config} = useLibrary();
+  const {config, catalog} = useLibrary();
+  const packTitle = catalog.packs.find(p => p.id === packId)?.title ?? '';
   const preview = useProfiles();
   const avatar = avatars[index];
   const dialog = useRef<HTMLDialogElement>(null);
@@ -96,6 +98,17 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [link, setLink] = useState<'' | 'copied' | 'shown'>('');
+  const address = packId ? `${location.origin}/packs/${packId}?avatar=${avatar.id}` : '';
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(address);
+      setLink('copied');
+    } catch {
+      setLink('shown');
+    }
+  }
 
   async function save() {
     setSaving(true);
@@ -103,7 +116,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
     try {
       location.assign(await avatarDownloadUrl(config, avatar));
     } catch {
-      setError('The picture could not be downloaded. Try again or open the library on pCloud.');
+      setError('The picture could not be downloaded. Please try again in a moment.');
     } finally {
       setTimeout(() => setSaving(false), 1500);
     }
@@ -135,6 +148,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   useEffect(() => {
     stop();
     setError('');
+    setLink('');
   }, [avatar.id, stop]);
 
   const go = useCallback((step: number) => onIndex((index + step + avatars.length) % avatars.length), [index, avatars.length, onIndex]);
@@ -155,7 +169,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
       urlRef.current = next;
       setUrl(next);
     } catch {
-      if (abort.current === control) setError(control.signal.aborted ? 'The preview timed out. You can try again.' : 'Preview unavailable. Try again or open the library on pCloud.');
+      if (abort.current === control) setError(control.signal.aborted ? 'The preview timed out. You can try again.' : 'The animation could not be loaded. Please try again in a moment.');
     } finally {
       clearTimeout(timer);
       if (abort.current === control) setBusy(false);
@@ -224,6 +238,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
             {busy ? 'Loading animation…' : url ? 'Stop' : 'Play animation'}
           </button>
         ) : null}
+        {packId ? <PickButton avatar={{id: avatar.id, name: avatar.name, pack: packId}} primary={!avatar.animated} /> : null}
         {packId ? (
           <button
             className={'button ' + (inPreview ? 'selected' : 'ghost')}
@@ -240,13 +255,18 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
             <Icon name="download" size={18} /> {saving ? 'Starting download…' : 'Download picture'}
           </button>
         ) : null}
-        <a className="button ghost" href={config.shareUrl} target="_blank" rel="noopener noreferrer">
-          Open on pCloud <Icon name="external" size={16} />
-        </a>
+        {packId ? (
+          <button className="button ghost" onClick={copyLink}>
+            <Icon name={link === 'copied' ? 'check' : 'link'} size={18} /> {link === 'copied' ? 'Link copied' : 'Copy link'}
+          </button>
+        ) : null}
       </div>
+      <p className="sr-only" role="status">{link === 'copied' ? 'Link copied' : ''}</p>
+      {link === 'shown' ? <p className="small share-note center">{address}</p> : null}
       {avatar.animated && !url && !error ? <p className="small muted center">Plays only on request and downloads {formatBytes(avatar.bytes)}.</p> : null}
       {error ? <p role="alert" className="error-text center">{error}</p> : null}
       {packId && inPreview ? <p className="small center"><Link className="text-link" to="/preview">See your Who’s Watching preview <Icon name="arrow" size={16} /></Link></p> : null}
+      {packId ? <p className="small center lightbox-report"><Link className="muted" to={`/request?type=name&name=${encodeURIComponent(`${packTitle}, ${avatar.name}`)}`}>Wrong name or picture?</Link></p> : null}
     </dialog>
   );
 }

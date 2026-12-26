@@ -7,6 +7,8 @@ import {selectionZip, manifestsZip, manifestsZipFor, formatBytes, formatCount, a
 import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
 import {LibraryButton} from '../components/DownloadButton';
+import {MyPack} from '../components/MyPack';
+import {useMyPack} from '../lib/mypack';
 
 const LIST_PREVIEW = 30;
 
@@ -14,6 +16,7 @@ export default function Selection() {
   const {catalog, config} = useLibrary();
   const archiveBytes = useArchiveBytes();
   const {packs, remove, clear, addMany, all} = useSelection();
+  const singles = useMyPack().avatars.length;
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -83,6 +86,24 @@ export default function Selection() {
     setBusy(false);
   }
 
+  if (!packs.length && singles) {
+    return (
+      <section className="page selection-page">
+        <header className="page-head">
+          <p className="eyebrow">My selection</p>
+          <h1>Your own pack.</h1>
+          {shared}
+          <p className="page-intro">Only the avatars you picked, in one ZIP that is ready for your Jellyfin app. You can add whole packs too: press the <Icon name="plus" size={18} /> on any pack.</p>
+        </header>
+        <MyPack />
+        <div className="actions after-grid">
+          <Link className="button ghost" to="/packs">Explore packs <Icon name="arrow" size={18} /></Link>
+        </div>
+        <p className="small muted">Your selection is stored only in this browser.</p>
+      </section>
+    );
+  }
+
   if (!packs.length) {
     return (
       <section className="page">
@@ -90,7 +111,7 @@ export default function Selection() {
           <p className="eyebrow">My selection</p>
           <h1>Nothing here yet.</h1>
           {shared}
-          <p className="page-intro">Tap the <Icon name="plus" size={18} /> on any pack to collect it here, then download everything as a single ZIP that is ready for your Jellyfin app. Want it all? Add the whole library in one go.</p>
+          <p className="page-intro">Tap the <Icon name="plus" size={18} /> on any pack, or on single avatars inside a pack, to collect them here. Then download everything ready for your Jellyfin app. Want it all? Add the whole library in one go.</p>
         </header>
         <div className="actions">
           <Link className="button large" to="/packs">Explore packs <Icon name="arrow" /></Link>
@@ -106,13 +127,17 @@ export default function Selection() {
         <p className="eyebrow">My selection</p>
         <h1>{all ? 'The whole library.' : 'Your own library.'}</h1>
         <p className="page-intro">
-          {all
+          {singles
+            ? 'The avatars you picked one by one, and the packs you chose whole. Each comes as a ZIP already laid out the way your Jellyfin app expects.'
+            : all
             ? `All ${catalog.packCount} packs in one ZIP, packed by pCloud and downloaded straight to you — image folders and manifests already laid out the way your Jellyfin app expects.`
             : `${parts.length > 1 ? 'ZIPs' : 'One ZIP'} with only the packs you chose — image folders and manifests already laid out the way your Jellyfin app expects.`}
         </p>
       </header>
 
       {shared}
+      {singles ? <MyPack /> : null}
+      {singles ? <header className="section-head packs-head"><h2>Whole packs</h2></header> : null}
       <div className="selection-layout">
         <div>
           <ul className="selection-list">
@@ -122,7 +147,7 @@ export default function Selection() {
                   {p.preview[0] ? <Thumbnail avatar={p.preview[0]} size={128} alt="" /> : null}
                 </Link>
                 <div>
-                  <h2><Link to={`/packs/${p.id}`}>{p.title}</Link></h2>
+                  <h3><Link to={`/packs/${p.id}`}>{p.title}</Link></h3>
                   <p className="pack-meta">{p.platform} · {avatarCount(p.count)} · {formatBytes(p.bytes)}</p>
                 </div>
                 <button className="icon-button" onClick={() => remove(p.id)} aria-label={`Remove ${p.title}`}>

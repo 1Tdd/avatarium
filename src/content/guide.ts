@@ -42,6 +42,7 @@ export const adding: Record<string, {title: string; steps: string[]}> = {
     title: 'Install only the packs you want',
     steps: [
       'While browsing, press the + on each pack you like. Open My selection and choose Download selection ZIP — it contains every chosen image folder with its manifest. A single pack can also be downloaded from its own page.',
+      'Only want a few pictures? Press the + on single avatars instead. They are collected in My Pack, on the same page, and downloaded as one new pack with a name of your choice.',
       'Extract the ZIP into your AVATARIUM folder, or create that folder if this is your first pack. Keep each image folder and the pack JSON beside it together.',
       'Upload the image folders and their manifests to the same location on your storage. A manifest-only download is enough only when that image folder is already complete.',
       'Adding more packs later works the same way: extract the new ZIP into the same folder and upload the new items.',
