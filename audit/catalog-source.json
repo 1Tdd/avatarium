@@ -42712,6 +42712,142 @@
   ]
  },
  {
+  "folder": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars",
+  "title": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars",
+  "manifest": "pack - Rockstar Games - Grand Theft Auto VI - WhatUp Avatars.json",
+  "platform": "Rockstar Games",
+  "images": [
+   {
+    "name": "Jason",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Jason.png",
+    "bytes": 420716,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Lucia",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Lucia.png",
+    "bytes": 704449,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Brian",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Brian.png",
+    "bytes": 810401,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Cal",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Cal.png",
+    "bytes": 609080,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Donnie",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Donnie.png",
+    "bytes": 476955,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Lori",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Lori.png",
+    "bytes": 692072,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Kenton",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Kenton.png",
+    "bytes": 819833,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Vicki",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Vicki.png",
+    "bytes": 677959,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Wyman",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Wyman.png",
+    "bytes": 863376,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Roxy",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Roxy.png",
+    "bytes": 664020,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Bae-Luxe",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Bae-Luxe.png",
+    "bytes": 594037,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "DWNPLY",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/DWNPLY.png",
+    "bytes": 707776,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Mia",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Mia.png",
+    "bytes": 517198,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Andy",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Andy.png",
+    "bytes": 562149,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Nate",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Nate.png",
+    "bytes": 459345,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   },
+   {
+    "name": "Stefanie",
+    "path": "Rockstar Games - Grand Theft Auto VI - WhatUp Avatars/Stefanie.png",
+    "bytes": 980543,
+    "width": 1024,
+    "height": 1024,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Rockstar Games - L.A. Noire",
   "title": "Rockstar Games - L.A. Noire",
   "manifest": "pack - Rockstar Games - L.A. Noire.json",
