@@ -24,11 +24,29 @@ function Dialog({close}: {close: () => void}) {
       <p className="eyebrow">Add to pCloud</p>
       <h2 id="cloud-heading">You’ll finish this on pCloud.</h2>
       <ol className="dialog-steps">
-        <li><span>1</span>The shared folder opens in a new tab.</li>
-        <li><span>2</span>Use pCloud’s <strong>save to my account</strong> action and sign in there. You need about {librarySpace(catalog).storage} GB free.</li>
-        <li><span>3</span>Come back and connect your Jellyfin app — saving the files does not install any pack yet.</li>
+        <li>
+          <span className="step-dot" aria-hidden="true">1</span>
+          <div>
+            <strong>Open the shared folder</strong>
+            <p>It opens in a new tab, so this page stays here.</p>
+          </div>
+        </li>
+        <li>
+          <span className="step-dot" aria-hidden="true">2</span>
+          <div>
+            <strong>Choose “Save to pCloud”</strong>
+            <p>Sign in when pCloud asks. You need about {librarySpace(catalog).storage} GB free.</p>
+          </div>
+        </li>
+        <li>
+          <span className="step-dot" aria-hidden="true">3</span>
+          <div>
+            <strong>Connect your Jellyfin app</strong>
+            <p>Saving the files does not add a pack yet. See the guide.</p>
+          </div>
+        </li>
       </ol>
-      <div className="actions">
+      <div className="actions dialog-actions">
         <a className="button" href={config.shareUrl} target="_blank" rel="noopener noreferrer" onClick={close}>
           Continue to pCloud <Icon name="external" size={16} />
         </a>

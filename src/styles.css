@@ -268,7 +268,7 @@ select:hover { border-color: var(--line-strong); }
 .install-strip h2 { font-size: 24px; margin-bottom: 6px; }
 .install-strip ol { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 14.5px; }
 .install-strip li { display: flex; gap: 12px; align-items: baseline; }
-.install-strip li > span { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--lime); transform: translateY(2px); }
+.install-strip li > span { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--lime); transform: translateY(-1px); }
 .pack-page > .small { margin-top: 36px; }
 
 /* ---------- Dialogs ---------- */
@@ -278,10 +278,14 @@ dialog::backdrop { background: #050606cc; backdrop-filter: blur(8px); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 .close-button { position: absolute; top: 12px; right: 12px; z-index: 2; }
 .cloud-dialog h2 { font-size: clamp(26px, 4vw, 34px); padding-right: 30px; }
-.dialog-steps { list-style: none; padding: 0; display: grid; gap: 14px; margin: 24px 0 28px; }
-.dialog-steps li { display: flex; gap: 14px; color: var(--muted); }
-.dialog-steps strong { color: var(--text); }
-.dialog-steps span { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.dialog-steps { list-style: none; padding: 0; display: grid; margin: 24px 0 28px; }
+.dialog-steps li { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 16px; padding-bottom: 20px; }
+.dialog-steps li:last-child { padding-bottom: 0; }
+.dialog-steps li:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 36px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--line-strong); }
+.dialog-steps strong { display: block; color: var(--text); font-size: 16.5px; line-height: 30px; }
+.dialog-steps p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.step-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 480px) { .dialog-actions .button { width: 100%; } }
 .cloud-dialog .small { margin-top: 18px; }
 .lightbox { width: min(600px, 96vw); text-align: center; }
 .lightbox-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 18px; }

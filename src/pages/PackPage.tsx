@@ -200,9 +200,9 @@ function PackContent({id}: {id: string}) {
           <p className="muted">Works with pCloud or any WebDAV storage your Jellyfin app can reach.</p>
         </div>
         <ol>
-          <li><span>1</span>Extract the ZIP into your <code>AVATARIUM</code> folder.</li>
-          <li><span>2</span>Upload the image folder and its <code>.json</code> side by side.</li>
-          <li><span>3</span>In your Jellyfin app: <strong>Settings → Profile Pictures → Browse Server for Pictures</strong>.</li>
+          <li><span aria-hidden="true">1</span><p>Extract the ZIP into your <code>AVATARIUM</code> folder.</p></li>
+          <li><span aria-hidden="true">2</span><p>Upload the image folder and its <code>.json</code> side by side.</p></li>
+          <li><span aria-hidden="true">3</span><p>In your Jellyfin app: <strong>Settings → Profile Pictures → Browse Server for Pictures</strong>.</p></li>
         </ol>
         <Link className="button ghost" to="/guide?path=selected">Step-by-step guide <Icon name="arrow" size={18} /></Link>
       </section>
