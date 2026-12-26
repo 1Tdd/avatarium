@@ -59,6 +59,8 @@ await check('Website pack page and cover', async () => {
   must(page.ok, `/packs/${pack.id} answered ${page.status}`);
   const cover = await get(`${config.siteUrl}/covers/${pack.preview[0].id}.webp`);
   must(cover.ok && cover.headers.get('content-type')?.startsWith('image/'), `the cover of ${pack.title} answered ${cover.status}`);
+  const social = await get(/og:image" content="([^"]+)/.exec(await page.text())[1]);
+  must(social.ok && social.headers.get('content-type')?.startsWith('image/'), `the sharing picture of ${pack.title} answered ${social.status}`);
   return pack.title;
 });
 

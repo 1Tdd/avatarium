@@ -12,3 +12,6 @@
 
 /covers/*
   Cache-Control: public, max-age=2592000
+
+/social/*
+  Cache-Control: public, max-age=2592000

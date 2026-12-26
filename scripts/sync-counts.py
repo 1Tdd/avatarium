@@ -49,6 +49,8 @@ for python in pythons():
         subprocess.run([python, '-X', 'utf8', str(ROOT / 'scripts/build-og-image.py')], check=True)
         # The pack covers the website serves itself: only new ones are downloaded.
         subprocess.run([python, '-X', 'utf8', str(ROOT / 'scripts/build-covers.py')], check=True)
+        # One sharing picture per pack: only new or changed packs are drawn.
+        subprocess.run([python, '-X', 'utf8', str(ROOT / 'scripts/build-social.py')], check=True)
         break
 else:
     raise SystemExit('Pillow is missing, so the preview picture and the pack covers were not updated: run "python -m pip install pillow".')

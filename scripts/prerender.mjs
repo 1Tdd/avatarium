@@ -25,6 +25,7 @@ const PAGES = {
   '/about': ['About the Library', 'An unofficial community collection of profile pictures for your Jellyfin app.'],
   '/preview': ['Who’s Watching Preview', 'Try avatars on your Jellyfin app’s Who’s Watching screen before downloading anything.'],
   '/request': ['Request a Pack', 'Ask for a new avatar pack or report a name or an image that needs fixing.'],
+  '/privacy': ['Privacy & Removal Requests', 'No accounts, cookies or tracking: what stays in your browser, what pCloud sees, and how to have artwork removed.'],
   '/selection': ['My Selection', 'Your own set of avatar packs, ready to download as one ZIP for your Jellyfin app.'],
 };
 const UNLISTED = ['/selection'];
@@ -33,7 +34,10 @@ const escape = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt
 const template = read('index.html');
 // The counts in the address make social networks fetch the picture again whenever the library grows.
 const image = escape(`${base}/og-image.png?v=${catalog.packCount}-${catalog.imageCount}`);
-const shared = `<meta property="og:site_name" content="Avatarium"/><meta property="og:image" content="${image}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Avatarium"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${image}"/>`;
+const sharing = (picture, alt) => `<meta property="og:site_name" content="Avatarium"/><meta property="og:image" content="${picture}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escape(alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${picture}"/>`;
+const shared = sharing(image, 'Avatarium');
+// Every pack has a picture of its own (scripts/build-social.py); its fingerprint changes with the drawing.
+const social = JSON.parse(readFileSync('scripts/social-state.json', 'utf8'));
 
 // Structured data for search engines; "<" is escaped so the JSON can never close its script tag.
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...data}).replace(/</g, '\\u003c')}</script>`;
@@ -61,7 +65,7 @@ function page(path, meta, extra = {}) {
   }
   const url = escape(base + path);
   const robots = UNLISTED.includes(path) ? '<meta name="robots" content="noindex"/>' : '';
-  out = out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${shared}${extra.head ?? ''}</head>`);
+  out = out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${extra.sharing ?? shared}${extra.head ?? ''}</head>`);
   return extra.body ? out.replace('<div id="root"></div>', `<div id="root"></div><noscript>${extra.body}</noscript>`) : out;
 }
 
@@ -80,6 +84,8 @@ for (const p of catalog.packs) {
   const sample = some.length ? `: ${some.join(', ')}${names.length > some.length ? ' and more' : ''}` : '';
   const amount = `${p.count} ${p.count === 1 ? 'avatar' : 'avatars'}`;
   const description = `${amount} from ${p.title} (${p.platform}) for your Jellyfin profiles${sample}. Preview the pack and download it from pCloud.`;
+  const picture = `${base}/social/${p.id}.jpg?v=${social[p.id]}`;
+  if (!social[p.id]) throw new Error(`${p.id} has no sharing picture: run scripts/build-social.py`);
   const platformUrl = `${base}/packs?platform=${encodeURIComponent(p.platform)}`;
   const head = jsonLd({
     '@graph': [
@@ -88,13 +94,13 @@ for (const p of catalog.packs) {
         {'@type': 'ListItem', position: 2, name: p.platform, item: platformUrl},
         {'@type': 'ListItem', position: 3, name: p.title, item: url},
       ]},
-      {'@type': 'CollectionPage', name: p.title, description, url, ...(p.preview[0] ? {image: `${base}/covers/${p.preview[0].id}.webp`} : {}), isPartOf: {'@type': 'WebSite', name: 'Avatarium', url: base + '/'}},
+      {'@type': 'CollectionPage', name: p.title, description, url, image: picture, isPartOf: {'@type': 'WebSite', name: 'Avatarium', url: base + '/'}},
     ],
   });
   // Read by search engines and browsers without JavaScript; the app takes over for everyone else.
   const list = names.length ? `<h2>Characters</h2><ul>${names.map(n => `<li>${escape(n)}</li>`).join('')}</ul>` : '';
   const body = `<main class="page"><p class="eyebrow"><a href="${escape(platformUrl)}">${escape(p.platform)}</a> · ${escape(p.universe)}</p><h1>${escape(p.title)}</h1><p class="page-intro">${escape(amount)} for your Jellyfin profiles.</p>${list}<p><a href="${escape(base)}/packs">Explore all ${catalog.packCount} packs</a></p></main>`;
-  write(`packs/${p.id}.html`, page(path, [p.title, description], {head, body}));
+  write(`packs/${p.id}.html`, page(path, [p.title, description], {head, body, sharing: sharing(escape(picture), `${p.title}: ${amount} from ${p.platform}`)}));
   listed.push(path);
   lastmod[path] = p.added;
 }
