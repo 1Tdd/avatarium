@@ -1,5 +1,6 @@
 import {lazy, useState} from 'react';
 import type {ComponentType} from 'react';
+import {retryWorked} from './retry';
 
 const files = new Map<string, () => Promise<unknown>>();
 
@@ -38,8 +39,8 @@ export function routeOf(pathname: string) {
 /** The code of the page at this address. It never fails and never holds up the start for long. */
 export function codeFor(pathname: string) {
   const get = files.get(routeOf(pathname));
-  if (!get) return Promise.resolve();
-  return Promise.race([get().then(() => {}, () => {}), new Promise<void>(done => setTimeout(done, 1500))]);
+  if (!get) return Promise.resolve(retryWorked());
+  return Promise.race([get().then(retryWorked, () => {}), new Promise<void>(done => setTimeout(done, 1500))]);
 }
 
 /** Fetches the other pages when the browser has nothing better to do, so that they open without waiting. */

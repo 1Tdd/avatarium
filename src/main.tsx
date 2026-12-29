@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
 import {LibraryProvider} from './lib/data';
 import {codeFor, fetchTheRest, pageFrom} from './lib/pagecode';
+import {isMissingFile, retrySoon} from './lib/retry';
 import {SelectionProvider} from './lib/selection';
 import {CloudProvider} from './components/CloudDialog';
 import {Layout} from './components/Layout';
@@ -43,12 +44,21 @@ function NotFound() {
   );
 }
 
-class ErrorBoundary extends React.Component<{children: React.ReactNode}, {failed: boolean}> {
-  state = {failed: false};
+class ErrorBoundary extends React.Component<{children: React.ReactNode}, {failed: boolean; again: boolean}> {
+  state = {failed: false, again: false};
   static getDerivedStateFromError() {
     return {failed: true};
   }
+  componentDidCatch(error: unknown) {
+    if (isMissingFile(error) && retrySoon()) this.setState({again: true});
+  }
   render() {
+    if (this.state.again) return (
+      <main className="startup" role="status">
+        <h1>Avatarium is being updated.</h1>
+        <p>This page opens by itself in a few seconds.</p>
+      </main>
+    );
     return this.state.failed ? (
       <main className="startup">
         <h1>Something interrupted the page.</h1>
@@ -60,6 +70,9 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {failed
     );
   }
 }
+
+// Tells public/retry.js that the app is running.
+document.documentElement.dataset.started = '';
 
 const app = (
   <React.StrictMode>
