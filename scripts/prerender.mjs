@@ -1,6 +1,6 @@
 // Runs after `vite build`. Writes one HTML file per page so that every address answers with its own
 // title, description and link preview, plus 404.html, sitemap.xml and robots.txt.
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 
 const dist = resolve('dist');
@@ -52,6 +52,18 @@ function someNames(names) {
   return picked;
 }
 
+const assets = readdirSync(resolve(dist, 'assets'));
+const asset = pattern => {
+  const found = assets.filter(f => pattern.test(f));
+  if (found.length !== 1) throw new Error(`Expected one file for ${pattern}, found ${found.length}`);
+  return `/assets/${found[0]}`;
+};
+const data = url => `<link rel="preload" as="fetch" crossorigin href="${url}"/>`;
+/** What the first screen needs, asked for at once instead of one thing after the other. */
+const early = `${data('/data/catalog.json')}${data('/site-config.json')}<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset(/^inter-latin-wght-normal-.*\.woff2$/)}"/>`;
+const CODE = {'/packs': 'Catalog', '/guide': 'Guide', '/downloads': 'Downloads', '/help': 'Help', '/about': 'About', '/preview': 'Preview', '/request': 'Request', '/privacy': 'Privacy', '/selection': 'Selection'};
+const code = name => `<link rel="modulepreload" crossorigin href="${asset(new RegExp(`^${name}-[\\w-]+\\.js$`))}"/>`;
+
 function page(path, meta, extra = {}) {
   let out = template;
   if (meta) {
@@ -65,7 +77,7 @@ function page(path, meta, extra = {}) {
   }
   const url = escape(base + path);
   const robots = UNLISTED.includes(path) ? '<meta name="robots" content="noindex"/>' : '';
-  out = out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${extra.sharing ?? shared}${extra.head ?? ''}</head>`);
+  out = out.replace('</head>', `<link rel="canonical" href="${url}"/><meta property="og:url" content="${url}"/>${robots}${early}${CODE[path] ? code(CODE[path]) : ''}${extra.early ?? ''}${extra.sharing ?? shared}${extra.head ?? ''}</head>`);
   return extra.body ? out.replace('<div id="root"></div>', `<div id="root"></div><noscript>${extra.body}</noscript>`) : out;
 }
 
@@ -75,6 +87,8 @@ for (const [path, meta] of Object.entries(PAGES)) {
   write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path, meta, {head}));
   if (!UNLISTED.includes(path)) listed.push(path);
 }
+/** Pack pages show pictures from pCloud: the connection is opened while the page is still loading. */
+const packEarly = p => `${code('PackPage')}${data(`/data/packs/${p.id}.json`)}<link rel="preconnect" href="${config.apiOrigin}"/>`;
 const lastmod = {};
 for (const p of catalog.packs) {
   const path = `/packs/${p.id}`;
@@ -100,7 +114,7 @@ for (const p of catalog.packs) {
   // Read by search engines and browsers without JavaScript; the app takes over for everyone else.
   const list = names.length ? `<h2>Characters</h2><ul>${names.map(n => `<li>${escape(n)}</li>`).join('')}</ul>` : '';
   const body = `<main class="page"><p class="eyebrow"><a href="${escape(platformUrl)}">${escape(p.platform)}</a> · ${escape(p.universe)}</p><h1>${escape(p.title)}</h1><p class="page-intro">${escape(amount)} for your Jellyfin profiles.</p>${list}<p><a href="${escape(base)}/packs">Explore all ${catalog.packCount} packs</a></p></main>`;
-  write(`packs/${p.id}.html`, page(path, [p.title, description], {head, body, sharing: sharing(escape(picture), `${p.title}: ${amount} from ${p.platform}`)}));
+  write(`packs/${p.id}.html`, page(path, [p.title, description], {head, body, early: packEarly(p), sharing: sharing(escape(picture), `${p.title}: ${amount} from ${p.platform}`)}));
   listed.push(path);
   lastmod[path] = p.added;
 }
