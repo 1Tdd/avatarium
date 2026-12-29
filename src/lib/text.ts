@@ -3,6 +3,16 @@ import type {Catalog} from '../types';
 /** Lowercase without accents, so "Pokemon" finds "Pokémon". */
 export const normalize = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+/** The same list in a new order, each time a different one. */
+export function shuffled<T>(list: T[]) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 /**
  * Free space the complete library needs, in whole GB with a small margin: on the storage, and on a
  * computer that holds the ZIP and its extracted copy at the same time.

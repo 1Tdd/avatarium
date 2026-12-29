@@ -3,19 +3,12 @@ import {Link, useNavigate} from 'react-router-dom';
 import type {Avatar, Pack} from '../types';
 import {useLibrary} from '../lib/data';
 import {formatCount, avatarCount} from '../lib/pcloud';
+import {shuffled} from '../lib/text';
 import {useCloud} from '../components/CloudDialog';
 import {Thumbnail} from '../components/Media';
 import {PackCard} from '../components/PackCard';
+import {InMotion} from '../components/InMotion';
 import {Icon} from '../components/Icon';
-
-function shuffled<T>(list: T[]) {
-  const copy = list.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 // Kept for the visit: going back to this page shows the same packs, not a new draw.
 let drawn: Pack[] = [];
@@ -61,7 +54,6 @@ export default function Home() {
     });
     return {packs: ordered.slice(0, 8), count: newer.length, since: first};
   }, [catalog]);
-  const animatedPacks = useMemo(() => catalog.packs.filter(p => p.animated > 0).sort((a, b) => b.animated - a.animated), [catalog]);
 
   useEffect(() => {
     document.title = 'Avatarium — Find your next identity';
@@ -129,7 +121,7 @@ export default function Home() {
               </div>
               <div>
                 <h3>{g.name}</h3>
-                <p><span>{g.packs.length} {g.packs.length === 1 ? 'pack' : 'packs'} ·</span> <span>{avatarCount(g.avatars)}</span></p>
+                <p><span>{g.packs.length} {g.packs.length === 1 ? 'pack' : 'packs'}<i> ·</i></span> <span>{avatarCount(g.avatars)}</span></p>
               </div>
               <Icon name="arrow" size={18} />
             </Link>
@@ -185,30 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section spotlight in-column">
-        <div>
-          <p className="eyebrow">In motion</p>
-          <h2>{formatCount(catalog.animatedCount)} avatars that move.</h2>
-          <p>Animated packs bring a profile to life. Preview any animation right in the browser before you add it — nothing plays, or downloads, until you ask.</p>
-          <Link className="button" to="/packs?format=animated">
-            <Icon name="play" size={16} /> See animated packs
-          </Link>
-        </div>
-        <ul className="spotlight-list">
-          {animatedPacks.slice(0, 4).map(p => (
-            <li key={p.id}>
-              <Link to={`/packs/${p.id}`}>
-                {p.preview[0] ? <Thumbnail avatar={p.preview[0]} size={128} alt="" /> : null}
-                <span>
-                  <strong>{p.title}</strong>
-                  <small>{p.platform} · {formatCount(p.animated)} animated</small>
-                </span>
-                <Icon name="arrow" size={18} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <InMotion />
 
       <section className="section">
         <header className="section-head">

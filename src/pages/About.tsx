@@ -27,7 +27,7 @@ export default function About() {
         </section>
         <section>
           <h2>Made for browsing</h2>
-          <p>Small thumbnails keep the catalog light. Animations play only when you ask for a preview. Descriptive labels help with pictures whose character identity is not confirmed.</p>
+          <p>Small thumbnails keep the catalog light. Full-size animations play only when you ask for them. Descriptive labels help with pictures whose character identity is not confirmed.</p>
         </section>
         <section>
           <h2>Your library, on your storage</h2>
