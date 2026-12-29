@@ -134,7 +134,8 @@ select:hover { border-color: var(--line-strong); }
 /* ---------- Page scaffolding ---------- */
 .page, .section, .hero { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
 .page { padding-top: clamp(32px, 5vw, 64px); padding-bottom: 48px; }
-.page-loading { min-height: 60vh; }
+/* As tall as the screen, so the footer does not show up and then jump away. */
+.page-loading { min-height: 100vh; }
 .page-head { margin-bottom: clamp(26px, 4vw, 44px); }
 .page-intro { font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); max-width: 62ch; margin-top: 18px; }
 .page-intro svg { color: var(--lime); }

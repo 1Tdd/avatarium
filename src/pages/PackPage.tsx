@@ -144,7 +144,7 @@ function PackContent({id}: {id: string}) {
         </div>
       ) : !p ? (
         <div className="avatar-grid" aria-busy="true">
-          {Array.from({length: Math.min(summary.count, 18)}, (_, i) => <div className="avatar skeleton" key={i}><div className="thumbnail is-loading" /></div>)}
+          {Array.from({length: Math.min(summary.count, 18)}, (_, i) => <div className="avatar skeleton" key={i}><div className="thumbnail is-loading" /><p>&nbsp;</p></div>)}
         </div>
       ) : (
         <>

@@ -62,7 +62,12 @@ const data = url => `<link rel="preload" as="fetch" crossorigin href="${url}"/>`
 /** What the first screen needs, asked for at once instead of one thing after the other. */
 const early = `${data('/data/catalog.json')}${data('/site-config.json')}<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset(/^inter-latin-wght-normal-.*\.woff2$/)}"/>`;
 const CODE = {'/packs': 'Catalog', '/guide': 'Guide', '/downloads': 'Downloads', '/help': 'Help', '/about': 'About', '/preview': 'Preview', '/request': 'Request', '/privacy': 'Privacy', '/selection': 'Selection'};
-const code = name => `<link rel="modulepreload" crossorigin href="${asset(new RegExp(`^${name}-[\\w-]+\\.js$`))}"/>`;
+/** The code of a page, with the pieces it shares with other pages. */
+const code = name => {
+  const file = asset(new RegExp(`^${name}-[\\w-]+\\.js$`));
+  const shared = [...readFileSync(resolve(dist, file.slice(1)), 'utf8').matchAll(/from"\.\/([\w-]+\.js)"/g)].map(x => x[1]).filter(x => !x.startsWith('index-'));
+  return [file, ...shared.map(x => `/assets/${x}`)].map(href => `<link rel="modulepreload" crossorigin href="${href}"/>`).join('');
+};
 
 function page(path, meta, extra = {}) {
   let out = template;

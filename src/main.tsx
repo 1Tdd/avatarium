@@ -1,7 +1,8 @@
-import React, {Suspense, lazy} from 'react';
+import React, {Suspense} from 'react';
 import ReactDOM from 'react-dom/client';
 import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
 import {LibraryProvider} from './lib/data';
+import {codeFor, fetchTheRest, pageFrom} from './lib/pagecode';
 import {SelectionProvider} from './lib/selection';
 import {CloudProvider} from './components/CloudDialog';
 import {Layout} from './components/Layout';
@@ -11,16 +12,16 @@ import '@fontsource-variable/inter';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles.css';
 
-const Catalog = lazy(() => import('./pages/Catalog'));
-const PackPage = lazy(() => import('./pages/PackPage'));
-const Selection = lazy(() => import('./pages/Selection'));
-const Downloads = lazy(() => import('./pages/Downloads'));
-const Guide = lazy(() => import('./pages/Guide'));
-const Help = lazy(() => import('./pages/Help'));
-const About = lazy(() => import('./pages/About'));
-const Preview = lazy(() => import('./pages/Preview'));
-const Request = lazy(() => import('./pages/Request'));
-const Privacy = lazy(() => import('./pages/Privacy'));
+const Catalog = pageFrom('packs', () => import('./pages/Catalog'));
+const PackPage = pageFrom('packs/:id', () => import('./pages/PackPage'));
+const Selection = pageFrom('selection', () => import('./pages/Selection'));
+const Downloads = pageFrom('downloads', () => import('./pages/Downloads'));
+const Guide = pageFrom('guide', () => import('./pages/Guide'));
+const Help = pageFrom('help', () => import('./pages/Help'));
+const About = pageFrom('about', () => import('./pages/About'));
+const Preview = pageFrom('preview', () => import('./pages/Preview'));
+const Request = pageFrom('request', () => import('./pages/Request'));
+const Privacy = pageFrom('privacy', () => import('./pages/Privacy'));
 
 function NotFound() {
   React.useEffect(() => {
@@ -60,7 +61,7 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {failed
   }
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const app = (
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
@@ -88,8 +89,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         </LibraryProvider>
       </BrowserRouter>
     </ErrorBoundary>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+codeFor(location.pathname).then(() => {
+  ReactDOM.createRoot(document.getElementById('root')!).render(app);
+  fetchTheRest();
+});
 
 function Loading() {
   return <div className="page page-loading" role="status"><span className="sr-only">Opening this page…</span></div>;
