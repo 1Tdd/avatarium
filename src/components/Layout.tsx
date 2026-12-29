@@ -54,6 +54,11 @@ export function Layout() {
     if (location.key !== 'default') document.querySelector<HTMLElement>('#main')?.focus({preventScroll: true});
   }, [location.pathname]);
 
+  const section = location.pathname.split('/')[1];
+  const opened = useRef(section);
+  const moved = useRef(false);
+  if (section !== opened.current) moved.current = true;
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -86,7 +91,7 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1} key={location.pathname.split('/')[1]}>
+      <main id="main" tabIndex={-1} key={section} className={moved.current ? 'is-next' : undefined}>
         <Outlet />
       </main>
       <QuickSearch ref={quick} />
