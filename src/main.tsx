@@ -50,7 +50,7 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {failed
     return {failed: true};
   }
   componentDidCatch(error: unknown) {
-    if (isMissingFile(error) && retrySoon()) this.setState({again: true});
+    if (isMissingFile(error) && retrySoon(error)) this.setState({again: true});
   }
   render() {
     if (this.state.again) return (

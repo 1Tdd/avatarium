@@ -1,15 +1,34 @@
 // Right after an update, a new file can take a minute to reach every server.
-// If the app could not start, this says so and tries again by itself, a few times.
+// If the app or its style could not load, this says so and tries again by itself, a few times.
 addEventListener('load', function () {
-  if ('started' in document.documentElement.dataset) return;
-  var tries = 8;
+  var KEY = 'avatarium-start';
+  var LIMIT = 8;
+  var started = 'started' in document.documentElement.dataset;
+  var styled = Array.prototype.every.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+    // A style sheet that was not found counts as an empty one.
+    try { return link.sheet.cssRules.length > 0; } catch (e) { return false; }
+  });
+  var tries = LIMIT;
   try {
-    tries = Number(sessionStorage.getItem('avatarium-retry')) || 0;
-    sessionStorage.setItem('avatarium-retry', String(tries + 1));
+    tries = Number(sessionStorage.getItem(KEY)) || 0;
+    if (started && styled) sessionStorage.removeItem(KEY);
+    else sessionStorage.setItem(KEY, String(tries + 1));
   } catch (e) {
-    tries = 8;
+    tries = LIMIT;
   }
-  var again = tries < 8;
+  if (started && styled) return;
+
+  // The browser may have been told to remember that a file is missing: ask for all of them again.
+  function refresh() {
+    var files = Array.prototype.map.call(document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]'), function (x) { return x.src || x.href; });
+    return Promise.all(files.map(function (url) { return fetch(url, {cache: 'reload'}).catch(function () {}); }));
+  }
+
+  var again = tries < LIMIT;
+  if (again) setTimeout(function () { refresh().then(function () { location.reload(); }); }, 4000);
+  else refresh();
+  if (started && !again) return;
+
   var box = document.createElement('main');
   box.className = 'startup';
   box.setAttribute('role', 'status');
@@ -21,6 +40,7 @@ addEventListener('load', function () {
   var text = document.createElement('p');
   text.textContent = again ? 'This page opens by itself in a few seconds.' : 'Reload to try again.';
   box.append(title, text);
-  document.getElementById('root').replaceChildren(box);
-  if (again) setTimeout(function () { location.reload(); }, 5000);
+  // Beside the app, which may still be drawing.
+  document.getElementById('root').style.display = 'none';
+  document.body.prepend(box);
 });
