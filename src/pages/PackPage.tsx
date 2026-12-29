@@ -2,13 +2,14 @@ import {useEffect, useMemo, useState} from 'react';
 import {Link, useParams, useSearchParams} from 'react-router-dom';
 import type {PackDetail} from '../types';
 import {useLibrary, useResource} from '../lib/data';
-import {packZip, formatBytes, formatCount} from '../lib/pcloud';
+import {packZip, formatBytes, formatCount, avatarCount} from '../lib/pcloud';
 import {Thumbnail, Lightbox} from '../components/Media';
 import {PackCard, SelectButton, formatLabel} from '../components/PackCard';
 import {Icon} from '../components/Icon';
 import {PickButton} from '../components/PickButton';
 import {buildIndex, search} from '../lib/search';
 import {ManifestButton, ZipButton} from '../components/DownloadButton';
+import {ShareButton} from '../components/ShareButton';
 import {relatedPacks} from '../lib/related';
 
 const PAGE_SIZE = 60;
@@ -129,9 +130,9 @@ function PackContent({id}: {id: string}) {
               <button className="button" disabled>Download unavailable</button>
             )}
             <SelectButton pack={summary} />
-            <ManifestButton id={summary.manifestId} filename={summary.manifest} label="Manifest only" />
+            <ShareButton title={`${summary.title} avatars`} path={`/packs/${summary.id}`} />
           </div>
-          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Building a set? Add packs to your selection, or press <Icon className="in-text" name="plus" size={14} /> on single avatars to collect them in a pack of your own.</p>
+          <p className="small muted">The pack ZIP holds this image folder and its manifest <code>{summary.manifest}</code>. Already have the pictures? <ManifestButton className="inline-link" id={summary.manifestId} filename={summary.manifest} label="Get the manifest only" />. Building a set? Add packs to your selection, or press <Icon className="in-text" name="plus" size={14} /> on single avatars to collect them in a pack of your own.</p>
         </div>
       </header>
 
@@ -160,7 +161,7 @@ function PackContent({id}: {id: string}) {
                   <Icon name="play" size={12} /> Animated only <span>{formatCount(p.animated)}</span>
                 </button>
               ) : null}
-              <p className="small muted" role="status">{formatCount(filtered.length)} shown</p>
+              <p className="small muted" role="status">{filtered.length > limit ? `${formatCount(limit)} of ${avatarCount(filtered.length)} shown` : avatarCount(filtered.length)}</p>
             </div>
           ) : null}
 

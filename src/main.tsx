@@ -6,6 +6,7 @@ import {SelectionProvider} from './lib/selection';
 import {CloudProvider} from './components/CloudDialog';
 import {Layout} from './components/Layout';
 import Home from './pages/Home';
+import {PackPicks} from './components/PackPicks';
 import '@fontsource-variable/inter';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles.css';
@@ -36,6 +37,7 @@ function NotFound() {
         <Link className="button" to="/packs">Explore packs</Link>
         <Link className="button ghost" to="/">Back to the start</Link>
       </div>
+      <PackPicks title="While you are here" />
     </section>
   );
 }

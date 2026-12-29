@@ -34,22 +34,25 @@ export function SelectButton({pack, compact = false}: {pack: Pack; compact?: boo
 }
 
 export function PackCard({pack, matches}: {pack: Pack; matches?: string[]}) {
+  const faces = pack.preview.slice(0, 3);
   return (
     <article className="pack-card">
-      <Link className="pack-cover" to={`/packs/${pack.id}`} aria-label={`${pack.title}, ${pack.platform}, ${avatarCount(pack.count)}`}>
-        {pack.preview.slice(0, 3).map(a => (
+      <Link className={'pack-cover' + (faces.length < 3 ? ' is-few' : '')} to={`/packs/${pack.id}`} aria-label={`${pack.title}, ${pack.platform}, ${avatarCount(pack.count)}`}>
+        {/* A pack of one or two pictures fills the rest of its cover with their own colours. */}
+        {faces.length && faces.length < 3 ? <span className="cover-glow"><Thumbnail avatar={faces[0]} size={240} alt="" /></span> : null}
+        {faces.map(a => (
           <Thumbnail key={a.id} avatar={a} size={240} alt="" />
         ))}
         {pack.animated ? (
           <span className="badge badge-animated">
-            <Icon name="play" size={11} /> {pack.animated === pack.count ? 'Animated' : `${formatCount(pack.animated)} animated`}
+            <Icon name="play" size={11} /> <span className="badge-text">{pack.animated === pack.count ? 'Animated' : `${formatCount(pack.animated)} animated`}</span>
           </span>
         ) : null}
       </Link>
       <div className="pack-card-body">
         <div>
           <h3>
-            <Link to={`/packs/${pack.id}`}>{pack.title}</Link>
+            <Link to={`/packs/${pack.id}`} title={pack.title}>{pack.title}</Link>
           </h3>
           <p className="pack-meta">
             {pack.platform} <span aria-hidden="true">·</span> {formatCount(pack.count)} {pack.count === 1 ? 'avatar' : 'avatars'}

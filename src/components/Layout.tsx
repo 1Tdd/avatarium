@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Link, NavLink, Outlet, useLocation} from 'react-router-dom';
 import {useCloud} from './CloudDialog';
 import {useLibrary} from '../lib/data';
@@ -10,6 +10,8 @@ import {Icon} from './Icon';
 import {PickBar} from './PickButton';
 import {DownloadTray} from './DownloadTray';
 import {LogoMark, TorBoxMark} from './Logo';
+import {QuickSearch} from './QuickSearch';
+import type {QuickSearchHandle} from './QuickSearch';
 
 export function Layout() {
   const [menu, setMenu] = useState(false);
@@ -20,7 +22,21 @@ export function Layout() {
   const singles = useMyPack().avatars.length;
   const count = selection.ids.length + singles;
   const referralUrl = torboxReferralUrl(config.torboxReferralUrl);
+  const quick = useRef<QuickSearchHandle>(null);
   useScrollMemory();
+
+  // Ctrl+K or ⌘K anywhere, and "/" where the page has no field of its own for it.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
+      const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && location.pathname !== '/packs';
+      if (!slash && !((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k')) return;
+      e.preventDefault();
+      quick.current?.open();
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!menu) return;
@@ -47,6 +63,9 @@ export function Layout() {
             <LogoMark />
             <strong>AVATARIUM</strong>
           </Link>
+          <button className="header-search" onClick={() => { setMenu(false); quick.current?.open(); }} aria-label="Search the library" aria-keyshortcuts="Control+K Meta+K">
+            <Icon name="search" size={18} /> <span>Search</span> <kbd aria-hidden="true">/</kbd>
+          </button>
           <button className="menu-toggle" onClick={() => setMenu(v => !v)} aria-expanded={menu} aria-controls="site-nav">
             <span className="sr-only">{menu ? 'Close menu' : 'Open menu'}</span>
             <Icon name={menu ? 'close' : 'menu'} />
@@ -70,6 +89,7 @@ export function Layout() {
       <main id="main" tabIndex={-1} key={location.pathname.split('/')[1]}>
         <Outlet />
       </main>
+      <QuickSearch ref={quick} />
       <PickBar />
       <DownloadTray />
       <footer className="site-footer">

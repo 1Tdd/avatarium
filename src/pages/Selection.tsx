@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import {encodeSelection, decodeSelection} from '../lib/share';
+import {useShare} from '../lib/useShare';
 import {useLibrary, useArchiveBytes} from '../lib/data';
 import {useSelection} from '../lib/selection';
 import {selectionZip, manifestsZip, manifestsZipFor, formatBytes, formatCount, avatarCount, SELECTION_ZIP_LIMIT} from '../lib/pcloud';
@@ -8,6 +9,7 @@ import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
 import {LibraryButton, ManifestButton, ZipButton} from '../components/DownloadButton';
 import {MyPack} from '../components/MyPack';
+import {PackPicks} from '../components/PackPicks';
 import {myPack, useMyPack} from '../lib/mypack';
 import {focusNext} from '../lib/focus';
 
@@ -19,7 +21,8 @@ export default function Selection() {
   const {packs, remove, clear, addMany, all} = useSelection();
   const singles = useMyPack().avatars.length;
   const [expanded, setExpanded] = useState(false);
-  const [shareNote, setShareNote] = useState('');
+  const sharing = useShare('My Avatarium selection', `/selection?s=${encodeSelection(catalog, packs.map(p => p.id))}`);
+  const shareNote = sharing.state === 'copied' ? 'Link copied. Anyone who opens it can add these packs to their own selection.' : sharing.state === 'shown' ? sharing.address : '';
   const [params, setParams] = useSearchParams();
   // Emptying a list is one click, so it can be taken back until the page is left.
   const [undo, setUndo] = useState<{text: string; restore: () => void} | null>(null);
@@ -60,16 +63,6 @@ export default function Selection() {
       </div>
     </div>
   ) : null;
-
-  async function share() {
-    const url = `${location.origin}/selection?s=${encodeSelection(catalog, packs.map(p => p.id))}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareNote('Link copied. Anyone who opens it can add these packs to their own selection.');
-    } catch {
-      setShareNote(url);
-    }
-  }
 
   useEffect(() => {
     document.title = 'My Selection — Avatarium';
@@ -121,6 +114,7 @@ export default function Selection() {
           <Link className="button large" to="/packs">Explore packs <Icon name="arrow" /></Link>
           <button className="button ghost large" onClick={addEverything}><Icon name="plus" /> Add all {catalog.packCount} packs</button>
         </div>
+        <PackPicks title="Or start with one of these" />
       </section>
     );
   }
@@ -206,7 +200,7 @@ export default function Selection() {
               ? <>The ZIP contains the <code>AVATARIUM</code> folder. Extract it and upload that folder to your storage. It is a single large file: your browser shows its progress and tells you when it is complete.</>
               : <>Extract the ZIP, then upload its contents into <code>AVATARIUM</code> on your storage. pCloud packs the archive on request, so it downloads as one file.</>}
           </p>
-          <button className="text-link" onClick={share}><Icon name="external" size={16} /> Copy a link to this selection</button>
+          <button className="text-link" onClick={sharing.share}><Icon name="share" size={16} /> Share this selection</button>
           {shareNote ? <p className="small muted share-note" role="status">{shareNote}</p> : null}
           {!all ? <button className="text-link" onClick={addEverything}><Icon name="plus" size={16} /> Add all {catalog.packCount} packs</button> : null}
           <Link className="text-link" to={all ? '/guide?path=manual&step=3' : '/guide?path=selected&step=3'}>{all ? 'Manual-upload guide' : 'Selected-packs guide'} <Icon name="arrow" size={18} /></Link>

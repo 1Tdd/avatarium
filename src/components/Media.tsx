@@ -4,6 +4,8 @@ import type {Avatar, Catalog} from '../types';
 import {useLibrary} from '../lib/data';
 import {thumbUrl, loadAnimation, formatBytes, avatarDownloadUrl, savePicture} from '../lib/pcloud';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
+import {useShare} from '../lib/useShare';
+import {useSwipe} from '../lib/useSwipe';
 import {Icon} from './Icon';
 import {PickButton} from './PickButton';
 
@@ -20,6 +22,7 @@ function covers(catalog: Catalog) {
   return set;
 }
 export const COVER_SIZE = 240;
+const PREVIEW_SIZE = 640;
 
 /**
  * Square pCloud thumbnail with a shimmer placeholder. A failed preview retries once by itself and
@@ -100,17 +103,8 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   const [saving, setSaving] = useState<'' | 'busy' | 'done'>('');
   const current = useRef(avatar.id);
   current.current = avatar.id;
-  const [link, setLink] = useState<'' | 'copied' | 'shown'>('');
-  const address = packId ? `${location.origin}/packs/${packId}?avatar=${avatar.id}` : '';
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(address);
-      setLink('copied');
-    } catch {
-      setLink('shown');
-    }
-  }
+  const {share, state: link, address, sheet} = useShare(avatar.name, packId ? `/packs/${packId}?avatar=${avatar.id}` : '');
+  const [from, setFrom] = useState<'' | 'from-left' | 'from-right'>('');
 
   async function save() {
     const mine = () => current.current === avatar.id;
@@ -169,11 +163,27 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   useEffect(() => {
     stop();
     setError('');
-    setLink('');
     setSaving('');
   }, [avatar.id, stop]);
 
-  const go = useCallback((step: number) => onIndex((index + step + avatars.length) % avatars.length), [index, avatars.length, onIndex]);
+  const go = useCallback((step: number) => {
+    setFrom(step > 0 ? 'from-right' : 'from-left');
+    onIndex((index + step + avatars.length) % avatars.length);
+  }, [index, avatars.length, onIndex]);
+
+  // The pictures before and after are fetched ahead, so moving on shows them at once.
+  const ahead = useRef<HTMLImageElement[]>([]);
+  useEffect(() => {
+    if (avatars.length < 2) return;
+    const timer = setTimeout(() => {
+      ahead.current = [1, -1].map(step => {
+        const img = new Image();
+        img.src = thumbUrl(config, avatars[(index + step + avatars.length) % avatars.length], PREVIEW_SIZE);
+        return img;
+      });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [avatars, index, config]);
 
   async function play() {
     stop();
@@ -199,6 +209,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
   }
 
   const many = avatars.length > 1;
+  const swipe = useSwipe(many, go);
 
   // Arrow keys work wherever the focus is while the preview is open.
   useEffect(() => {
@@ -232,11 +243,11 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
             <Icon name="back" />
           </button>
         ) : null}
-        <div className="lightbox-media">
+        <div className={`lightbox-media ${from}${many ? ' can-swipe' : ''}`} onAnimationEnd={() => setFrom('')} {...swipe}>
           {url ? (
             <img className="playing-image" src={url} alt={`${avatar.name}, animated preview`} onError={() => { stop(); setError('This browser could not display the animation.'); }} />
           ) : (
-            <Thumbnail key={avatar.id} avatar={avatar} size={640} eager retry />
+            <Thumbnail key={avatar.id} avatar={avatar} size={PREVIEW_SIZE} eager retry />
           )}
         </div>
         {many ? (
@@ -278,8 +289,8 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
           </button>
         ) : null}
         {packId ? (
-          <button className="button ghost" onClick={copyLink}>
-            <Icon name={link === 'copied' ? 'check' : 'link'} size={18} /> {link === 'copied' ? 'Link copied' : 'Copy link'}
+          <button className="button ghost" onClick={share}>
+            <Icon name={link === 'copied' ? 'check' : sheet ? 'share' : 'link'} size={18} /> {link === 'copied' ? 'Link copied' : sheet ? 'Share' : 'Copy link'}
           </button>
         ) : null}
       </div>

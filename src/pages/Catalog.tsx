@@ -8,6 +8,8 @@ import {buildIndex, search} from '../lib/search';
 import {PackCard} from '../components/PackCard';
 import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
+import {PickButton} from '../components/PickButton';
+import {Pagination} from '../components/Pagination';
 
 const PAGE_SIZE = 24;
 const FORMATS = [
@@ -162,12 +164,11 @@ export default function Catalog() {
     setParams(sort === 'az' ? {} : {sort}, {replace: true});
   }
 
-  function goTo(n: number) {
+  function pageAddress(n: number) {
     const next = new URLSearchParams(params);
     if (n > 1) next.set('page', String(n));
     else next.delete('page');
-    setParams(next);
-    document.querySelector('.catalog-tools')?.scrollIntoView({block: 'start'});
+    return `?${next}`;
   }
 
   return (
@@ -230,7 +231,7 @@ export default function Catalog() {
             {result.length && !searching ? (
               <button className={'button small ' + (allAdded ? 'selected' : 'ghost add-all')} aria-pressed={allAdded} onClick={() => (allAdded ? selection.removeMany(resultIds) : selection.addMany(resultIds))}>
                 <Icon name={allAdded ? 'check' : 'plus'} size={16} />
-                {allAdded ? (filtered ? 'All added' : 'Whole library added') : filtered ? `Add all ${result.length}` : `Add all ${result.length} packs`}
+                {allAdded ? (result.length === 1 ? 'Added' : filtered ? 'All added' : 'Whole library added') : result.length === 1 ? 'Add this pack' : filtered ? `Add all ${result.length}` : `Add all ${result.length} packs`}
               </button>
             ) : null}
           </div>
@@ -261,12 +262,13 @@ export default function Catalog() {
           </header>
           <ul className="hit-grid">
             {hits.slice(0, allHits ? HITS_MAX : HITS_PREVIEW).map(x => (
-              <li key={x.id}>
+              <li className="hit" key={x.id}>
                 <Link to={`/packs/${x.pack}?avatar=${x.id}`}>
                   <Thumbnail avatar={x} size={128} alt="" />
                   <span className="hit-name">{x.name}</span>
                   <span className="hit-pack" title={packTitle.get(x.pack)}>{packTitle.get(x.pack)}</span>
                 </Link>
+                <PickButton compact avatar={{id: x.id, name: x.name, pack: x.pack}} />
               </li>
             ))}
           </ul>
@@ -291,13 +293,7 @@ export default function Catalog() {
         </div>
       )}
 
-      {pages > 1 ? (
-        <nav className="pagination" aria-label="Catalog pages">
-          <button className="button ghost" disabled={page === 1} onClick={() => goTo(page - 1)}><Icon name="back" size={18} /> Previous</button>
-          <span>Page {page} of {pages}</span>
-          <button className="button ghost" disabled={page === pages} onClick={() => goTo(page + 1)}>Next <Icon name="arrow" size={18} /></button>
-        </nav>
-      ) : null}
+      <Pagination page={page} pages={pages} address={pageAddress} onGo={() => document.querySelector('.catalog-tools')?.scrollIntoView({block: 'start'})} />
     </section>
   );
 }
