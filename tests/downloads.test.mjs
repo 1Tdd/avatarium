@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
 import {selectionZip} from '../src/lib/pcloud.ts';
 
+// The page forgets a saved file after a minute: the tests do not wait for that.
+const later = globalThis.setTimeout;
+globalThis.setTimeout = (f, ms, ...rest) => {
+  const timer = later(f, ms, ...rest);
+  if (ms >= 2000) timer.unref();
+  return timer;
+};
+
 // The parts of a browser that the download list touches.
 const page = {saved: [], opened: [], warnings: new Set(), phone: false};
 globalThis.location = {assign: url => page.opened.push(url)};
