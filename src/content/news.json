@@ -1,0 +1,11 @@
+[
+  {"date": "2026-12-30", "title": "Browse avatar by avatar", "text": "Every picture of the library on one page, with filters for animated avatars, platform, category and picture size.", "to": "/avatars"},
+  {"date": "2026-12-30", "title": "Use the avatars in Jellyfin itself", "text": "No special app needed: change your own picture, or give every user a gallery with the GetAvatar plugin.", "to": "/jellyfin"},
+  {"date": "2026-12-30", "title": "Sets for the whole house", "text": "Choose a show and how many you are: everybody gets a different character.", "to": "/preview"},
+  {"date": "2026-12-30", "title": "Share My Pack", "text": "Send the avatars you picked one by one as a link.", "to": "/selection"},
+  {"date": "2026-12-29", "title": "Search from any page", "text": "Press / or use the magnifying glass at the top to find a character, a pack or a page.", "to": "/packs"},
+  {"date": "2026-12-26", "title": "Make a pack of your own", "text": "Press the + on single avatars and download them together as My Pack.", "to": "/selection"},
+  {"date": "2026-12-26", "title": "124 avatar names corrected", "text": "Every icon was looked at again, one by one. Spotted another wrong name? Tell us.", "to": "/request?type=name"},
+  {"date": "2026-11-27", "title": "Download a single picture", "text": "Open any avatar and save just that one, under its own file name."},
+  {"date": "2026-11-17", "title": "153 more Disney Plus avatars", "text": "Two new packs, and new pictures in the packs that were already there.", "to": "/packs?platform=Disney+Plus"}
+]

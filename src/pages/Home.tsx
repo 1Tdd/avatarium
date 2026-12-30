@@ -137,7 +137,7 @@ export default function Home() {
               <h2>Recently added</h2>
               <p className="muted">{recent.count} {recent.count === 1 ? 'pack' : 'packs'} added since {new Date(recent.since + 'T00:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'})}.</p>
             </div>
-            <Link className="text-link" to="/packs?sort=new">All new packs <Icon name="arrow" size={18} /></Link>
+            <Link className="text-link" to="/new">Everything new <Icon name="arrow" size={18} /></Link>
           </header>
           <div className="pack-row">
             <div className="pack-grid">
@@ -167,7 +167,7 @@ export default function Home() {
       <section className="callout in-column">
         <div>
           <h2>See them on Who’s Watching first.</h2>
-          <p>Pick up to five avatars and preview them as profiles on your Jellyfin app’s start screen, before you download a single file.</p>
+          <p>Pick up to five avatars, or make a set for the whole house from one show, and preview them on your Jellyfin app’s start screen before you download a single file.</p>
         </div>
         <div className="callout-side">
           <div className="callout-faces" aria-hidden="true">
@@ -204,7 +204,8 @@ export default function Home() {
             <span className="step-number">3</span>
             <h3>Import in your app</h3>
             <p>Add that storage in your Jellyfin app under <em>Settings → Sources</em>, open <em>Profile Pictures</em>, and add the packs you want.</p>
-            <Link className="text-link" to="/guide?step=5">Connect your app</Link>
+            <Link className="text-link" to="/guide?step=5">Connect your app</Link>{' '}
+            <Link className="text-link" to="/jellyfin">Or use plain Jellyfin</Link>
           </li>
         </ol>
       </section>

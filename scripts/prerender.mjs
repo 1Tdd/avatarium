@@ -2,6 +2,7 @@
 // title, description and link preview, plus 404.html, sitemap.xml and robots.txt.
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
+import {dayName, newsDays, packsLine} from '../src/lib/news.ts';
 
 const dist = resolve('dist');
 const read = file => readFileSync(resolve(dist, file), 'utf8');
@@ -19,7 +20,10 @@ const base = candidate;
 const PAGES = {
   '/': null,
   '/packs': ['Explore Packs', 'Browse every avatar pack by platform, search a character and filter by format or size.'],
+  '/avatars': ['Browse Avatars', `All ${catalog.imageCount.toLocaleString('en-US')} profile pictures one by one: filter by platform, category, picture size or animation, and make a pack of your own.`],
+  '/new': ['What’s New', 'The latest avatar packs, corrections and features of the library, day by day, also as an RSS feed.'],
   '/guide': ['Installation Guide', 'Step by step: save the avatar library to your storage, connect it to your Jellyfin app and add the packs.'],
+  '/jellyfin': ['Change Your Jellyfin Profile Picture', 'How to set a new profile picture in Jellyfin, animated ones included, and how to add a gallery of avatars for every user with the GetAvatar plugin.'],
   '/downloads': ['Downloads & pCloud', 'Save the library to pCloud, download it as a ZIP, or take only the packs you want.'],
   '/help': ['Troubleshooting & FAQ', 'Fix missing images, failed imports and connection problems between your Jellyfin app and pCloud.'],
   '/about': ['About the Library', 'An unofficial community collection of profile pictures for your Jellyfin app.'],
@@ -61,7 +65,7 @@ const asset = pattern => {
 const data = url => `<link rel="preload" as="fetch" crossorigin href="${url}"/>`;
 /** What the first screen needs, asked for at once instead of one thing after the other. */
 const early = `${data('/data/catalog.json')}${data('/site-config.json')}<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset(/^inter-latin-wght-normal-.*\.woff2$/)}"/>`;
-const CODE = {'/packs': 'Catalog', '/guide': 'Guide', '/downloads': 'Downloads', '/help': 'Help', '/about': 'About', '/preview': 'Preview', '/request': 'Request', '/privacy': 'Privacy', '/selection': 'Selection'};
+const CODE = {'/packs': 'Catalog', '/avatars': 'Avatars', '/new': 'News', '/jellyfin': 'Jellyfin', '/guide': 'Guide', '/downloads': 'Downloads', '/help': 'Help', '/about': 'About', '/preview': 'Preview', '/request': 'Request', '/privacy': 'Privacy', '/selection': 'Selection'};
 /** The code of a page, with the pieces it shares with other pages. */
 const code = name => {
   const file = asset(new RegExp(`^${name}-[\\w-]+\\.js$`));
@@ -86,10 +90,17 @@ function page(path, meta, extra = {}) {
   return extra.body ? out.replace('<div id="root"></div>', `<div id="root"></div><noscript>${extra.body}</noscript>`) : out;
 }
 
+/** Codes that Google Search Console and Bing Webmaster Tools give to the owner of a website; they are meant to be public. */
+const verification = [['google-site-verification', config.googleVerification], ['msvalidate.01', config.bingVerification]]
+  .filter(([, code]) => /^[\w-]{16,100}$/.test(code ?? ''))
+  .map(([name, code]) => `<meta name="${name}" content="${code}"/>`).join('');
+
 const listed = [];
 for (const [path, meta] of Object.entries(PAGES)) {
-  const head = path === '/' ? jsonLd({'@type': 'WebSite', name: 'Avatarium', url: base + '/', description: `${catalog.packCount} avatar packs for your Jellyfin app.`}) : '';
-  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path, meta, {head}));
+  const head = path === '/' ? jsonLd({'@type': 'WebSite', name: 'Avatarium', url: base + '/', description: `${catalog.packCount} avatar packs for your Jellyfin app.`}) + verification : '';
+  // The avatars come from the search data, their pictures from pCloud: both are asked for while the page is loading.
+  const pageEarly = path === '/avatars' ? `${data('/data/search.json')}<link rel="preconnect" href="${config.apiOrigin}"/>` : '';
+  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path, meta, {head, early: pageEarly}));
   if (!UNLISTED.includes(path)) listed.push(path);
 }
 /** Pack pages show pictures from pCloud: the connection is opened while the page is still loading. */
@@ -126,5 +137,18 @@ for (const p of catalog.packs) {
 
 write('404.html', template.replace(/<title>[^<]*<\/title>/, '<title>Page not found — Avatarium</title>').replace('</head>', `<meta name="robots" content="noindex"/>${shared}</head>`));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `<url><loc>${escape(base + p)}</loc>${lastmod[p] ? `<lastmod>${lastmod[p]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+// The page "What's new" as a feed: one entry for each note and one for the packs of a day.
+const notes = JSON.parse(readFileSync('src/content/news.json', 'utf8'));
+const slug = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const items = newsDays(catalog.packs, notes).flatMap(day => [
+  ...day.notes.map(n => ({date: day.date, id: `${day.date}-${slug(n.title)}`, title: n.title, url: base + (n.to ?? '/new'), html: `<p>${escape(n.text)}</p>`})),
+  ...(day.first
+    ? [{date: day.date, id: `${day.date}-packs`, title: 'Avatarium opens', url: `${base}/packs`, html: `<p>The library starts with ${day.packs.length} packs.</p>`}]
+    : day.packs.length
+    ? [{date: day.date, id: `${day.date}-packs`, title: `${packsLine(day.packs)}: ${day.packs.slice(0, 3).map(p => p.title).join(', ')}${day.packs.length > 3 ? ' and more' : ''}`, url: day.packs.length === 1 ? `${base}/packs/${day.packs[0].id}` : `${base}/new`, html: `<p>${escape(dayName(day.date))}</p><ul>${day.packs.map(p => `<li><a href="${base}/packs/${p.id}">${escape(p.title)}</a> (${escape(p.platform)}, ${p.count})</li>`).join('')}</ul>`}]
+    : []),
+]);
+const rssDate = day => new Date(day + 'T12:00:00Z').toUTCString();
+write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Avatarium: what’s new</title><link>${base}/new</link><description>New avatar packs for your Jellyfin app.</description><language>en</language><lastBuildDate>${rssDate(items[0].date)}</lastBuildDate><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>\n${items.map(x => `<item><title>${escape(x.title)}</title><link>${escape(x.url)}</link><guid isPermaLink="false">${escape(x.id)}</guid><pubDate>${rssDate(x.date)}</pubDate><description>${escape(x.html)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 console.log(`Prerendered ${listed.length + UNLISTED.length} pages for ${base}`);

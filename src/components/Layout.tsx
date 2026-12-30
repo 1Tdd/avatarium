@@ -29,7 +29,7 @@ export function Layout() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
-      const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && location.pathname !== '/packs';
+      const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !/^\/(packs|avatars)\/?$/.test(location.pathname);
       if (!slash && !((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k')) return;
       e.preventDefault();
       quick.current?.open();
@@ -77,7 +77,7 @@ export function Layout() {
             {count && !menu ? <span className="menu-dot" aria-hidden="true" /> : null}
           </button>
           <nav id="site-nav" className={menu ? 'is-open' : ''} aria-label="Main navigation">
-            <NavLink to="/packs">Explore</NavLink>
+            <NavLink to="/packs" className={({isActive}) => (isActive || section === 'avatars' ? 'active' : '')}>Explore</NavLink>
             <NavLink to="/guide">Guide</NavLink>
             <NavLink to="/downloads">Downloads</NavLink>
             <NavLink to="/help">Help</NavLink>
@@ -109,7 +109,9 @@ export function Layout() {
           <nav aria-label="Library">
             <h2>Library</h2>
             <Link to="/packs">Explore packs</Link>
-            <Link to="/packs?format=animated">Animated avatars</Link>
+            <Link to="/avatars">Browse avatars</Link>
+            <Link to="/avatars?format=animated">Animated avatars</Link>
+            <Link to="/new">What’s new</Link>
             <Link to="/preview">Who’s Watching preview</Link>
             <Link to="/selection">My selection</Link>
             <Link to="/downloads">Downloads</Link>
@@ -117,6 +119,7 @@ export function Layout() {
           <nav aria-label="Support">
             <h2>Support</h2>
             <Link to="/guide">Installation guide</Link>
+            <Link to="/jellyfin">Without a special app</Link>
             <Link to="/help">Troubleshooting &amp; FAQ</Link>
             <Link to="/request">Request a pack</Link>
             <Link to="/about">About this library</Link>

@@ -5,11 +5,14 @@ import type {SearchIndex} from './search.ts';
 
 /** Pages of the website, with the words people use for them. */
 export const PAGES: {title: string; to: string; icon: IconName; words: string}[] = [
+  {title: 'Browse avatars', to: '/avatars', icon: 'spark', words: 'browse avatars all single characters pictures animated gif moving'},
+  {title: 'What’s new', to: '/new', icon: 'spark', words: 'whats new latest recent updates changes news feed rss'},
   {title: 'Installation guide', to: '/guide', icon: 'folder', words: 'installation guide install setup how to tutorial instructions start import'},
   {title: 'Connect your app', to: '/guide?step=5', icon: 'cloud', words: 'connect app webdav server source jellyfin login pcloud'},
+  {title: 'Change your picture in Jellyfin', to: '/jellyfin', icon: 'play', words: 'change jellyfin profile picture web browser plugin getavatar gallery upload plain normal'},
   {title: 'Downloads', to: '/downloads', icon: 'download', words: 'downloads complete library zip manifests json pcloud'},
   {title: 'Troubleshooting & FAQ', to: '/help', icon: 'help', words: 'troubleshooting faq help error problem missing fix support questions'},
-  {title: 'Who’s Watching preview', to: '/preview', icon: 'play', words: 'whos watching preview profiles screen try'},
+  {title: 'Who’s Watching preview', to: '/preview', icon: 'play', words: 'whos watching preview profiles screen try set household family house'},
   {title: 'My selection', to: '/selection', icon: 'stack', words: 'my selection own pack picks collected'},
   {title: 'Request a pack', to: '/request', icon: 'plus', words: 'request pack report wrong name broken missing contact'},
   {title: 'Privacy & removal requests', to: '/privacy', icon: 'check', words: 'privacy removal copyright dmca cookies tracking contact'},

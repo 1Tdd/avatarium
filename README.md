@@ -20,8 +20,11 @@
 - **312 packs, 7,153 avatars**, 1,670 of them animated, from twelve platforms: Netflix, Crunchyroll, Prime Video, Disney Plus, Apple TV, PlayStation, Steam, Rockstar Games and more.
 - **Search by character, from any page.** Press `/` or `Ctrl K`, type a name and jump straight to that picture, whichever pack it is in. Spelling, hyphens and other known titles are forgiven.
 - **Take only what you want.** Collect packs in a selection and download them as one ZIP, already laid out the way your Jellyfin app expects. Or copy the whole library to your pCloud in one step.
-- **Build a pack of your own.** Pick single avatars from any pack, give the pack a name, and the website puts the ZIP together in your browser.
-- **Try before you download.** Put up to five avatars on a preview of your Jellyfin app's "Who's Watching" screen.
+- **Browse pack by pack or face by face.** Filter single avatars by platform, category, picture size or animation.
+- **Build a pack of your own.** Pick single avatars from any pack, give the pack a name, and the website puts the ZIP together in your browser. Share it with a link.
+- **Try before you download.** Put up to five avatars on a preview of your Jellyfin app's "Who's Watching" screen, or let the website make a set from one show, a different character for everybody.
+- **No special app needed.** A page explains how to change your picture in [Jellyfin itself](https://avatars.italianodoc.eu/jellyfin), and how to give every user a gallery with the GetAvatar plugin.
+- **Know what is new.** Packs and changes by date, [on a page](https://avatars.italianodoc.eu/new) and as an [RSS feed](https://avatars.italianodoc.eu/feed.xml).
 - **A guide that follows the app.** Seven short chapters, from saving the files to choosing a profile picture, with a troubleshooting page for when something does not load.
 
 ## How it works
@@ -45,10 +48,10 @@ Trouble connecting your Jellyfin app to pCloud is usually solved by the [help pa
 
 | Path | Contents |
 | --- | --- |
-| `src/pages` | One file per page: catalog, pack, selection, preview, guide, help |
+| `src/pages` | One file per page: packs, avatars, pack, selection, preview, guide, help, what's new |
 | `src/components` | Shared pieces: layout, thumbnails and lightbox, pack cards, phone illustrations |
 | `src/lib` | pCloud addresses, search, selection, own packs, share links, preview profiles |
-| `src/content` | The text of the guide and the help page |
+| `src/content` | The text of the guide and the help page, and the notes of "What's new" (`news.json`) |
 | `public/data` | The catalog, generated; do not edit by hand |
 | `scripts` | Catalog refresh, pack categories, link-preview images, the moving avatars of the home page, page prerendering |
 | `audit` | The source listing the catalog is built and tested from |

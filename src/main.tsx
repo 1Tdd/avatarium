@@ -14,6 +14,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles.css';
 
 const Catalog = pageFrom('packs', () => import('./pages/Catalog'));
+const Avatars = pageFrom('avatars', () => import('./pages/Avatars'));
 const PackPage = pageFrom('packs/:id', () => import('./pages/PackPage'));
 const Selection = pageFrom('selection', () => import('./pages/Selection'));
 const Downloads = pageFrom('downloads', () => import('./pages/Downloads'));
@@ -22,6 +23,8 @@ const Help = pageFrom('help', () => import('./pages/Help'));
 const About = pageFrom('about', () => import('./pages/About'));
 const Preview = pageFrom('preview', () => import('./pages/Preview'));
 const Request = pageFrom('request', () => import('./pages/Request'));
+const Jellyfin = pageFrom('jellyfin', () => import('./pages/Jellyfin'));
+const News = pageFrom('new', () => import('./pages/News'));
 const Privacy = pageFrom('privacy', () => import('./pages/Privacy'));
 
 function NotFound() {
@@ -85,6 +88,7 @@ const app = (
                 <Route element={<Layout />}>
                   <Route index element={<Home />} />
                   <Route path="packs" element={<Suspense fallback={<Loading />}><Catalog /></Suspense>} />
+                  <Route path="avatars" element={<Suspense fallback={<Loading />}><Avatars /></Suspense>} />
                   <Route path="packs/:id" element={<Suspense fallback={<Loading />}><PackPage /></Suspense>} />
                   <Route path="selection" element={<Suspense fallback={<Loading />}><Selection /></Suspense>} />
                   <Route path="downloads" element={<Suspense fallback={<Loading />}><Downloads /></Suspense>} />
@@ -93,6 +97,8 @@ const app = (
                   <Route path="about" element={<Suspense fallback={<Loading />}><About /></Suspense>} />
                   <Route path="preview" element={<Suspense fallback={<Loading />}><Preview /></Suspense>} />
                   <Route path="request" element={<Suspense fallback={<Loading />}><Request /></Suspense>} />
+                  <Route path="jellyfin" element={<Suspense fallback={<Loading />}><Jellyfin /></Suspense>} />
+                  <Route path="new" element={<Suspense fallback={<Loading />}><News /></Suspense>} />
                   <Route path="privacy" element={<Suspense fallback={<Loading />}><Privacy /></Suspense>} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
