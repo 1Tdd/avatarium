@@ -1,7 +1,11 @@
 import type {Catalog} from '../types';
 
-/** Lowercase without accents, so "Pokemon" finds "Pokémon". */
-export const normalize = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/** Letters that Unicode does not split into a plain letter and an accent. */
+const PLAIN: Record<string, string> = {ł: 'l', ı: 'i', ø: 'o', đ: 'd', ß: 'ss', æ: 'ae', œ: 'oe'};
+
+/** Lowercase without accents, so "Pokemon" finds "Pokémon" and "Stanislaw" finds "Stanisław". */
+export const normalize = (s: string) =>
+  s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[łıøđßæœ]/g, c => PLAIN[c]);
 
 /** The same list in a new order, each time a different one. */
 export function shuffled<T>(list: T[]) {

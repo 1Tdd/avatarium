@@ -16,6 +16,7 @@ test('hyphens, spaces and accents do not matter', () => {
   for (const q of ['spider man', 'spiderman', 'SPIDER-MAN']) assert.equal(names(q).filter(n => /spider-man/i.test(n)).length, count, q);
   assert.ok(names('gi hun').some(n => /gi-hun/i.test(n)));
   assert.ok(packs('pokemon').includes('Pokémon Concierge'));
+  assert.ok(names('stanislaw').includes('Stanisław') && names('riza').includes('Rıza') && names('sampiyon').includes('Şampiyon'));
   assert.ok(packs("hell's paradise").includes("Hell's Paradise") && packs('hells paradise').includes("Hell's Paradise"));
 });
 
