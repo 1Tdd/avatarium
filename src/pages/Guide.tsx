@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import {paths, chapters, adding, pathIntroductions, webdav} from '../content/guide';
 import type {Avatar} from '../types';
@@ -8,31 +8,8 @@ import {fillCounts, librarySpace} from '../lib/text';
 import {useCloud} from '../components/CloudDialog';
 import {Thumbnail} from '../components/Media';
 import {Phone, PhoneGroup, PhoneRow} from '../components/Phone';
+import {CopyField} from '../components/CopyField';
 import {Icon} from '../components/Icon';
-
-function CopyField({label, value}: {label: string; value: string}) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="copy-field">
-      <span>{label}</span>
-      <code>{value}</code>
-      <button
-        className="button ghost small"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(value);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1800);
-          } catch {
-            /* Clipboard blocked: the address stays selectable. */
-          }
-        }}
-      >
-        <Icon name={copied ? 'check' : 'stack'} size={15} /> {copied ? 'Copied' : 'Copy'}
-      </button>
-    </div>
-  );
-}
 
 /** Eren from the Attack on Titan pack, used as a sample profile picture in the illustration. */
 const EREN: Avatar = {id: '111968293144', name: 'Eren', path: 'Crunchyroll - Attack on Titan/Eren.png', bytes: 44194, width: 170, height: 170, animated: false, provisional: false};
@@ -68,6 +45,7 @@ export default function Guide() {
         <p className="eyebrow">Installation guide</p>
         <h1>From library to profile.</h1>
         <p className="page-intro">{pathIntroductions[path].description}</p>
+        <p className="muted">No picture packs in your app? <Link className="text-link" to="/jellyfin">Use the avatars in Jellyfin itself <Icon name="arrow" size={16} /></Link></p>
       </header>
 
       <div className="path-picker">
@@ -103,7 +81,7 @@ export default function Guide() {
             <>
               <p className="notice">{fillCounts(pathIntroductions[path].first, catalog)}</p>
               <div className="need-grid">
-                <div><Icon name="spark" size={26} /><h3>A Jellyfin app</h3><p>One with <strong>Profile Pictures</strong> in its Settings.</p></div>
+                <div><Icon name="spark" size={26} /><h3>A Jellyfin app</h3><p>One with <strong>Profile Pictures</strong> in its Settings. Without it, <Link to="/jellyfin">there are two other ways</Link>.</p></div>
                 <div><Icon name="cloud" size={26} /><h3>WebDAV storage</h3><p>Your Jellyfin app reads picture packs from a WebDAV server. A pCloud account works, and so does any other WebDAV storage you own.</p></div>
                 <div><Icon name="folder" size={26} /><h3>Free space</h3><p>About {librarySpace(catalog).storage} GB for the complete library — far less if you only take a few packs.</p></div>
               </div>
