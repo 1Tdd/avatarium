@@ -8,6 +8,8 @@ import {focusNext} from '../lib/focus';
 import {BATCH_BYTES, DEFAULT_PACK_NAME, folderName} from '../lib/packfiles';
 import {downloads, useDownloading} from '../lib/downloads';
 import {fetchPictures, formatBytes, formatCount} from '../lib/pcloud';
+import {encodeAvatars} from '../lib/share';
+import {useShare} from '../lib/useShare';
 import {Thumbnail} from './Media';
 import {Icon} from './Icon';
 
@@ -56,6 +58,7 @@ export function MyPack({onEmptied}: {onEmptied: (before: Saved) => void}) {
   const folder = folderName(packTitle, catalog.packs.map(p => p.folder));
   const packs = useMemo(() => new Map(catalog.packs.map(p => [p.id, p.title])), [catalog]);
   const busy = useDownloading(JOB);
+  const sharing = useShare('My Avatarium pack', `/selection?a=${encodeAvatars(avatars.map(x => x.id))}`);
 
   const download = () => downloads.start({
     key: JOB,
@@ -127,6 +130,8 @@ export function MyPack({onEmptied}: {onEmptied: (before: Saved) => void}) {
           {tooBig ? <p className="small error-text" role="alert">Your browser can build packs of up to {formatBytes(MAX_PACK_BYTES)}. Remove some animated avatars, or download their whole packs instead.</p> : null}
           <p className="small muted">The ZIP is put together in your browser, with its own manifest, ready for your Jellyfin app.{avatars.length >= MAX_PICKS ? ` It holds up to ${MAX_PICKS} avatars.` : ''}</p>
           <Link className="text-link" to="/guide?path=selected&step=3">How to add it <Icon name="arrow" size={18} /></Link>
+          <button className="text-link" onClick={sharing.share}><Icon name="share" size={16} /> Share My Pack</button>
+          {sharing.state ? <p className="small muted share-note" role="status">{sharing.state === 'copied' ? 'Link copied. Whoever opens it sees these avatars and can add them to a pack of their own.' : sharing.address}</p> : null}
           <button className="text-link danger" onClick={() => { setGone(0); onEmptied({title, avatars}); myPack.clear(); }}><Icon name="trash" size={16} /> Empty My Pack</button>
         </aside>
       </div>

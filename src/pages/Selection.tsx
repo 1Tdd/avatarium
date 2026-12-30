@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import {encodeSelection, decodeSelection} from '../lib/share';
+import {SharedPack} from '../components/SharedPack';
 import {useShare} from '../lib/useShare';
 import {useLibrary, useArchiveBytes} from '../lib/data';
 import {useSelection} from '../lib/selection';
@@ -44,7 +45,7 @@ export default function Selection() {
   const current = new Set(packs.map(p => p.id));
   const sharedNew = sharedIds.filter(id => !current.has(id));
   const dismiss = () => setParams({}, {replace: true});
-  const shared = params.get('s') ? (
+  const shared = params.get('a') ? <SharedPack value={params.get('a')!} onReplaced={before => setUndo({text: 'Your pack was replaced with the shared one.', restore: () => myPack.restore(before)})} onDone={dismiss} /> : params.get('s') ? (
     <div className="notice shared-notice" role="status">
       {!sharedIds.length ? (
         <p>This shared link does not match any pack in the library.</p>
@@ -105,7 +106,7 @@ export default function Selection() {
       <section className="page">
         <header className="page-head">
           <p className="eyebrow">My selection</p>
-          <h1>Nothing here yet.</h1>
+          <h1>{shared ? 'Shared with you.' : 'Nothing here yet.'}</h1>
           {shared}
           <p className="page-intro">Tap the <Icon className="in-text" name="plus" size={18} /> on any pack, or on single avatars inside a pack, to collect them here. Then download everything ready for your Jellyfin app. Want it all? Add the whole library in one go.</p>
         </header>
