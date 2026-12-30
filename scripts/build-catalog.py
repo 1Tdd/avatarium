@@ -32,7 +32,7 @@ for p in source:
   f=rfiles[x['path'].split('/',1)[1]];assert f['size']==x['bytes']
   item=dict(id=str(f['fileid']),name=name,path=x['path'],bytes=x['bytes'],width=x['width'],height=x['height'],animated=x['animated'],provisional=provisional)
   images.append(item);all_images.append(item)
-  search.append(dict(pack=pid,id=item['id'],name=name,animated=x['animated']))
+  search.append(dict(pack=pid,id=item['id'],name=name,animated=x['animated'],px=min(x['width'],x['height'])))
  # Refresh source-backed search labels without changing filenames.
  summary=dict(id=pid,title=title,folder=folder,folderId=rf['folderid'],added=email.utils.parsedate_to_datetime(rf['created']).date().isoformat(),platform=p['platform'],universe=universe,franchises=sorted(set(franchises)),count=len(images),animated=sum(x['animated'] for x in images),bytes=sum(x['bytes'] for x in images),manifest=p['manifest'],manifestId=files[p['manifest']]['fileid'],manifestBytes=files[p['manifest']]['size'],preview=images[:3])
  pack_summaries.append(summary)
@@ -48,7 +48,7 @@ config=dict(shareCode='kZKKkV7ZVz5DoM2iQT0H8FcDgRrkUFXp8boV',shareUrl='https://e
 previous=ROOT/'public/site-config.json'
 if previous.exists():
  for k,v in json.loads(previous.read_text('utf8')).items():
-  if k in ('siteUrl','contactEmail','contactUrl','torboxReferralUrl','libraryArchive') and v:config[k]=v
+  if k in ('siteUrl','contactEmail','contactUrl','torboxReferralUrl','libraryArchive','googleVerification','bingVerification') and v:config[k]=v
 import runpy;runpy.run_path(str(ROOT/'scripts/sync-counts.py'))
 audit=ROOT/'audit/pcloud-download-audit.json'
 if audit.exists():config['downloadAudit']=json.loads(audit.read_text('utf8'))

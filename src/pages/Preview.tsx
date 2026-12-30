@@ -1,11 +1,12 @@
 import {useDeferredValue, useEffect, useMemo, useRef, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, useSearchParams} from 'react-router-dom';
 import type {SearchEntry} from '../types';
 import {loadJson, useLibrary} from '../lib/data';
 import {useSelection} from '../lib/selection';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
+import {SetMaker} from '../components/SetMaker';
 import {buildIndex, search} from '../lib/search';
 import {myPack, useMyPack, MAX_PICKS} from '../lib/mypack';
 
@@ -22,6 +23,9 @@ export default function Preview() {
   const [query, setQuery] = useState('');
   const deferred = useDeferredValue(query);
   const input = useRef<HTMLInputElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  // A pack page can ask for a set of its own characters.
+  const wanted = useSearchParams()[0].get('set') ?? '';
 
   useEffect(() => {
     document.title = 'Who’s Watching Preview — Avatarium';
@@ -70,10 +74,10 @@ export default function Preview() {
       <header className="page-head">
         <p className="eyebrow">Who’s Watching preview</p>
         <h1>Try them on first.</h1>
-        <p className="page-intro">Pick up to {MAX_PROFILES} avatars and see them as profiles on your Jellyfin app’s Who’s Watching screen. Nothing is downloaded and nothing changes in your Jellyfin app.</p>
+        <p className="page-intro">Pick up to {MAX_PROFILES} avatars, or let us make a set for the whole house, and see them as profiles on your Jellyfin app’s Who’s Watching screen. Nothing is downloaded and nothing changes in your Jellyfin app.</p>
       </header>
 
-      <div className="watching" aria-label="Who’s Watching preview">
+      <div className="watching" ref={screen} aria-label="Who’s Watching preview">
         <p className="watching-title">Who’s Watching?</p>
         <ul className="watching-row">
           {list.map(x => (
@@ -109,6 +113,9 @@ export default function Preview() {
         ) : null}
       </div>
 
+      {index ? <SetMaker entries={index} current={list} wanted={wanted} onMade={() => screen.current?.scrollIntoView({block: 'nearest', behavior: 'smooth'})} /> : failed ? null : <div className="set-maker is-waiting" aria-hidden="true" />}
+
+      <h2 className="preview-search-title">Or choose them one by one</h2>
       <div className="search-field">
         <Icon name="search" />
         <input ref={input} type="search" aria-label="Search a character to add" placeholder="Search a character or a show…" value={query} onChange={e => setQuery(e.target.value)} />

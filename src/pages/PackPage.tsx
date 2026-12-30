@@ -11,6 +11,7 @@ import {buildIndex, search} from '../lib/search';
 import {ManifestButton, ZipButton} from '../components/DownloadButton';
 import {ShareButton} from '../components/ShareButton';
 import {relatedPacks} from '../lib/related';
+import {packsForSets} from '../lib/sets';
 
 const PAGE_SIZE = 60;
 
@@ -90,13 +91,14 @@ function PackContent({id}: {id: string}) {
 
   const related = useMemo(() => relatedPacks(catalog.packs, summary), [catalog, summary]);
 
-  const index = useMemo(() => (p ? buildIndex([], p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated}))) : null), [p]);
+  const index = useMemo(() => (p ? buildIndex([], p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated, px: Math.min(x.width, x.height)}))) : null), [p]);
   const filtered = useMemo(() => {
     const images = p?.images ?? [];
     const hits = index && query.trim() ? new Set(search(index, query).hits.map(x => x.id)) : null;
     return images.filter(x => (!hits || hits.has(x.id)) && (!onlyAnimated || x.animated));
   }, [p, index, query, onlyAnimated]);
   const shown = filtered.slice(0, limit);
+  const canMakeSet = useMemo(() => !!p && packsForSets([summary], new Map([[p.id, p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated, px: 0}))]]), 2).length > 0, [p, summary]);
   const mixed = summary.animated > 0 && summary.animated < summary.count;
 
   return (
@@ -199,6 +201,8 @@ function PackContent({id}: {id: string}) {
         </>
       )}
 
+      {canMakeSet ? <p className="set-link"><Link className="text-link" to={`/preview?set=${summary.id}`}><Icon name="play" size={16} /> Make a set for the whole house</Link></p> : null}
+
       <section className="install-strip">
         <div>
           <h2>Use this pack in your Jellyfin app</h2>
@@ -209,7 +213,10 @@ function PackContent({id}: {id: string}) {
           <li><span aria-hidden="true">2</span><p>Upload the image folder and its <code>.json</code> side by side.</p></li>
           <li><span aria-hidden="true">3</span><p>In your Jellyfin app: <strong>Settings → Profile Pictures → Browse Server for Pictures</strong>.</p></li>
         </ol>
-        <Link className="button ghost" to="/guide?path=selected">Step-by-step guide <Icon name="arrow" size={18} /></Link>
+        <div className="install-links">
+          <Link className="button ghost" to="/guide?path=selected">Step-by-step guide <Icon name="arrow" size={18} /></Link>
+          <Link className="text-link" to="/jellyfin">Without a special app</Link>
+        </div>
       </section>
 
       {related.length ? (
