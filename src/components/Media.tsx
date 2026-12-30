@@ -89,11 +89,14 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
 }
 
 /** Full preview with keyboard navigation. Animations download only on request. */
-export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: Avatar[]; index: number; onIndex: (i: number) => void; onClose: () => void; packId?: string}) {
+export function Lightbox({avatars, index, onIndex, onClose, packId: ofAll}: {avatars: (Avatar & {pack?: string})[]; index: number; onIndex: (i: number) => void; onClose: () => void; packId?: string}) {
   const {config, catalog} = useLibrary();
-  const packTitle = catalog.packs.find(p => p.id === packId)?.title ?? '';
   const preview = useProfiles();
   const avatar = avatars[index];
+  // Avatars listed together may come from different packs, and their size may still be on its way.
+  const packId = avatar.pack ?? ofAll;
+  const packTitle = catalog.packs.find(p => p.id === packId)?.title ?? '';
+  const known = avatar.bytes > 0;
   const dialog = useRef<HTMLDialogElement>(null);
   const abort = useRef<AbortController | null>(null);
   const urlRef = useRef<string | null>(null);
@@ -260,13 +263,14 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
         <h2 id="preview-title">{avatar.name}</h2>
         <p className="small muted">
           {many ? `${index + 1} of ${avatars.length} · ` : ''}
-          {avatar.width}×{avatar.height} · {formatBytes(avatar.bytes)} · {avatar.animated ? 'Animated' : 'Static'}
+          {known ? `${avatar.width}×${avatar.height} · ${formatBytes(avatar.bytes)} · ` : ''}{avatar.animated ? 'Animated' : 'Static'}
         </p>
+        {avatar.pack ? <p className="small"><Link className="text-link" to={`/packs/${avatar.pack}`} replace>{packTitle} <Icon name="arrow" size={16} /></Link></p> : null}
         {avatar.provisional ? <p className="small muted">Descriptive label — the character identity is not confirmed.</p> : null}
       </div>
       <div className="lightbox-controls">
         {avatar.animated && config.previewsEnabled ? (
-          <button className="button" disabled={busy} onClick={url ? stop : play}>
+          <button className="button" disabled={busy || !known} onClick={url ? stop : play}>
             <Icon name={url ? 'stop' : 'play'} />
             {busy ? 'Loading animation…' : url ? 'Stop' : 'Play animation'}
           </button>
@@ -284,7 +288,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
           </button>
         ) : null}
         {config.downloadsEnabled ? (
-          <button className="button ghost" disabled={saving === 'busy'} onClick={save}>
+          <button className="button ghost" disabled={saving === 'busy' || !known} onClick={save}>
             <Icon name={saving === 'done' ? 'check' : 'download'} size={18} /> {saving === 'busy' ? 'Downloading…' : saving === 'done' ? 'Picture saved' : 'Download picture'}
           </button>
         ) : null}
@@ -296,7 +300,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId}: {avatars: A
       </div>
       <p className="sr-only" role="status">{saving === 'done' ? 'Picture saved' : link === 'copied' ? 'Link copied' : ''}</p>
       {link === 'shown' ? <p className="small share-note center">{address}</p> : null}
-      {avatar.animated && !url && !error ? <p className="small muted center">Plays only on request and downloads {formatBytes(avatar.bytes)}.</p> : null}
+      {avatar.animated && known && !url && !error ? <p className="small muted center">Plays only on request and downloads {formatBytes(avatar.bytes)}.</p> : null}
       {error ? <p role="alert" className="error-text center">{error}</p> : null}
       {packId && inPreview ? <p className="small center"><Link className="text-link" to="/preview" replace>See your Who’s Watching preview <Icon name="arrow" size={16} /></Link></p> : null}
       {packId ? <p className="small center lightbox-report"><Link className="muted" replace to={`/request?type=name&name=${encodeURIComponent(`${packTitle}, ${avatar.name}`)}`}>Wrong name or picture?</Link></p> : null}

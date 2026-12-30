@@ -62,7 +62,7 @@ export function PickBar() {
       /* Private mode: it stays closed until the page is loaded again. */
     }
   }
-  const browsing = pathname === '/' || pathname === '/preview' || /^\/packs(\/|$)/.test(pathname);
+  const browsing = pathname === '/' || pathname === '/preview' || /^\/(packs|avatars)(\/|$)/.test(pathname);
   if (!browsing || !avatars.length || closed === now) return null;
   return (
     <aside className="pick-bar" aria-label="My Pack">

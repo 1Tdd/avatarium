@@ -10,6 +10,7 @@ import {Thumbnail} from '../components/Media';
 import {Icon} from '../components/Icon';
 import {PickButton} from '../components/PickButton';
 import {Pagination} from '../components/Pagination';
+import {ViewSwitch} from '../components/ViewSwitch';
 
 const PAGE_SIZE = 24;
 const FORMATS = [
@@ -177,6 +178,7 @@ export default function Catalog() {
         <p className="eyebrow">Explore</p>
         <h1>Find your universe.</h1>
         <p className="page-intro">{catalog.packCount} packs and {formatCount(catalog.imageCount)} avatars. Search a character, a show or a platform.</p>
+        <ViewSwitch view="packs" />
       </header>
 
       <div className="catalog-tools">

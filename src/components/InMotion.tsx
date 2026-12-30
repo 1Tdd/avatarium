@@ -19,7 +19,7 @@ export function InMotion() {
         <h2>{formatCount(catalog.animatedCount)} avatars that move.</h2>
         <p>Animated packs bring a profile to life. Open any of them and play it full size right in the browser, before you add it.</p>
         <div className="actions">
-          <Link className="button" to="/packs?format=animated">See animated packs <Icon name="arrow" size={18} /></Link>
+          <Link className="button" to="/avatars?format=animated">See them all <Icon name="arrow" size={18} /></Link>
           <button className="button ghost motion-toggle" onClick={() => setStill(v => !v)}>
             <Icon name={still ? 'play' : 'pause'} size={16} /> {still ? 'Play' : 'Pause'}
           </button>
