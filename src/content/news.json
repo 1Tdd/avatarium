@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-30", "title": "512 sharper avatars", "text": "The same Crunchyroll and Netflix pictures, now at least three times as wide. Download your packs again to get them.", "to": "/packs?platform=Crunchyroll"},
   {"date": "2026-12-30", "title": "Browse avatar by avatar", "text": "Every picture of the library on one page, with filters for animated avatars, platform, category and picture size.", "to": "/avatars"},
   {"date": "2026-12-30", "title": "Use the avatars in Jellyfin itself", "text": "No special app needed: change your own picture, or give every user a gallery with the GetAvatar plugin.", "to": "/jellyfin"},
   {"date": "2026-12-30", "title": "Sets for the whole house", "text": "Choose a show and how many you are: everybody gets a different character.", "to": "/preview"},
