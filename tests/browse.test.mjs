@@ -38,6 +38,7 @@ test('picture sizes in the search data are the real ones', () => {
 
 test('a character is recognised with any pose, season or number', () => {
   assert.equal(personOf('S5 Amanda'), 'amanda');
+  assert.equal(personOf('Amerie S3'), 'amerie');
   assert.equal(personOf('Luffy - Portrait'), 'luffy');
   assert.equal(personOf('Asa 2'), 'asa');
   assert.equal(personOf('Claire - Key Visual 1'), 'claire');

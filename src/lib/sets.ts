@@ -1,11 +1,12 @@
 import type {Pack, SearchEntry} from '../types.ts';
 
-/** Who is in the picture, without the pose or the season: "S5 Amanda", "Luffy - Portrait" and "Asa 2" are Amanda, Luffy and Asa. */
+/** Who is in the picture, without the pose or the season: "S5 Amanda", "Amerie S3", "Luffy - Portrait" and "Asa 2" are Amanda, Amerie, Luffy and Asa. */
 export const personOf = (name: string) =>
   name
     .replace(/^S\d+ /, '')
     .split(/ [-–—·] /)[0]
     .replace(/\s*[([].*$/, '')
+    .replace(/ S\d+$/, '')
     .replace(/\s+\d+$/, '')
     .trim()
     .toLowerCase();
