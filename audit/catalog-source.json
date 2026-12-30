@@ -12280,6 +12280,94 @@
   ]
  },
  {
+  "folder": "Netflix - 1670",
+  "title": "Netflix - 1670",
+  "manifest": "pack - Netflix - 1670.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Jan Paweł",
+    "path": "Netflix - 1670/Jan Paweł.png",
+    "bytes": 645592,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Zofia",
+    "path": "Netflix - 1670/Zofia.png",
+    "bytes": 641356,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Aniela",
+    "path": "Netflix - 1670/Aniela.png",
+    "bytes": 566353,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Stanisław",
+    "path": "Netflix - 1670/Stanisław.png",
+    "bytes": 650391,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Jakub",
+    "path": "Netflix - 1670/Jakub.png",
+    "bytes": 482868,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Maciej",
+    "path": "Netflix - 1670/Maciej.png",
+    "bytes": 554463,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Andrzej",
+    "path": "Netflix - 1670/Andrzej.png",
+    "bytes": 668303,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Bogdan",
+    "path": "Netflix - 1670/Bogdan.png",
+    "bytes": 679854,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Stasia",
+    "path": "Netflix - 1670/Stasia.png",
+    "bytes": 500421,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Straw Doll",
+    "path": "Netflix - 1670/Straw Doll.png",
+    "bytes": 666778,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - 3Below - Tales of Arcadia",
   "title": "Netflix - 3Below - Tales of Arcadia",
   "manifest": "pack - Netflix - 3Below - Tales of Arcadia.json",
@@ -13488,6 +13576,110 @@
   ]
  },
  {
+  "folder": "Netflix - Blood & Water",
+  "title": "Netflix - Blood & Water",
+  "manifest": "pack - Netflix - Blood & Water.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Puleng Khumalo",
+    "path": "Netflix - Blood & Water/Puleng Khumalo.png",
+    "bytes": 447389,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Fikile Bhele",
+    "path": "Netflix - Blood & Water/Fikile Bhele.png",
+    "bytes": 648084,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "KB Molapo",
+    "path": "Netflix - Blood & Water/KB Molapo.png",
+    "bytes": 439887,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Wade Daniels",
+    "path": "Netflix - Blood & Water/Wade Daniels.png",
+    "bytes": 499902,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Chris Ackerman",
+    "path": "Netflix - Blood & Water/Chris Ackerman.png",
+    "bytes": 437587,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Wendy Dlamini",
+    "path": "Netflix - Blood & Water/Wendy Dlamini.png",
+    "bytes": 416222,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Reece van Rensburg",
+    "path": "Netflix - Blood & Water/Reece van Rensburg.png",
+    "bytes": 459030,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Zama Bolton",
+    "path": "Netflix - Blood & Water/Zama Bolton.png",
+    "bytes": 606703,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Sam Nkosana",
+    "path": "Netflix - Blood & Water/Sam Nkosana.png",
+    "bytes": 438346,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Matla Molapo",
+    "path": "Netflix - Blood & Water/Matla Molapo.png",
+    "bytes": 439188,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Thandeka Khumalo",
+    "path": "Netflix - Blood & Water/Thandeka Khumalo.png",
+    "bytes": 372434,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nwabisa Bhele",
+    "path": "Netflix - Blood & Water/Nwabisa Bhele.png",
+    "bytes": 576036,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - BoJack Horseman",
   "title": "Netflix - BoJack Horseman",
   "manifest": "pack - Netflix - BoJack Horseman.json",
@@ -14372,6 +14564,126 @@
     "width": 190,
     "height": 190,
     "animated": false
+   },
+   {
+    "name": "Green Dinosaur",
+    "path": "Netflix - Classics/Green Dinosaur.png",
+    "bytes": 240677,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Brown Dog",
+    "path": "Netflix - Classics/Brown Dog.png",
+    "bytes": 173235,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Silver Robot",
+    "path": "Netflix - Classics/Silver Robot.png",
+    "bytes": 168037,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Smiling Banana",
+    "path": "Netflix - Classics/Smiling Banana.png",
+    "bytes": 194466,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Blue Ninja",
+    "path": "Netflix - Classics/Blue Ninja.png",
+    "bytes": 109707,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Cowboy",
+    "path": "Netflix - Classics/Cowboy.png",
+    "bytes": 166016,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Cat Ears",
+    "path": "Netflix - Classics/Cat Ears.png",
+    "bytes": 224991,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Pink-Maned Unicorn",
+    "path": "Netflix - Classics/Pink-Maned Unicorn.png",
+    "bytes": 186992,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Vampire",
+    "path": "Netflix - Classics/Vampire.png",
+    "bytes": 117122,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Football Helmet",
+    "path": "Netflix - Classics/Football Helmet.png",
+    "bytes": 241882,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Black Bob Haircut",
+    "path": "Netflix - Classics/Black Bob Haircut.png",
+    "bytes": 137154,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Blank Silhouette",
+    "path": "Netflix - Classics/Blank Silhouette.png",
+    "bytes": 42203,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Turquoise Smiley",
+    "path": "Netflix - Classics/Turquoise Smiley.png",
+    "bytes": 49040,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Four Smiles",
+    "path": "Netflix - Classics/Four Smiles.png",
+    "bytes": 42944,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Lipstick",
+    "path": "Netflix - Classics/Lipstick.png",
+    "bytes": 76187,
+    "width": 600,
+    "height": 600,
+    "animated": false
    }
   ]
  },
@@ -14691,6 +15003,22 @@
     "bytes": 66046,
     "width": 200,
     "height": 200,
+    "animated": false
+   },
+   {
+    "name": "Iron Dragons",
+    "path": "Netflix - Cobra Kai/Iron Dragons.png",
+    "bytes": 377989,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Eagle Fang",
+    "path": "Netflix - Cobra Kai/Eagle Fang.png",
+    "bytes": 396613,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -15024,6 +15352,78 @@
   ]
  },
  {
+  "folder": "Netflix - Dolly Parton's Heartstrings",
+  "title": "Netflix - Dolly Parton's Heartstrings",
+  "manifest": "pack - Netflix - Dolly Parton's Heartstrings.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Dolly Parton (Red Hat)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Red Hat).png",
+    "bytes": 546027,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (White Rose)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (White Rose).png",
+    "bytes": 587021,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Brown Hat)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Brown Hat).png",
+    "bytes": 575044,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Pink Background)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Pink Background).png",
+    "bytes": 555888,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Green Background)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Green Background).png",
+    "bytes": 531756,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Purple Background)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Purple Background).png",
+    "bytes": 561872,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Yellow Background)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Yellow Background).png",
+    "bytes": 555253,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dolly Parton (Blue Background)",
+    "path": "Netflix - Dolly Parton's Heartstrings/Dolly Parton (Blue Background).png",
+    "bytes": 531696,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - Elite",
   "title": "Netflix - Elite",
   "manifest": "pack - Netflix - Elite.json",
@@ -15115,6 +15515,262 @@
     "bytes": 50149,
     "width": 160,
     "height": 160,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Envious",
+  "title": "Netflix - Envious",
+  "manifest": "pack - Netflix - Envious.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Vicky",
+    "path": "Netflix - Envious/Vicky.png",
+    "bytes": 422310,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Matías",
+    "path": "Netflix - Envious/Matías.png",
+    "bytes": 391409,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Melina",
+    "path": "Netflix - Envious/Melina.png",
+    "bytes": 430376,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Caro",
+    "path": "Netflix - Envious/Caro.png",
+    "bytes": 419162,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Debbie",
+    "path": "Netflix - Envious/Debbie.png",
+    "bytes": 597280,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Lu",
+    "path": "Netflix - Envious/Lu.png",
+    "bytes": 406098,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Fernanda",
+    "path": "Netflix - Envious/Fernanda.png",
+    "bytes": 382752,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Teresa",
+    "path": "Netflix - Envious/Teresa.png",
+    "bytes": 422747,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Roto",
+    "path": "Netflix - Envious/Roto.png",
+    "bytes": 512855,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Eva Lasting",
+  "title": "Netflix - Eva Lasting",
+  "manifest": "pack - Netflix - Eva Lasting.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Eva Samper",
+    "path": "Netflix - Eva Lasting/Eva Samper.png",
+    "bytes": 639253,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Camilo Granados",
+    "path": "Netflix - Eva Lasting/Camilo Granados.png",
+    "bytes": 497272,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Álvaro Castro",
+    "path": "Netflix - Eva Lasting/Álvaro Castro.png",
+    "bytes": 490809,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Rodrigo Arbeláez",
+    "path": "Netflix - Eva Lasting/Rodrigo Arbeláez.png",
+    "bytes": 490034,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Gustavo Pabón",
+    "path": "Netflix - Eva Lasting/Gustavo Pabón.png",
+    "bytes": 456030,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Martín Salcedo",
+    "path": "Netflix - Eva Lasting/Martín Salcedo.png",
+    "bytes": 533192,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Luisa Salcedo",
+    "path": "Netflix - Eva Lasting/Luisa Salcedo.png",
+    "bytes": 550659,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "José Granados",
+    "path": "Netflix - Eva Lasting/José Granados.png",
+    "bytes": 413808,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Ana Larrarte",
+    "path": "Netflix - Eva Lasting/Ana Larrarte.png",
+    "bytes": 513146,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Ferry - The Series",
+  "title": "Netflix - Ferry - The Series",
+  "manifest": "pack - Netflix - Ferry - The Series.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Ferry",
+    "path": "Netflix - Ferry - The Series/Ferry.png",
+    "bytes": 622177,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Danielle",
+    "path": "Netflix - Ferry - The Series/Danielle.png",
+    "bytes": 660941,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Lars",
+    "path": "Netflix - Ferry - The Series/Lars.png",
+    "bytes": 608222,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "John",
+    "path": "Netflix - Ferry - The Series/John.png",
+    "bytes": 623555,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dennis",
+    "path": "Netflix - Ferry - The Series/Dennis.png",
+    "bytes": 514803,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Remco",
+    "path": "Netflix - Ferry - The Series/Remco.png",
+    "bytes": 523059,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Marco",
+    "path": "Netflix - Ferry - The Series/Marco.png",
+    "bytes": 617680,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Claudia",
+    "path": "Netflix - Ferry - The Series/Claudia.png",
+    "bytes": 696319,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Jurgen",
+    "path": "Netflix - Ferry - The Series/Jurgen.png",
+    "bytes": 524828,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Ricardo",
+    "path": "Netflix - Ferry - The Series/Ricardo.png",
+    "bytes": 587379,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dog",
+    "path": "Netflix - Ferry - The Series/Dog.png",
+    "bytes": 510548,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -15507,6 +16163,62 @@
     "bytes": 56971,
     "width": 190,
     "height": 190,
+    "animated": false
+   },
+   {
+    "name": "Amerie S3",
+    "path": "Netflix - Heartbreak High/Amerie S3.png",
+    "bytes": 498078,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Harper S3",
+    "path": "Netflix - Heartbreak High/Harper S3.png",
+    "bytes": 537847,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Quinni S3",
+    "path": "Netflix - Heartbreak High/Quinni S3.png",
+    "bytes": 434128,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Cash S3",
+    "path": "Netflix - Heartbreak High/Cash S3.png",
+    "bytes": 365163,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Sasha S3",
+    "path": "Netflix - Heartbreak High/Sasha S3.png",
+    "bytes": 438309,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Taz",
+    "path": "Netflix - Heartbreak High/Taz.png",
+    "bytes": 390638,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Noah",
+    "path": "Netflix - Heartbreak High/Noah.png",
+    "bytes": 358690,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -16712,6 +17424,62 @@
   ]
  },
  {
+  "folder": "Netflix - Minnal Murali",
+  "title": "Netflix - Minnal Murali",
+  "manifest": "pack - Netflix - Minnal Murali.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Jaison",
+    "path": "Netflix - Minnal Murali/Jaison.png",
+    "bytes": 430315,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Minnal Murali (Bird Mask)",
+    "path": "Netflix - Minnal Murali/Minnal Murali (Bird Mask).png",
+    "bytes": 473485,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Shibu",
+    "path": "Netflix - Minnal Murali/Shibu.png",
+    "bytes": 428494,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Shibu (Masked)",
+    "path": "Netflix - Minnal Murali/Shibu (Masked).png",
+    "bytes": 698884,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Josemon",
+    "path": "Netflix - Minnal Murali/Josemon.png",
+    "bytes": 642339,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Biji",
+    "path": "Netflix - Minnal Murali/Biji.png",
+    "bytes": 381266,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - Money Heist",
   "title": "Netflix - Money Heist",
   "manifest": "pack - Netflix - Money Heist.json",
@@ -16827,6 +17595,102 @@
     "bytes": 58882,
     "width": 190,
     "height": 190,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Money Trap",
+  "title": "Netflix - Money Trap",
+  "manifest": "pack - Netflix - Money Trap.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Asım",
+    "path": "Netflix - Money Trap/Asım.png",
+    "bytes": 450295,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Saruhan",
+    "path": "Netflix - Money Trap/Saruhan.png",
+    "bytes": 414805,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nazlı",
+    "path": "Netflix - Money Trap/Nazlı.png",
+    "bytes": 462892,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Lerzan",
+    "path": "Netflix - Money Trap/Lerzan.png",
+    "bytes": 437722,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nefise",
+    "path": "Netflix - Money Trap/Nefise.png",
+    "bytes": 453388,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Sado",
+    "path": "Netflix - Money Trap/Sado.png",
+    "bytes": 509203,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Bahadır",
+    "path": "Netflix - Money Trap/Bahadır.png",
+    "bytes": 333364,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Rıza",
+    "path": "Netflix - Money Trap/Rıza.png",
+    "bytes": 391507,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Ziya",
+    "path": "Netflix - Money Trap/Ziya.png",
+    "bytes": 408511,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Şahbaz",
+    "path": "Netflix - Money Trap/Şahbaz.png",
+    "bytes": 486185,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Şampiyon",
+    "path": "Netflix - Money Trap/Şampiyon.png",
+    "bytes": 220475,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -17920,6 +18784,62 @@
   ]
  },
  {
+  "folder": "Netflix - Peaky Blinders - The Immortal Man",
+  "title": "Netflix - Peaky Blinders - The Immortal Man",
+  "manifest": "pack - Netflix - Peaky Blinders - The Immortal Man.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Tommy",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Tommy.png",
+    "bytes": 454165,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Duke",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Duke.png",
+    "bytes": 495336,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Ada",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Ada.png",
+    "bytes": 458912,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Kaulo",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Kaulo.png",
+    "bytes": 621388,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Beckett",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Beckett.png",
+    "bytes": 447703,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Hayden",
+    "path": "Netflix - Peaky Blinders - The Immortal Man/Hayden.png",
+    "bytes": 474011,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - Pokémon Concierge",
   "title": "Netflix - Pokémon Concierge",
   "manifest": "pack - Netflix - Pokémon Concierge.json",
@@ -18099,6 +19019,54 @@
     "bytes": 24743,
     "width": 160,
     "height": 160,
+    "animated": false
+   },
+   {
+    "name": "Luxray",
+    "path": "Netflix - Pokémon Concierge/Luxray.png",
+    "bytes": 324410,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Eevee with Bow",
+    "path": "Netflix - Pokémon Concierge/Eevee with Bow.png",
+    "bytes": 401162,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Shinx",
+    "path": "Netflix - Pokémon Concierge/Shinx.png",
+    "bytes": 459873,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Sealeo",
+    "path": "Netflix - Pokémon Concierge/Sealeo.png",
+    "bytes": 371511,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Arcanine",
+    "path": "Netflix - Pokémon Concierge/Arcanine.png",
+    "bytes": 570107,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Corphish",
+    "path": "Netflix - Pokémon Concierge/Corphish.png",
+    "bytes": 328370,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -18456,6 +19424,62 @@
   ]
  },
  {
+  "folder": "Netflix - Sacred Games",
+  "title": "Netflix - Sacred Games",
+  "manifest": "pack - Netflix - Sacred Games.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Ganesh Gaitonde",
+    "path": "Netflix - Sacred Games/Ganesh Gaitonde.png",
+    "bytes": 515473,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Sartaj Singh",
+    "path": "Netflix - Sacred Games/Sartaj Singh.png",
+    "bytes": 561101,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Guruji",
+    "path": "Netflix - Sacred Games/Guruji.png",
+    "bytes": 656413,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Batya",
+    "path": "Netflix - Sacred Games/Batya.png",
+    "bytes": 562401,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Shahid Khan",
+    "path": "Netflix - Sacred Games/Shahid Khan.png",
+    "bytes": 575996,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Mandala",
+    "path": "Netflix - Sacred Games/Mandala.png",
+    "bytes": 583219,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - Santa Clarita Diet",
   "title": "Netflix - Santa Clarita Diet",
   "manifest": "pack - Netflix - Santa Clarita Diet.json",
@@ -18595,6 +19619,14 @@
     "bytes": 30540,
     "width": 160,
     "height": 160,
+    "animated": false
+   },
+   {
+    "name": "Zoe",
+    "path": "Netflix - Sesame Street/Zoe.png",
+    "bytes": 440763,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -18939,6 +19971,54 @@
     "bytes": 60316,
     "width": 200,
     "height": 200,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Sintonia",
+  "title": "Netflix - Sintonia",
+  "manifest": "pack - Netflix - Sintonia.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Doni",
+    "path": "Netflix - Sintonia/Doni.png",
+    "bytes": 426096,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nando",
+    "path": "Netflix - Sintonia/Nando.png",
+    "bytes": 455955,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Rita",
+    "path": "Netflix - Sintonia/Rita.png",
+    "bytes": 575265,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Scheyla",
+    "path": "Netflix - Sintonia/Scheyla.png",
+    "bytes": 589792,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Bruna",
+    "path": "Netflix - Sintonia/Bruna.png",
+    "bytes": 600771,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -19523,6 +20603,78 @@
     "bytes": 93385,
     "width": 200,
     "height": 200,
+    "animated": false
+   },
+   {
+    "name": "Red Bicycle",
+    "path": "Netflix - Stranger Things/Red Bicycle.png",
+    "bytes": 475023,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Stranger Things - Tales From '85",
+  "title": "Netflix - Stranger Things - Tales From '85",
+  "manifest": "pack - Netflix - Stranger Things - Tales From '85.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Eleven",
+    "path": "Netflix - Stranger Things - Tales From '85/Eleven.png",
+    "bytes": 452462,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Mike",
+    "path": "Netflix - Stranger Things - Tales From '85/Mike.png",
+    "bytes": 429234,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dustin",
+    "path": "Netflix - Stranger Things - Tales From '85/Dustin.png",
+    "bytes": 487768,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Lucas",
+    "path": "Netflix - Stranger Things - Tales From '85/Lucas.png",
+    "bytes": 401349,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Will",
+    "path": "Netflix - Stranger Things - Tales From '85/Will.png",
+    "bytes": 410239,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Max",
+    "path": "Netflix - Stranger Things - Tales From '85/Max.png",
+    "bytes": 468869,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nikki",
+    "path": "Netflix - Stranger Things - Tales From '85/Nikki.png",
+    "bytes": 500663,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -20387,6 +21539,70 @@
     "bytes": 50269,
     "width": 160,
     "height": 160,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - The Archies",
+  "title": "Netflix - The Archies",
+  "manifest": "pack - Netflix - The Archies.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Archie Andrews",
+    "path": "Netflix - The Archies/Archie Andrews.png",
+    "bytes": 542883,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Betty Cooper",
+    "path": "Netflix - The Archies/Betty Cooper.png",
+    "bytes": 439174,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Veronica Lodge",
+    "path": "Netflix - The Archies/Veronica Lodge.png",
+    "bytes": 548722,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Jughead Jones",
+    "path": "Netflix - The Archies/Jughead Jones.png",
+    "bytes": 541666,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Reggie Mantle",
+    "path": "Netflix - The Archies/Reggie Mantle.png",
+    "bytes": 450173,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Ethel Muggs",
+    "path": "Netflix - The Archies/Ethel Muggs.png",
+    "bytes": 447988,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Dilton Doiley",
+    "path": "Netflix - The Archies/Dilton Doiley.png",
+    "bytes": 442247,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
@@ -21316,6 +22532,22 @@
     "width": 190,
     "height": 190,
     "animated": false
+   },
+   {
+    "name": "Hui-chun",
+    "path": "Netflix - The Resurrected/Hui-chun.png",
+    "bytes": 427242,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Christina",
+    "path": "Netflix - The Resurrected/Christina.png",
+    "bytes": 434614,
+    "width": 600,
+    "height": 600,
+    "animated": false
    }
   ]
  },
@@ -21667,6 +22899,70 @@
     "bytes": 52065,
     "width": 160,
     "height": 160,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "Netflix - Troll 2",
+  "title": "Netflix - Troll 2",
+  "manifest": "pack - Netflix - Troll 2.json",
+  "platform": "Netflix",
+  "images": [
+   {
+    "name": "Jotun",
+    "path": "Netflix - Troll 2/Jotun.png",
+    "bytes": 598896,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Beautiful",
+    "path": "Netflix - Troll 2/Beautiful.png",
+    "bytes": 534951,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Nora",
+    "path": "Netflix - Troll 2/Nora.png",
+    "bytes": 690435,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Andreas",
+    "path": "Netflix - Troll 2/Andreas.png",
+    "bytes": 412149,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Kristoffer",
+    "path": "Netflix - Troll 2/Kristoffer.png",
+    "bytes": 371058,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "Tobias",
+    "path": "Netflix - Troll 2/Tobias.png",
+    "bytes": 647823,
+    "width": 600,
+    "height": 600,
+    "animated": false
+   },
+   {
+    "name": "House",
+    "path": "Netflix - Troll 2/House.png",
+    "bytes": 469347,
+    "width": 600,
+    "height": 600,
     "animated": false
    }
   ]
