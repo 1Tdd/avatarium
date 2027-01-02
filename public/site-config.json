@@ -12,18 +12,18 @@
   "downloadAudit": {
     "manifests": {
       "bytes": 718517,
-      "entries": 326,
+      "entries": 361,
       "crc": "ESTIMATE",
       "filename": "AVATARIUM_PACK_MANIFESTS.zip",
       "source": "pCloud getpubzip"
     },
     "library": {
-      "bytes": 2868217992,
+      "bytes": 3067391642,
       "entries": 6293,
       "crc": "PREBUILT",
       "filename": "AVATARIUM.zip",
       "source": "pCloud public link to a ready-made archive",
-      "checked": "2026-12-30",
+      "checked": "2027-01-02",
       "archive": "XZekzV7ZrbmJrM7557mQaJ3HclozHBuWn5Gy"
     }
   },

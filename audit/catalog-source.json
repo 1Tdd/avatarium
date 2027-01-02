@@ -12280,6 +12280,2870 @@
   ]
  },
  {
+  "folder": "HBO Max - Adult Swim",
+  "title": "HBO Max - Adult Swim",
+  "manifest": "pack - HBO Max - Adult Swim.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Fang",
+    "path": "HBO Max - Adult Swim/Fang.png",
+    "bytes": 257212,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Spear",
+    "path": "HBO Max - Adult Swim/Spear.png",
+    "bytes": 169907,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Robot Chicken",
+    "path": "HBO Max - Adult Swim/Robot Chicken.png",
+    "bytes": 421132,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "The Nerd",
+    "path": "HBO Max - Adult Swim/The Nerd.png",
+    "bytes": 325067,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bitch Pudding",
+    "path": "HBO Max - Adult Swim/Bitch Pudding.png",
+    "bytes": 325831,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Samurai Jack",
+    "path": "HBO Max - Adult Swim/Samurai Jack.png",
+    "bytes": 86283,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Aku",
+    "path": "HBO Max - Adult Swim/Aku.png",
+    "bytes": 144073,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Adventure Time",
+  "title": "HBO Max - Adventure Time",
+  "manifest": "pack - HBO Max - Adventure Time.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Finn",
+    "path": "HBO Max - Adventure Time/Finn.png",
+    "bytes": 148805,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jake",
+    "path": "HBO Max - Adventure Time/Jake.png",
+    "bytes": 130105,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Princess Bubblegum",
+    "path": "HBO Max - Adventure Time/Princess Bubblegum.png",
+    "bytes": 149388,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Marceline",
+    "path": "HBO Max - Adventure Time/Marceline.png",
+    "bytes": 107894,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Flame Princess",
+    "path": "HBO Max - Adventure Time/Flame Princess.png",
+    "bytes": 139016,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ice King",
+    "path": "HBO Max - Adventure Time/Ice King.png",
+    "bytes": 150004,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Gunter",
+    "path": "HBO Max - Adventure Time/Gunter.png",
+    "bytes": 115174,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "BMO",
+    "path": "HBO Max - Adventure Time/BMO.png",
+    "bytes": 100764,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lumpy Space Princess",
+    "path": "HBO Max - Adventure Time/Lumpy Space Princess.png",
+    "bytes": 137831,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Peppermint Butler",
+    "path": "HBO Max - Adventure Time/Peppermint Butler.png",
+    "bytes": 142022,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Earl of Lemongrab",
+    "path": "HBO Max - Adventure Time/Earl of Lemongrab.png",
+    "bytes": 127790,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - And Just Like That",
+  "title": "HBO Max - And Just Like That",
+  "manifest": "pack - HBO Max - And Just Like That.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Carrie Bradshaw",
+    "path": "HBO Max - And Just Like That/Carrie Bradshaw.png",
+    "bytes": 556572,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Miranda Hobbes",
+    "path": "HBO Max - And Just Like That/Miranda Hobbes.png",
+    "bytes": 376613,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Charlotte York",
+    "path": "HBO Max - And Just Like That/Charlotte York.png",
+    "bytes": 463533,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Che Diaz",
+    "path": "HBO Max - And Just Like That/Che Diaz.png",
+    "bytes": 412658,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dr. Nya Wallace",
+    "path": "HBO Max - And Just Like That/Dr. Nya Wallace.png",
+    "bytes": 475820,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lisa Todd Wexley",
+    "path": "HBO Max - And Just Like That/Lisa Todd Wexley.png",
+    "bytes": 461637,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Seema Patel",
+    "path": "HBO Max - And Just Like That/Seema Patel.png",
+    "bytes": 416054,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - ASL Heroes",
+  "title": "HBO Max - ASL Heroes",
+  "manifest": "pack - HBO Max - ASL Heroes.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Idy Fass",
+    "path": "HBO Max - ASL Heroes/Idy Fass.png",
+    "bytes": 1468338,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Amelia Hensley",
+    "path": "HBO Max - ASL Heroes/Amelia Hensley.png",
+    "bytes": 1437329,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "AV Vilavong",
+    "path": "HBO Max - ASL Heroes/AV Vilavong.png",
+    "bytes": 1405392,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Catalene Sacchetti",
+    "path": "HBO Max - ASL Heroes/Catalene Sacchetti.png",
+    "bytes": 1429221,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Daniel Durant",
+    "path": "HBO Max - ASL Heroes/Daniel Durant.png",
+    "bytes": 1597343,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Giovanni Maucere",
+    "path": "HBO Max - ASL Heroes/Giovanni Maucere.png",
+    "bytes": 1461681,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "James Caverly",
+    "path": "HBO Max - ASL Heroes/James Caverly.png",
+    "bytes": 1611221,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Justin Perez",
+    "path": "HBO Max - ASL Heroes/Justin Perez.png",
+    "bytes": 1390710,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Justin Jackerson",
+    "path": "HBO Max - ASL Heroes/Justin Jackerson.png",
+    "bytes": 1391901,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Landen Gonzales",
+    "path": "HBO Max - ASL Heroes/Landen Gonzales.png",
+    "bytes": 1484223,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Leila Hanaumi",
+    "path": "HBO Max - ASL Heroes/Leila Hanaumi.png",
+    "bytes": 1399298,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Nakia Smith",
+    "path": "HBO Max - ASL Heroes/Nakia Smith.png",
+    "bytes": 1437287,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Otis Jones",
+    "path": "HBO Max - ASL Heroes/Otis Jones.png",
+    "bytes": 1651208,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Sophia Morales",
+    "path": "HBO Max - ASL Heroes/Sophia Morales.png",
+    "bytes": 1535007,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Stephanie Nogueras",
+    "path": "HBO Max - ASL Heroes/Stephanie Nogueras.png",
+    "bytes": 1442986,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Yamila Davis",
+    "path": "HBO Max - ASL Heroes/Yamila Davis.png",
+    "bytes": 1591469,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Crikey! It's the Irwins",
+  "title": "HBO Max - Crikey! It's the Irwins",
+  "manifest": "pack - HBO Max - Crikey! It's the Irwins.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Meerkat",
+    "path": "HBO Max - Crikey! It's the Irwins/Meerkat.png",
+    "bytes": 350176,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Koala",
+    "path": "HBO Max - Crikey! It's the Irwins/Koala.png",
+    "bytes": 426042,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Baby Cheetah",
+    "path": "HBO Max - Crikey! It's the Irwins/Baby Cheetah.png",
+    "bytes": 416404,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cheetah",
+    "path": "HBO Max - Crikey! It's the Irwins/Cheetah.png",
+    "bytes": 413754,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Baby Tiger",
+    "path": "HBO Max - Crikey! It's the Irwins/Baby Tiger.png",
+    "bytes": 443364,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tiger",
+    "path": "HBO Max - Crikey! It's the Irwins/Tiger.png",
+    "bytes": 477077,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Elephant",
+    "path": "HBO Max - Crikey! It's the Irwins/Elephant.png",
+    "bytes": 497952,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Turtle",
+    "path": "HBO Max - Crikey! It's the Irwins/Turtle.png",
+    "bytes": 360176,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Otter",
+    "path": "HBO Max - Crikey! It's the Irwins/Otter.png",
+    "bytes": 387258,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rhino",
+    "path": "HBO Max - Crikey! It's the Irwins/Rhino.png",
+    "bytes": 424545,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Poison Dart Frog",
+    "path": "HBO Max - Crikey! It's the Irwins/Poison Dart Frog.png",
+    "bytes": 333795,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Giraffe",
+    "path": "HBO Max - Crikey! It's the Irwins/Giraffe.png",
+    "bytes": 316813,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Crocodile",
+    "path": "HBO Max - Crikey! It's the Irwins/Crocodile.png",
+    "bytes": 353740,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Curb Your Enthusiasm",
+  "title": "HBO Max - Curb Your Enthusiasm",
+  "manifest": "pack - HBO Max - Curb Your Enthusiasm.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Larry",
+    "path": "HBO Max - Curb Your Enthusiasm/Larry.png",
+    "bytes": 403381,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Leon",
+    "path": "HBO Max - Curb Your Enthusiasm/Leon.png",
+    "bytes": 358206,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jeff",
+    "path": "HBO Max - Curb Your Enthusiasm/Jeff.png",
+    "bytes": 404760,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Susie",
+    "path": "HBO Max - Curb Your Enthusiasm/Susie.png",
+    "bytes": 444474,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cheryl",
+    "path": "HBO Max - Curb Your Enthusiasm/Cheryl.png",
+    "bytes": 402779,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Dune - Part Two",
+  "title": "HBO Max - Dune - Part Two",
+  "manifest": "pack - HBO Max - Dune - Part Two.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Chani",
+    "path": "HBO Max - Dune - Part Two/Chani.png",
+    "bytes": 414007,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Paul",
+    "path": "HBO Max - Dune - Part Two/Paul.png",
+    "bytes": 432358,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Princess Irulan",
+    "path": "HBO Max - Dune - Part Two/Princess Irulan.png",
+    "bytes": 473383,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Feyd-Rautha",
+    "path": "HBO Max - Dune - Part Two/Feyd-Rautha.png",
+    "bytes": 335361,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lady Jessica",
+    "path": "HBO Max - Dune - Part Two/Lady Jessica.png",
+    "bytes": 655929,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Gurney",
+    "path": "HBO Max - Dune - Part Two/Gurney.png",
+    "bytes": 527157,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Stilgar",
+    "path": "HBO Max - Dune - Part Two/Stilgar.png",
+    "bytes": 512275,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rabban",
+    "path": "HBO Max - Dune - Part Two/Rabban.png",
+    "bytes": 415476,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Euphoria",
+  "title": "HBO Max - Euphoria",
+  "manifest": "pack - HBO Max - Euphoria.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Rue Bennett",
+    "path": "HBO Max - Euphoria/Rue Bennett.png",
+    "bytes": 332242,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cassie Howard",
+    "path": "HBO Max - Euphoria/Cassie Howard.png",
+    "bytes": 533152,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Nate Jacobs",
+    "path": "HBO Max - Euphoria/Nate Jacobs.png",
+    "bytes": 389457,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Maddy Perez",
+    "path": "HBO Max - Euphoria/Maddy Perez.png",
+    "bytes": 380567,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jules Vaughn",
+    "path": "HBO Max - Euphoria/Jules Vaughn.png",
+    "bytes": 340487,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lexi Howard",
+    "path": "HBO Max - Euphoria/Lexi Howard.png",
+    "bytes": 344836,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ali Muhammad",
+    "path": "HBO Max - Euphoria/Ali Muhammad.png",
+    "bytes": 450334,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Friends",
+  "title": "HBO Max - Friends",
+  "manifest": "pack - HBO Max - Friends.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Rachel",
+    "path": "HBO Max - Friends/Rachel.png",
+    "bytes": 405494,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Monica",
+    "path": "HBO Max - Friends/Monica.png",
+    "bytes": 321982,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Phoebe",
+    "path": "HBO Max - Friends/Phoebe.png",
+    "bytes": 388330,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Joey",
+    "path": "HBO Max - Friends/Joey.png",
+    "bytes": 334478,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Chandler",
+    "path": "HBO Max - Friends/Chandler.png",
+    "bytes": 339204,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ross",
+    "path": "HBO Max - Friends/Ross.png",
+    "bytes": 386130,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Game of Thrones",
+  "title": "HBO Max - Game of Thrones",
+  "manifest": "pack - HBO Max - Game of Thrones.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Daenerys Targaryen",
+    "path": "HBO Max - Game of Thrones/Daenerys Targaryen.png",
+    "bytes": 415198,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jon Snow",
+    "path": "HBO Max - Game of Thrones/Jon Snow.png",
+    "bytes": 494066,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tyrion Lannister",
+    "path": "HBO Max - Game of Thrones/Tyrion Lannister.png",
+    "bytes": 420692,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cersei Lannister",
+    "path": "HBO Max - Game of Thrones/Cersei Lannister.png",
+    "bytes": 424162,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Sansa Stark",
+    "path": "HBO Max - Game of Thrones/Sansa Stark.png",
+    "bytes": 420548,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Arya Stark",
+    "path": "HBO Max - Game of Thrones/Arya Stark.png",
+    "bytes": 353508,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Drogon",
+    "path": "HBO Max - Game of Thrones/Drogon.png",
+    "bytes": 319927,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ghost",
+    "path": "HBO Max - Game of Thrones/Ghost.png",
+    "bytes": 318070,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jaime Lannister",
+    "path": "HBO Max - Game of Thrones/Jaime Lannister.png",
+    "bytes": 396861,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Night King",
+    "path": "HBO Max - Game of Thrones/Night King.png",
+    "bytes": 334881,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Brienne of Tarth",
+    "path": "HBO Max - Game of Thrones/Brienne of Tarth.png",
+    "bytes": 464794,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Robb Stark",
+    "path": "HBO Max - Game of Thrones/Robb Stark.png",
+    "bytes": 421799,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bran Stark",
+    "path": "HBO Max - Game of Thrones/Bran Stark.png",
+    "bytes": 435156,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Grey Worm",
+    "path": "HBO Max - Game of Thrones/Grey Worm.png",
+    "bytes": 402981,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Missandei",
+    "path": "HBO Max - Game of Thrones/Missandei.png",
+    "bytes": 526310,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rickon Stark",
+    "path": "HBO Max - Game of Thrones/Rickon Stark.png",
+    "bytes": 446453,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Harry Potter and the Philosopher's Stone",
+  "title": "HBO Max - Harry Potter and the Philosopher's Stone",
+  "manifest": "pack - HBO Max - Harry Potter and the Philosopher's Stone.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Hedwig",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Hedwig.png",
+    "bytes": 1500629,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Harry Potter",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Harry Potter.png",
+    "bytes": 1420274,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Hermione Granger",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Hermione Granger.png",
+    "bytes": 1534971,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Ron Weasley",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Ron Weasley.png",
+    "bytes": 1381263,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Professor Dumbledore",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Professor Dumbledore.png",
+    "bytes": 1460212,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Professor McGonagall",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Professor McGonagall.png",
+    "bytes": 1384825,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Professor Snape",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Professor Snape.png",
+    "bytes": 1506693,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Hagrid",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Hagrid.png",
+    "bytes": 1634071,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Draco Malfoy",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Draco Malfoy.png",
+    "bytes": 1495435,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Neville Longbottom",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Neville Longbottom.png",
+    "bytes": 1338440,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Seamus Finnigan",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Seamus Finnigan.png",
+    "bytes": 1392306,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Dean Thomas",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Dean Thomas.png",
+    "bytes": 1456489,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Lavender Brown",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Lavender Brown.png",
+    "bytes": 1411852,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Parvati Patil",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Parvati Patil.png",
+    "bytes": 1397502,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Sorting Hat",
+    "path": "HBO Max - Harry Potter and the Philosopher's Stone/Sorting Hat.png",
+    "bytes": 1279019,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Heated Rivalry",
+  "title": "HBO Max - Heated Rivalry",
+  "manifest": "pack - HBO Max - Heated Rivalry.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Shane",
+    "path": "HBO Max - Heated Rivalry/Shane.png",
+    "bytes": 425434,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ilya",
+    "path": "HBO Max - Heated Rivalry/Ilya.png",
+    "bytes": 413164,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Scott",
+    "path": "HBO Max - Heated Rivalry/Scott.png",
+    "bytes": 429465,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Kip",
+    "path": "HBO Max - Heated Rivalry/Kip.png",
+    "bytes": 381790,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rose",
+    "path": "HBO Max - Heated Rivalry/Rose.png",
+    "bytes": 389597,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Svetlana",
+    "path": "HBO Max - Heated Rivalry/Svetlana.png",
+    "bytes": 461024,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Yuna",
+    "path": "HBO Max - Heated Rivalry/Yuna.png",
+    "bytes": 376901,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "David",
+    "path": "HBO Max - Heated Rivalry/David.png",
+    "bytes": 327897,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - House of the Dragon Season 3",
+  "title": "HBO Max - House of the Dragon Season 3",
+  "manifest": "pack - HBO Max - House of the Dragon Season 3.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Rhaenyra",
+    "path": "HBO Max - House of the Dragon Season 3/Rhaenyra.png",
+    "bytes": 415757,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Daemon",
+    "path": "HBO Max - House of the Dragon Season 3/Daemon.png",
+    "bytes": 424428,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Aemond",
+    "path": "HBO Max - House of the Dragon Season 3/Aemond.png",
+    "bytes": 437724,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Aegon",
+    "path": "HBO Max - House of the Dragon Season 3/Aegon.png",
+    "bytes": 439290,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Alicent",
+    "path": "HBO Max - House of the Dragon Season 3/Alicent.png",
+    "bytes": 461185,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Corlys",
+    "path": "HBO Max - House of the Dragon Season 3/Corlys.png",
+    "bytes": 510167,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jace",
+    "path": "HBO Max - House of the Dragon Season 3/Jace.png",
+    "bytes": 426298,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Baela",
+    "path": "HBO Max - House of the Dragon Season 3/Baela.png",
+    "bytes": 411687,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rhaena",
+    "path": "HBO Max - House of the Dragon Season 3/Rhaena.png",
+    "bytes": 460331,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Criston Cole",
+    "path": "HBO Max - House of the Dragon Season 3/Criston Cole.png",
+    "bytes": 419451,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Helaena",
+    "path": "HBO Max - House of the Dragon Season 3/Helaena.png",
+    "bytes": 426389,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ormund",
+    "path": "HBO Max - House of the Dragon Season 3/Ormund.png",
+    "bytes": 449676,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Industry Season 4",
+  "title": "HBO Max - Industry Season 4",
+  "manifest": "pack - HBO Max - Industry Season 4.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Harper",
+    "path": "HBO Max - Industry Season 4/Harper.png",
+    "bytes": 337174,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Yas",
+    "path": "HBO Max - Industry Season 4/Yas.png",
+    "bytes": 285010,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Henry",
+    "path": "HBO Max - Industry Season 4/Henry.png",
+    "bytes": 342031,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Eric",
+    "path": "HBO Max - Industry Season 4/Eric.png",
+    "bytes": 331573,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Hayley",
+    "path": "HBO Max - Industry Season 4/Hayley.png",
+    "bytes": 383548,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rishi",
+    "path": "HBO Max - Industry Season 4/Rishi.png",
+    "bytes": 357138,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Whitney",
+    "path": "HBO Max - Industry Season 4/Whitney.png",
+    "bytes": 325086,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Sweetpea",
+    "path": "HBO Max - Industry Season 4/Sweetpea.png",
+    "bytes": 327929,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Kwabena",
+    "path": "HBO Max - Industry Season 4/Kwabena.png",
+    "bytes": 357974,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - IT - Welcome to Derry",
+  "title": "HBO Max - IT - Welcome to Derry",
+  "manifest": "pack - HBO Max - IT - Welcome to Derry.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Balloon",
+    "path": "HBO Max - IT - Welcome to Derry/Balloon.png",
+    "bytes": 240509,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Pennywise",
+    "path": "HBO Max - IT - Welcome to Derry/Pennywise.png",
+    "bytes": 1685307,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Ronnie",
+    "path": "HBO Max - IT - Welcome to Derry/Ronnie.png",
+    "bytes": 394891,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Teddy",
+    "path": "HBO Max - IT - Welcome to Derry/Teddy.png",
+    "bytes": 368141,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Susie",
+    "path": "HBO Max - IT - Welcome to Derry/Susie.png",
+    "bytes": 420968,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dick",
+    "path": "HBO Max - IT - Welcome to Derry/Dick.png",
+    "bytes": 406540,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lilly",
+    "path": "HBO Max - IT - Welcome to Derry/Lilly.png",
+    "bytes": 425253,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Phil",
+    "path": "HBO Max - IT - Welcome to Derry/Phil.png",
+    "bytes": 360993,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Will",
+    "path": "HBO Max - IT - Welcome to Derry/Will.png",
+    "bytes": 347870,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Charlotte",
+    "path": "HBO Max - IT - Welcome to Derry/Charlotte.png",
+    "bytes": 405781,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Leroy",
+    "path": "HBO Max - IT - Welcome to Derry/Leroy.png",
+    "bytes": 385009,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Lanterns",
+  "title": "HBO Max - Lanterns",
+  "manifest": "pack - HBO Max - Lanterns.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "John Stewart",
+    "path": "HBO Max - Lanterns/John Stewart.png",
+    "bytes": 1489082,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Hal Jordan",
+    "path": "HBO Max - Lanterns/Hal Jordan.png",
+    "bytes": 1493938,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Sheriff Kerry",
+    "path": "HBO Max - Lanterns/Sheriff Kerry.png",
+    "bytes": 1465150,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Sinestro",
+    "path": "HBO Max - Lanterns/Sinestro.png",
+    "bytes": 1567665,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Lianna",
+    "path": "HBO Max - Lanterns/Lianna.png",
+    "bytes": 1414738,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Guy Gardner",
+    "path": "HBO Max - Lanterns/Guy Gardner.png",
+    "bytes": 1618529,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Looney Tunes",
+  "title": "HBO Max - Looney Tunes",
+  "manifest": "pack - HBO Max - Looney Tunes.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Tasmanian Devil",
+    "path": "HBO Max - Looney Tunes/Tasmanian Devil.png",
+    "bytes": 180426,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bugs Bunny",
+    "path": "HBO Max - Looney Tunes/Bugs Bunny.png",
+    "bytes": 207201,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Mortal Kombat II",
+  "title": "HBO Max - Mortal Kombat II",
+  "manifest": "pack - HBO Max - Mortal Kombat II.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Johnny Cage",
+    "path": "HBO Max - Mortal Kombat II/Johnny Cage.png",
+    "bytes": 1662336,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Kitana",
+    "path": "HBO Max - Mortal Kombat II/Kitana.png",
+    "bytes": 1935717,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Shao Kahn",
+    "path": "HBO Max - Mortal Kombat II/Shao Kahn.png",
+    "bytes": 1661390,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Sonya Blade",
+    "path": "HBO Max - Mortal Kombat II/Sonya Blade.png",
+    "bytes": 1587616,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Liu Kang",
+    "path": "HBO Max - Mortal Kombat II/Liu Kang.png",
+    "bytes": 1504829,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Kano",
+    "path": "HBO Max - Mortal Kombat II/Kano.png",
+    "bytes": 1542514,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Scorpion",
+    "path": "HBO Max - Mortal Kombat II/Scorpion.png",
+    "bytes": 1504319,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Bi-Han",
+    "path": "HBO Max - Mortal Kombat II/Bi-Han.png",
+    "bytes": 1688223,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Raiden",
+    "path": "HBO Max - Mortal Kombat II/Raiden.png",
+    "bytes": 1932249,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Jax",
+    "path": "HBO Max - Mortal Kombat II/Jax.png",
+    "bytes": 1459226,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Cole Young",
+    "path": "HBO Max - Mortal Kombat II/Cole Young.png",
+    "bytes": 1543117,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Baraka",
+    "path": "HBO Max - Mortal Kombat II/Baraka.png",
+    "bytes": 1585190,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Peacemaker",
+  "title": "HBO Max - Peacemaker",
+  "manifest": "pack - HBO Max - Peacemaker.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Peacemaker",
+    "path": "HBO Max - Peacemaker/Peacemaker.png",
+    "bytes": 357583,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Leota Adebayo",
+    "path": "HBO Max - Peacemaker/Leota Adebayo.png",
+    "bytes": 506933,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Emilia Harcourt",
+    "path": "HBO Max - Peacemaker/Emilia Harcourt.png",
+    "bytes": 464143,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "John Economos",
+    "path": "HBO Max - Peacemaker/John Economos.png",
+    "bytes": 435450,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Clemson Murn",
+    "path": "HBO Max - Peacemaker/Clemson Murn.png",
+    "bytes": 358327,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Adrian Chase",
+    "path": "HBO Max - Peacemaker/Adrian Chase.png",
+    "bytes": 384730,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Sophie Song",
+    "path": "HBO Max - Peacemaker/Sophie Song.png",
+    "bytes": 368848,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Larry Fitzgibbon",
+    "path": "HBO Max - Peacemaker/Larry Fitzgibbon.png",
+    "bytes": 362207,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Judomaster",
+    "path": "HBO Max - Peacemaker/Judomaster.png",
+    "bytes": 326306,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Rick and Morty",
+  "title": "HBO Max - Rick and Morty",
+  "manifest": "pack - HBO Max - Rick and Morty.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Rick",
+    "path": "HBO Max - Rick and Morty/Rick.png",
+    "bytes": 152804,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Morty",
+    "path": "HBO Max - Rick and Morty/Morty.png",
+    "bytes": 132543,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Pickle Rick",
+    "path": "HBO Max - Rick and Morty/Pickle Rick.png",
+    "bytes": 125828,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jerry",
+    "path": "HBO Max - Rick and Morty/Jerry.png",
+    "bytes": 145238,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Beth",
+    "path": "HBO Max - Rick and Morty/Beth.png",
+    "bytes": 139513,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Summer",
+    "path": "HBO Max - Rick and Morty/Summer.png",
+    "bytes": 127250,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Evil Morty",
+    "path": "HBO Max - Rick and Morty/Evil Morty.png",
+    "bytes": 145816,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bird Person",
+    "path": "HBO Max - Rick and Morty/Bird Person.png",
+    "bytes": 156298,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Stuart Fails to Save the Universe",
+  "title": "HBO Max - Stuart Fails to Save the Universe",
+  "manifest": "pack - HBO Max - Stuart Fails to Save the Universe.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Stuart",
+    "path": "HBO Max - Stuart Fails to Save the Universe/Stuart.png",
+    "bytes": 1283125,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Denise",
+    "path": "HBO Max - Stuart Fails to Save the Universe/Denise.png",
+    "bytes": 1246233,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Bert",
+    "path": "HBO Max - Stuart Fails to Save the Universe/Bert.png",
+    "bytes": 1332417,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Kripke",
+    "path": "HBO Max - Stuart Fails to Save the Universe/Kripke.png",
+    "bytes": 1171721,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Succession",
+  "title": "HBO Max - Succession",
+  "manifest": "pack - HBO Max - Succession.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Logan",
+    "path": "HBO Max - Succession/Logan.png",
+    "bytes": 459349,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Kendall",
+    "path": "HBO Max - Succession/Kendall.png",
+    "bytes": 353848,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Shiv",
+    "path": "HBO Max - Succession/Shiv.png",
+    "bytes": 361135,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Roman",
+    "path": "HBO Max - Succession/Roman.png",
+    "bytes": 391060,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Greg",
+    "path": "HBO Max - Succession/Greg.png",
+    "bytes": 356396,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tom",
+    "path": "HBO Max - Succession/Tom.png",
+    "bytes": 363941,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Connor",
+    "path": "HBO Max - Succession/Connor.png",
+    "bytes": 376483,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Superman",
+  "title": "HBO Max - Superman",
+  "manifest": "pack - HBO Max - Superman.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Superman",
+    "path": "HBO Max - Superman/Superman.png",
+    "bytes": 358091,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lois",
+    "path": "HBO Max - Superman/Lois.png",
+    "bytes": 390752,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lex",
+    "path": "HBO Max - Superman/Lex.png",
+    "bytes": 335015,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Krypto",
+    "path": "HBO Max - Superman/Krypto.png",
+    "bytes": 489050,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Clark",
+    "path": "HBO Max - Superman/Clark.png",
+    "bytes": 354869,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Hawkgirl",
+    "path": "HBO Max - Superman/Hawkgirl.png",
+    "bytes": 485660,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Mr. Terrific",
+    "path": "HBO Max - Superman/Mr. Terrific.png",
+    "bytes": 400752,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Guy Gardner",
+    "path": "HBO Max - Superman/Guy Gardner.png",
+    "bytes": 407098,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jimmy",
+    "path": "HBO Max - Superman/Jimmy.png",
+    "bytes": 373828,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "The Engineer",
+    "path": "HBO Max - Superman/The Engineer.png",
+    "bytes": 387907,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Metamorpho",
+    "path": "HBO Max - Superman/Metamorpho.png",
+    "bytes": 464658,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Superman Robot",
+    "path": "HBO Max - Superman/Superman Robot.png",
+    "bytes": 322379,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Eve",
+    "path": "HBO Max - Superman/Eve.png",
+    "bytes": 457783,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rick",
+    "path": "HBO Max - Superman/Rick.png",
+    "bytes": 420201,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Perry",
+    "path": "HBO Max - Superman/Perry.png",
+    "bytes": 423030,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Steve",
+    "path": "HBO Max - Superman/Steve.png",
+    "bytes": 437695,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cat",
+    "path": "HBO Max - Superman/Cat.png",
+    "bytes": 434561,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Task",
+  "title": "HBO Max - Task",
+  "manifest": "pack - HBO Max - Task.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Tom",
+    "path": "HBO Max - Task/Tom.png",
+    "bytes": 406455,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Robbie",
+    "path": "HBO Max - Task/Robbie.png",
+    "bytes": 394346,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Grasso",
+    "path": "HBO Max - Task/Grasso.png",
+    "bytes": 358386,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Aleah",
+    "path": "HBO Max - Task/Aleah.png",
+    "bytes": 367524,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Stover",
+    "path": "HBO Max - Task/Stover.png",
+    "bytes": 376915,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Maeve",
+    "path": "HBO Max - Task/Maeve.png",
+    "bytes": 359180,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cliff",
+    "path": "HBO Max - Task/Cliff.png",
+    "bytes": 342363,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Teen Titans Go!",
+  "title": "HBO Max - Teen Titans Go!",
+  "manifest": "pack - HBO Max - Teen Titans Go!.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Robin",
+    "path": "HBO Max - Teen Titans Go!/Robin.png",
+    "bytes": 125006,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Beast Boy",
+    "path": "HBO Max - Teen Titans Go!/Beast Boy.png",
+    "bytes": 153192,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Raven",
+    "path": "HBO Max - Teen Titans Go!/Raven.png",
+    "bytes": 130346,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cyborg",
+    "path": "HBO Max - Teen Titans Go!/Cyborg.png",
+    "bytes": 154537,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Starfire",
+    "path": "HBO Max - Teen Titans Go!/Starfire.png",
+    "bytes": 131484,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Silkie",
+    "path": "HBO Max - Teen Titans Go!/Silkie.png",
+    "bytes": 172389,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Robin Fish",
+    "path": "HBO Max - Teen Titans Go!/Robin Fish.png",
+    "bytes": 138667,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Raven Pink",
+    "path": "HBO Max - Teen Titans Go!/Raven Pink.png",
+    "bytes": 147951,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Batman",
+    "path": "HBO Max - Teen Titans Go!/Batman.png",
+    "bytes": 130409,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Amazing World of Gumball",
+  "title": "HBO Max - The Amazing World of Gumball",
+  "manifest": "pack - HBO Max - The Amazing World of Gumball.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Gumball",
+    "path": "HBO Max - The Amazing World of Gumball/Gumball.png",
+    "bytes": 160674,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Darwin",
+    "path": "HBO Max - The Amazing World of Gumball/Darwin.png",
+    "bytes": 139984,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Anais",
+    "path": "HBO Max - The Amazing World of Gumball/Anais.png",
+    "bytes": 155988,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Banana Joe",
+    "path": "HBO Max - The Amazing World of Gumball/Banana Joe.png",
+    "bytes": 238646,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Alan",
+    "path": "HBO Max - The Amazing World of Gumball/Alan.png",
+    "bytes": 226092,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tina",
+    "path": "HBO Max - The Amazing World of Gumball/Tina.png",
+    "bytes": 366110,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Big Bang Theory",
+  "title": "HBO Max - The Big Bang Theory",
+  "manifest": "pack - HBO Max - The Big Bang Theory.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Sheldon Cooper",
+    "path": "HBO Max - The Big Bang Theory/Sheldon Cooper.png",
+    "bytes": 335104,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Leonard Hofstadter",
+    "path": "HBO Max - The Big Bang Theory/Leonard Hofstadter.png",
+    "bytes": 375689,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Penny",
+    "path": "HBO Max - The Big Bang Theory/Penny.png",
+    "bytes": 427065,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rajesh Koothrappali",
+    "path": "HBO Max - The Big Bang Theory/Rajesh Koothrappali.png",
+    "bytes": 403434,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Amy Farrah Fowler",
+    "path": "HBO Max - The Big Bang Theory/Amy Farrah Fowler.png",
+    "bytes": 399743,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Howard Wolowitz",
+    "path": "HBO Max - The Big Bang Theory/Howard Wolowitz.png",
+    "bytes": 407631,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Gilded Age",
+  "title": "HBO Max - The Gilded Age",
+  "manifest": "pack - HBO Max - The Gilded Age.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Agnes",
+    "path": "HBO Max - The Gilded Age/Agnes.png",
+    "bytes": 2030912,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Bertha",
+    "path": "HBO Max - The Gilded Age/Bertha.png",
+    "bytes": 1941523,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Peggy",
+    "path": "HBO Max - The Gilded Age/Peggy.png",
+    "bytes": 2094490,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "George",
+    "path": "HBO Max - The Gilded Age/George.png",
+    "bytes": 1959095,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Marian",
+    "path": "HBO Max - The Gilded Age/Marian.png",
+    "bytes": 2096193,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Ada",
+    "path": "HBO Max - The Gilded Age/Ada.png",
+    "bytes": 1967249,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Dorothy",
+    "path": "HBO Max - The Gilded Age/Dorothy.png",
+    "bytes": 1933520,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Larry",
+    "path": "HBO Max - The Gilded Age/Larry.png",
+    "bytes": 1926108,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Kirkland",
+    "path": "HBO Max - The Gilded Age/Kirkland.png",
+    "bytes": 1977466,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Oscar",
+    "path": "HBO Max - The Gilded Age/Oscar.png",
+    "bytes": 1989576,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Elizabeth",
+    "path": "HBO Max - The Gilded Age/Elizabeth.png",
+    "bytes": 1953487,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Enid",
+    "path": "HBO Max - The Gilded Age/Enid.png",
+    "bytes": 1867841,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   },
+   {
+    "name": "Gladys",
+    "path": "HBO Max - The Gilded Age/Gladys.png",
+    "bytes": 1852034,
+    "width": 1080,
+    "height": 1080,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Last of Us",
+  "title": "HBO Max - The Last of Us",
+  "manifest": "pack - HBO Max - The Last of Us.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Joel Miller",
+    "path": "HBO Max - The Last of Us/Joel Miller.png",
+    "bytes": 524956,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ellie",
+    "path": "HBO Max - The Last of Us/Ellie.png",
+    "bytes": 449291,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Joel",
+    "path": "HBO Max - The Last of Us/Joel.png",
+    "bytes": 456154,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Abby",
+    "path": "HBO Max - The Last of Us/Abby.png",
+    "bytes": 498580,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tommy",
+    "path": "HBO Max - The Last of Us/Tommy.png",
+    "bytes": 492105,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Maria",
+    "path": "HBO Max - The Last of Us/Maria.png",
+    "bytes": 489716,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dina",
+    "path": "HBO Max - The Last of Us/Dina.png",
+    "bytes": 469470,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jesse",
+    "path": "HBO Max - The Last of Us/Jesse.png",
+    "bytes": 417253,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Gail",
+    "path": "HBO Max - The Last of Us/Gail.png",
+    "bytes": 536382,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Isaac",
+    "path": "HBO Max - The Last of Us/Isaac.png",
+    "bytes": 505378,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Daniel Durant (ASL)",
+    "path": "HBO Max - The Last of Us/Daniel Durant (ASL).png",
+    "bytes": 451302,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Leila Hanaumi (ASL)",
+    "path": "HBO Max - The Last of Us/Leila Hanaumi (ASL).png",
+    "bytes": 422851,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Pitt Season 2",
+  "title": "HBO Max - The Pitt Season 2",
+  "manifest": "pack - HBO Max - The Pitt Season 2.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Dr. Robby",
+    "path": "HBO Max - The Pitt Season 2/Dr. Robby.png",
+    "bytes": 314708,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Frank",
+    "path": "HBO Max - The Pitt Season 2/Frank.png",
+    "bytes": 306130,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dana",
+    "path": "HBO Max - The Pitt Season 2/Dana.png",
+    "bytes": 328533,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Samira",
+    "path": "HBO Max - The Pitt Season 2/Samira.png",
+    "bytes": 320416,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cassie",
+    "path": "HBO Max - The Pitt Season 2/Cassie.png",
+    "bytes": 331640,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Melissa",
+    "path": "HBO Max - The Pitt Season 2/Melissa.png",
+    "bytes": 309692,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Trinity",
+    "path": "HBO Max - The Pitt Season 2/Trinity.png",
+    "bytes": 337221,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dennis",
+    "path": "HBO Max - The Pitt Season 2/Dennis.png",
+    "bytes": 342126,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Victoria",
+    "path": "HBO Max - The Pitt Season 2/Victoria.png",
+    "bytes": 344726,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Baran",
+    "path": "HBO Max - The Pitt Season 2/Baran.png",
+    "bytes": 397044,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Powerpuff Girls",
+  "title": "HBO Max - The Powerpuff Girls",
+  "manifest": "pack - HBO Max - The Powerpuff Girls.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Blossom",
+    "path": "HBO Max - The Powerpuff Girls/Blossom.png",
+    "bytes": 163085,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bubbles",
+    "path": "HBO Max - The Powerpuff Girls/Bubbles.png",
+    "bytes": 152775,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Buttercup",
+    "path": "HBO Max - The Powerpuff Girls/Buttercup.png",
+    "bytes": 147110,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Mojo Jojo",
+    "path": "HBO Max - The Powerpuff Girls/Mojo Jojo.png",
+    "bytes": 121800,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Seduction",
+  "title": "HBO Max - The Seduction",
+  "manifest": "pack - HBO Max - The Seduction.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Isabelle",
+    "path": "HBO Max - The Seduction/Isabelle.png",
+    "bytes": 574715,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rosemonde",
+    "path": "HBO Max - The Seduction/Rosemonde.png",
+    "bytes": 558494,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Gercourt",
+    "path": "HBO Max - The Seduction/Gercourt.png",
+    "bytes": 630975,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Valmont",
+    "path": "HBO Max - The Seduction/Valmont.png",
+    "bytes": 532701,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Madame de Tourvel",
+    "path": "HBO Max - The Seduction/Madame de Tourvel.png",
+    "bytes": 521492,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Chevalier Danceny",
+    "path": "HBO Max - The Seduction/Chevalier Danceny.png",
+    "bytes": 580565,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cécile",
+    "path": "HBO Max - The Seduction/Cécile.png",
+    "bytes": 534895,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Louis",
+    "path": "HBO Max - The Seduction/Louis.png",
+    "bytes": 467877,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The Sopranos",
+  "title": "HBO Max - The Sopranos",
+  "manifest": "pack - HBO Max - The Sopranos.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Tony",
+    "path": "HBO Max - The Sopranos/Tony.png",
+    "bytes": 364708,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Christopher",
+    "path": "HBO Max - The Sopranos/Christopher.png",
+    "bytes": 346201,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Carmela",
+    "path": "HBO Max - The Sopranos/Carmela.png",
+    "bytes": 403756,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Silvio",
+    "path": "HBO Max - The Sopranos/Silvio.png",
+    "bytes": 343171,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Melfi",
+    "path": "HBO Max - The Sopranos/Melfi.png",
+    "bytes": 361608,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Big Pussy",
+    "path": "HBO Max - The Sopranos/Big Pussy.png",
+    "bytes": 338156,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Paulie",
+    "path": "HBO Max - The Sopranos/Paulie.png",
+    "bytes": 347036,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - The White Lotus",
+  "title": "HBO Max - The White Lotus",
+  "manifest": "pack - HBO Max - The White Lotus.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Tanya",
+    "path": "HBO Max - The White Lotus/Tanya.png",
+    "bytes": 413266,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Harper",
+    "path": "HBO Max - The White Lotus/Harper.png",
+    "bytes": 444589,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Dominic",
+    "path": "HBO Max - The White Lotus/Dominic.png",
+    "bytes": 412251,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Bert",
+    "path": "HBO Max - The White Lotus/Bert.png",
+    "bytes": 457909,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Albie",
+    "path": "HBO Max - The White Lotus/Albie.png",
+    "bytes": 397785,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Daphne",
+    "path": "HBO Max - The White Lotus/Daphne.png",
+    "bytes": 511149,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Ethan",
+    "path": "HBO Max - The White Lotus/Ethan.png",
+    "bytes": 394547,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Cameron",
+    "path": "HBO Max - The White Lotus/Cameron.png",
+    "bytes": 402794,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Portia",
+    "path": "HBO Max - The White Lotus/Portia.png",
+    "bytes": 477255,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Timothy Ratliff",
+    "path": "HBO Max - The White Lotus/Timothy Ratliff.png",
+    "bytes": 371690,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Victoria Ratliff",
+    "path": "HBO Max - The White Lotus/Victoria Ratliff.png",
+    "bytes": 396629,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Belinda Lindsey",
+    "path": "HBO Max - The White Lotus/Belinda Lindsey.png",
+    "bytes": 431697,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Zion Lindsey",
+    "path": "HBO Max - The White Lotus/Zion Lindsey.png",
+    "bytes": 353174,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Jaclyn Lemon",
+    "path": "HBO Max - The White Lotus/Jaclyn Lemon.png",
+    "bytes": 463091,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Laurie",
+    "path": "HBO Max - The White Lotus/Laurie.png",
+    "bytes": 413764,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Kate Bohr",
+    "path": "HBO Max - The White Lotus/Kate Bohr.png",
+    "bytes": 402403,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Rick Hatchett",
+    "path": "HBO Max - The White Lotus/Rick Hatchett.png",
+    "bytes": 446115,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Chelsea",
+    "path": "HBO Max - The White Lotus/Chelsea.png",
+    "bytes": 454879,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Mook",
+    "path": "HBO Max - The White Lotus/Mook.png",
+    "bytes": 362002,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Gaitok",
+    "path": "HBO Max - The White Lotus/Gaitok.png",
+    "bytes": 377407,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Saxon Ratliff",
+    "path": "HBO Max - The White Lotus/Saxon Ratliff.png",
+    "bytes": 366758,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Piper Ratliff",
+    "path": "HBO Max - The White Lotus/Piper Ratliff.png",
+    "bytes": 390747,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Lochlan Ratliff",
+    "path": "HBO Max - The White Lotus/Lochlan Ratliff.png",
+    "bytes": 391219,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
+  "folder": "HBO Max - Tom and Jerry",
+  "title": "HBO Max - Tom and Jerry",
+  "manifest": "pack - HBO Max - Tom and Jerry.json",
+  "platform": "HBO Max",
+  "images": [
+   {
+    "name": "Jerry",
+    "path": "HBO Max - Tom and Jerry/Jerry.png",
+    "bytes": 162915,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   },
+   {
+    "name": "Tom",
+    "path": "HBO Max - Tom and Jerry/Tom.png",
+    "bytes": 171836,
+    "width": 540,
+    "height": 540,
+    "animated": false
+   }
+  ]
+ },
+ {
   "folder": "Netflix - 1670",
   "title": "Netflix - 1670",
   "manifest": "pack - Netflix - 1670.json",

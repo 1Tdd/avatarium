@@ -32,7 +32,10 @@
    "Netflix - Minnal Murali",
    "Netflix - Peaky Blinders - The Immortal Man",
    "Netflix - The Archies",
-   "Netflix - Troll 2"
+   "Netflix - Troll 2",
+   "HBO Max - Dune - Part Two",
+   "HBO Max - Mortal Kombat II",
+   "HBO Max - Superman"
   ],
   "Animation": [
    "Apple TV - Frog and Toad",
@@ -87,7 +90,15 @@
    "Netflix - True and the Rainbow Kingdom",
    "Netflix - Vivo",
    "Netflix - Voltron Legendary Defender",
-   "Netflix - Stranger Things - Tales From '85"
+   "Netflix - Stranger Things - Tales From '85",
+   "HBO Max - Adult Swim",
+   "HBO Max - Adventure Time",
+   "HBO Max - Looney Tunes",
+   "HBO Max - Rick and Morty",
+   "HBO Max - Teen Titans Go!",
+   "HBO Max - The Amazing World of Gumball",
+   "HBO Max - The Powerpuff Girls",
+   "HBO Max - Tom and Jerry"
   ],
   "Anime": [
    "Netflix - Aggretsuko",
@@ -112,7 +123,8 @@
    "Prime Video - Archetypes",
    "Prime Video - Moods",
    "Disney Plus - Wildlife",
-   "Other - Pop Culture Animated"
+   "Other - Pop Culture Animated",
+   "HBO Max - ASL Heroes"
   ],
   "Series & TV": [
    "Disney Plus - Hulu and TV Series",
@@ -224,7 +236,30 @@
    "Netflix - Ferry - The Series",
    "Netflix - Money Trap",
    "Netflix - Sacred Games",
-   "Netflix - Sintonia"
+   "Netflix - Sintonia",
+   "HBO Max - And Just Like That",
+   "HBO Max - Crikey! It's the Irwins",
+   "HBO Max - Curb Your Enthusiasm",
+   "HBO Max - Euphoria",
+   "HBO Max - Friends",
+   "HBO Max - Game of Thrones",
+   "HBO Max - Harry Potter and the Philosopher's Stone",
+   "HBO Max - Heated Rivalry",
+   "HBO Max - House of the Dragon Season 3",
+   "HBO Max - Industry Season 4",
+   "HBO Max - IT - Welcome to Derry",
+   "HBO Max - Lanterns",
+   "HBO Max - Peacemaker",
+   "HBO Max - Stuart Fails to Save the Universe",
+   "HBO Max - Succession",
+   "HBO Max - Task",
+   "HBO Max - The Big Bang Theory",
+   "HBO Max - The Gilded Age",
+   "HBO Max - The Last of Us",
+   "HBO Max - The Pitt Season 2",
+   "HBO Max - The Seduction",
+   "HBO Max - The Sopranos",
+   "HBO Max - The White Lotus"
   ]
  }
 }

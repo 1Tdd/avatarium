@@ -1,4 +1,6 @@
 [
+  {"date": "2027-01-02", "title": "HBO Max joins the library", "text": "35 new packs and 323 avatars, from Game of Thrones, Friends and The Last of Us to Dune, Adventure Time and Rick and Morty.", "to": "/packs?platform=HBO+Max"},
+  {"date": "2027-01-02", "title": "Choose the background", "text": "28 of the HBO Max packs come in colour and in dark grey. Switch on the pack page: covers, previews and downloads follow your choice.", "to": "/packs/hbo-max-dune-part-two"},
   {"date": "2026-12-30", "title": "34 more avatars in seven Netflix packs", "text": "Classics gets the original cartoon icons, from the dinosaur to the vampire. New faces for Heartbreak High, Pokémon Concierge, Cobra Kai, The Resurrected, Sesame Street and Stranger Things too.", "to": "/packs?platform=Netflix"},
   {"date": "2026-12-30", "title": "512 sharper avatars", "text": "The same Crunchyroll and Netflix pictures, now at least three times as wide. Download your packs again to get them.", "to": "/packs?platform=Crunchyroll"},
   {"date": "2026-12-30", "title": "Browse avatar by avatar", "text": "Every picture of the library on one page, with filters for animated avatars, platform, category and picture size.", "to": "/avatars"},

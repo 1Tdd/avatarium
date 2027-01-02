@@ -16,10 +16,13 @@ test('every pack and every note appears once, the latest day first', () => {
 
 test('notes are complete and lead to pages that exist', () => {
   const routes = fs.readFileSync('src/main.tsx', 'utf8');
+  const packs = new Set(JSON.parse(fs.readFileSync('public/data/catalog.json', 'utf8')).packs.map(p => p.id));
   for (const n of notes) {
     assert.match(n.date, /^\d{4}-\d\d-\d\d$/);
     assert.ok(n.title && n.text.endsWith('.'), n.title);
-    if (n.to) assert.ok(routes.includes(`path="${n.to.slice(1).split('?')[0]}"`), n.to);
+    const pack = /^\/packs\/([\w-]+)$/.exec(n.to ?? '');
+    if (pack) assert.ok(packs.has(pack[1]), n.to);
+    else if (n.to) assert.ok(routes.includes(`path="${n.to.slice(1).split('?')[0]}"`), n.to);
   }
   assert.equal(new Set(notes.map(n => n.date + n.title)).size, notes.length);
 });

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://avatars.italianodoc.eu"><img src="public/og-image.png" alt="Avatarium: 326 packs, 7,301 avatars" width="720"></a>
+  <a href="https://avatars.italianodoc.eu"><img src="public/og-image.png" alt="Avatarium: 361 packs, 7,624 avatars" width="720"></a>
 </p>
 
 <h1 align="center">Avatarium</h1>
@@ -17,7 +17,7 @@
 
 ## What you get
 
-- **326 packs, 7,301 avatars**, 1,670 of them animated, from twelve platforms: Netflix, Crunchyroll, Prime Video, Disney Plus, Apple TV, PlayStation, Steam, Rockstar Games and more.
+- **361 packs, 7,624 avatars**, 1,670 of them animated, from thirteen platforms: Netflix, Crunchyroll, Prime Video, Disney Plus, HBO Max, Apple TV, PlayStation, Steam, Rockstar Games and more.
 - **Search by character, from any page.** Press `/` or `Ctrl K`, type a name and jump straight to that picture, whichever pack it is in. Spelling, hyphens and other known titles are forgiven.
 - **Take only what you want.** Collect packs in a selection and download them as one ZIP, already laid out the way your Jellyfin app expects. Or copy the whole library to your pCloud in one step.
 - **Browse pack by pack or face by face.** Filter single avatars by platform, category, picture size or animation.
