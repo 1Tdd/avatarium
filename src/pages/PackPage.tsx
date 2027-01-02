@@ -2,7 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {Link, useParams, useSearchParams} from 'react-router-dom';
 import type {PackDetail} from '../types';
 import {useLibrary, useResource} from '../lib/data';
-import {packZip, formatBytes, formatCount, avatarCount} from '../lib/pcloud';
+import {packZip, thumbUrl, formatBytes, formatCount, avatarCount} from '../lib/pcloud';
 import {Thumbnail, Lightbox} from '../components/Media';
 import {PackCard, SelectButton, formatLabel} from '../components/PackCard';
 import {Icon} from '../components/Icon';
@@ -12,6 +12,8 @@ import {ManifestButton, ZipButton} from '../components/DownloadButton';
 import {ShareButton} from '../components/ShareButton';
 import {relatedPacks} from '../lib/related';
 import {packsForSets} from '../lib/sets';
+import {BackgroundSwitch} from '../components/BackgroundSwitch';
+import {background, detailOn, sameAvatar, useBackground} from '../lib/background';
 
 const PAGE_SIZE = 60;
 
@@ -64,7 +66,9 @@ function PackNotFound({id}: {id: string}) {
 function PackContent({id}: {id: string}) {
   const {catalog, config} = useLibrary();
   const summary = catalog.packs.find(p => p.id === id)!;
-  const {data: p, error, retry} = useResource<PackDetail>(`/data/packs/${id}.json`);
+  const {data, error, retry} = useResource<PackDetail>(`/data/packs/${id}.json`);
+  const on = useBackground();
+  const p = useMemo(() => data && detailOn(data, on), [data, on]);
   const [selected, setSelected] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [onlyAnimated, setOnlyAnimated] = useState(false);
@@ -75,8 +79,10 @@ function PackContent({id}: {id: string}) {
   // A link from the character search opens straight on that avatar.
   useEffect(() => {
     if (!p || !wanted) return;
-    const index = p.images.findIndex(x => x.id === wanted);
+    const index = p.images.findIndex(x => [x.id, x.dark, x.base].includes(wanted));
     if (index >= 0) {
+      // The link names one picture: show it on the background it was shared with.
+      if (p.images[index].id !== wanted) background.set(on === 'dark' ? 'colour' : 'dark');
       setQuery('');
       setOnlyAnimated(false);
       setLimit(n => Math.max(n, index + 1));
@@ -99,6 +105,8 @@ function PackContent({id}: {id: string}) {
   }, [p, index, query, onlyAnimated]);
   const shown = filtered.slice(0, limit);
   const canMakeSet = useMemo(() => !!p && packsForSets([summary], new Map([[p.id, p.images.map(x => ({pack: p.id, id: x.id, name: x.name, animated: x.animated, px: 0}))]]), 2).length > 0, [p, summary]);
+  // The pictures in view are fetched as soon as the pointer reaches the switch, so the change is immediate.
+  const fetchAhead = () => shown.slice(0, 30).forEach(a => { if (a.dark ?? a.base) new Image().src = thumbUrl(config, {id: (a.dark ?? a.base)!}, 240); });
   const mixed = summary.animated > 0 && summary.animated < summary.count;
 
   return (
@@ -113,7 +121,7 @@ function PackContent({id}: {id: string}) {
 
       <header className="pack-hero">
         <div className="pack-hero-art" aria-hidden="true">
-          {summary.preview.slice(0, 3).map(a => <Thumbnail key={a.id} avatar={a} size={240} eager alt="" />)}
+          {summary.preview.slice(0, 3).map(a => <Thumbnail key={sameAvatar(a)} avatar={a} size={240} eager alt="" />)}
         </div>
         <div className="pack-hero-copy">
           <p className="eyebrow">{summary.platform} · {summary.universe}</p>
@@ -123,6 +131,7 @@ function PackContent({id}: {id: string}) {
             <li>{formatLabel(summary)}</li>
             <li>{formatBytes(summary.bytes)}</li>
           </ul>
+          {summary.dark ? <BackgroundSwitch onAhead={fetchAhead} /> : null}
           <div className="actions">
             {config.downloadsEnabled ? (
               <ZipButton url={packZip(config, summary)} guide="/guide?path=selected&step=3">
@@ -169,7 +178,7 @@ function PackContent({id}: {id: string}) {
 
           <ul className="avatar-grid">
             {shown.map((a, i) => (
-              <li className="avatar" key={a.id}>
+              <li className="avatar" key={sameAvatar(a)}>
                 <div className="avatar-tile">
                   <div className="avatar-face">
                     <button className="avatar-button" onClick={() => setSelected(i)} aria-label={`Preview ${a.name}${a.animated ? ', animated' : ''}`}>

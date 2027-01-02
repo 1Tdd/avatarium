@@ -9,6 +9,8 @@ rows=json.loads((ROOT/'audit/label-provenance.json').read_text('utf8'))
 provenance={(r['pack'],r['nome_nuovo']):r['metodo'] for r in rows}
 categories=json.loads((ROOT/'scripts/categories.json').read_text('utf8'))
 CATEGORY={folder:name for name,folders in categories['packs'].items() for folder in folders}
+# The same pictures on a dark background: "Dark versions/<folder> (Dark)" with its own manifest. They belong to their pack and are not counted twice.
+DARK='Dark versions';dark_files={f['name']:f for f in files[DARK]['contents']} if DARK in files else {}
 out=ROOT/'public/data';(out/'packs').mkdir(parents=True,exist_ok=True)
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 pack_summaries=[];search=[];all_images=[]
@@ -19,7 +21,7 @@ for p in source:
  universe=CATEGORY.get(folder) or categories['platforms'].get(p['platform'])
  assert universe,f'{folder}: add it to a category in scripts/categories.json'
  franchises=[]
- if title not in ['General','Other','PS One Classics','PS2 Classics','Adults','Animated Avatars','Pop Culture Animated','Disney Collection','Disney TV and Junior','Wildlife','20th Century','Marvel','Pixar','Star Wars','Rockstar Icons','Classics']:
+ if title not in ['General','Other','PS One Classics','PS2 Classics','Adults','Animated Avatars','Pop Culture Animated','Disney Collection','Disney TV and Junior','Wildlife','20th Century','Marvel','Pixar','Star Wars','Rockstar Icons','Classics','Adult Swim','ASL Heroes']:
   franchise=re.sub(r' (Season \d+|S\d+.*|II|III|IV)$','',title);franchises.append(franchise)
  for x in p['images']:
   # Names are shown exactly as they are in the library: fix a wrong one on pCloud, never here.
@@ -35,8 +37,16 @@ for p in source:
   search.append(dict(pack=pid,id=item['id'],name=name,animated=x['animated'],px=min(x['width'],x['height'])))
  # Refresh source-backed search labels without changing filenames.
  summary=dict(id=pid,title=title,folder=folder,folderId=rf['folderid'],added=email.utils.parsedate_to_datetime(rf['created']).date().isoformat(),platform=p['platform'],universe=universe,franchises=sorted(set(franchises)),count=len(images),animated=sum(x['animated'] for x in images),bytes=sum(x['bytes'] for x in images),manifest=p['manifest'],manifestId=files[p['manifest']]['fileid'],manifestBytes=files[p['manifest']]['size'],preview=images[:3])
+ dark_images=None;df=dark_files.pop(f'{folder} (Dark)',None)
+ if df:
+  manifest=dark_files.pop(f'pack - {folder} (Dark).json');dfiles={f['name']:f for f in df['contents']};dark_images=[]
+  for item,entry in zip(images,search[-len(images):]):
+   f=dfiles[item['path'].split('/',1)[1]];assert (f['width'],f['height'])==(item['width'],item['height']),f['name']
+   dark_images.append({**item,'id':str(f['fileid']),'path':f"{DARK}/{df['name']}/{f['name']}",'bytes':f['size'],'base':item['id']});item['dark']=entry['dark']=str(f['fileid'])
+  summary['dark']=dict(folder=df['name'],folderId=df['folderid'],bytes=sum(x['bytes'] for x in dark_images),manifest=manifest['name'],manifestId=manifest['fileid'],manifestBytes=manifest['size'],preview=dark_images[:3])
  pack_summaries.append(summary)
- (out/'packs'/f'{pid}.json').write_text(json.dumps(dict(**summary,images=images),ensure_ascii=False,separators=(',',':')),encoding='utf8')
+ (out/'packs'/f'{pid}.json').write_text(json.dumps(dict(**summary,images=images,**(dict(darkImages=dark_images) if dark_images else {})),ensure_ascii=False,separators=(',',':')),encoding='utf8')
+assert not dark_files,f'Dark versions without a pack: {list(dark_files)}'
 assert len(pack_summaries)==len(source) and len({x['id'] for x in all_images})==len(all_images)
 summary=dict(version=TODAY.strftime('%Y.%m.%d'),auditedAt=TODAY.isoformat(),packCount=len(pack_summaries),imageCount=len(all_images),animatedCount=sum(x['animated'] for x in all_images),imageBytes=sum(x['bytes'] for x in all_images),rootFolderId=remote['folderid'],globalManifestId=files['avatarium-all-avatars.json']['fileid'],globalManifestBytes=files['avatarium-all-avatars.json']['size'],packs=pack_summaries)
 # A renamed pack gets a new address: drop the page data of the old one (and add the old address to public/_redirects).

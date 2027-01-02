@@ -7,6 +7,7 @@ import {useLibrary, useArchiveBytes} from '../lib/data';
 import {useSelection} from '../lib/selection';
 import {selectionZip, manifestsZip, manifestsZipFor, formatBytes, formatCount, avatarCount, SELECTION_ZIP_LIMIT} from '../lib/pcloud';
 import {Thumbnail} from '../components/Media';
+import {BackgroundSwitch} from '../components/BackgroundSwitch';
 import {Icon} from '../components/Icon';
 import {LibraryButton, ManifestButton, ZipButton} from '../components/DownloadButton';
 import {MyPack} from '../components/MyPack';
@@ -171,6 +172,7 @@ export default function Selection() {
             <div><dt>Avatars</dt><dd>{formatCount(avatars)}</dd></div>
             <div><dt>Approx. size</dt><dd>{formatBytes(all && archiveBytes ? archiveBytes : bytes)}</dd></div>
           </dl>
+          {!all && packs.some(p => p.dark) ? <BackgroundSwitch /> : null}
           {!config.downloadsEnabled ? (
             <button className="button block" disabled>Downloads unavailable</button>
           ) : all ? (

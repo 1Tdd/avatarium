@@ -5,6 +5,7 @@ import {readFileSync, appendFileSync, writeFileSync} from 'node:fs';
 
 const config = JSON.parse(readFileSync('public/site-config.json', 'utf8'));
 const catalog = JSON.parse(readFileSync('public/data/catalog.json', 'utf8'));
+const DARK = 'Dark versions';
 const failures = [];
 const warnings = [];
 const passed = [];
@@ -67,10 +68,17 @@ await check('Website pack page and cover', async () => {
 await check('Shared pCloud folder', async () => {
   const data = await (await pcloud('showpublink', {})).json();
   must(data.result === 0, `pCloud answered "${data.error ?? data.result}"`);
-  const folders = data.metadata.contents.filter(x => x.isfolder).length;
+  const inside = data.metadata.contents.filter(x => x.isfolder);
+  const folders = inside.filter(x => x.name !== DARK).length;
   must(folders >= catalog.packCount, `it holds ${folders} pack folders, the website lists ${catalog.packCount}`);
   if (folders > catalog.packCount) warnings.push(`pCloud holds ${folders} pack folders, the website lists ${catalog.packCount}: new packs are waiting to be added to the website.`);
-  return `${folders} pack folders`;
+  // The dark versions sit together in one folder and are not packs of their own.
+  const dark = inside.find(x => x.name === DARK)?.contents.filter(x => x.isfolder).map(x => x.name) ?? [];
+  const listed = catalog.packs.filter(p => p.dark).map(p => p.dark.folder);
+  const lost = listed.filter(x => !dark.includes(x));
+  must(!lost.length, `dark versions are missing: ${lost.join(', ')}`);
+  if (dark.length > listed.length) warnings.push(`pCloud holds ${dark.length} dark versions, the website lists ${listed.length}: new ones are waiting to be added to the website.`);
+  return `${folders} pack folders, ${dark.length} dark versions`;
 });
 
 await check('Thumbnails', async () => {

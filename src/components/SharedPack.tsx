@@ -6,6 +6,7 @@ import {myPack, useMyPack, MAX_PICKS} from '../lib/mypack';
 import type {MyPack} from '../lib/mypack';
 import {decodeAvatars} from '../lib/share';
 import {Thumbnail} from './Media';
+import {allEntries} from '../lib/background';
 import {Icon} from './Icon';
 
 const FACES = 12;
@@ -17,7 +18,7 @@ export function SharedPack({value, onReplaced, onDone}: {value: string; onReplac
   const mine = useMyPack();
   const sent = useMemo(() => {
     if (!data) return [];
-    const known = new Map(data.map(x => [x.id, x]));
+    const known = new Map(allEntries(data).map(x => [x.id, x]));
     return decodeAvatars(value, MAX_PICKS).map(id => known.get(id)).filter((x): x is SearchEntry => !!x);
   }, [data, value]);
   const have = new Set(mine.avatars.map(x => x.id));

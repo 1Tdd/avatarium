@@ -5,6 +5,7 @@ import {loadJson, useLibrary} from '../lib/data';
 import {useSelection} from '../lib/selection';
 import {profiles, useProfiles, MAX_PROFILES} from '../lib/profiles';
 import {Thumbnail} from '../components/Media';
+import {entriesOn, useBackground} from '../lib/background';
 import {Icon} from '../components/Icon';
 import {SetMaker} from '../components/SetMaker';
 import {buildIndex, search} from '../lib/search';
@@ -17,7 +18,9 @@ export default function Preview() {
   const {catalog} = useLibrary();
   const selection = useSelection();
   const list = useProfiles();
-  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const [entries, setIndex] = useState<SearchEntry[] | null>(null);
+  const on = useBackground();
+  const index = useMemo(() => entries && entriesOn(entries, on), [entries, on]);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');

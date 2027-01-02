@@ -7,6 +7,8 @@ import {formatCount, avatarCount} from '../lib/pcloud';
 import {buildIndex, search} from '../lib/search';
 import {PackCard} from '../components/PackCard';
 import {Thumbnail} from '../components/Media';
+import {BackgroundSwitch} from '../components/BackgroundSwitch';
+import {entriesOn, useBackground} from '../lib/background';
 import {Icon} from '../components/Icon';
 import {PickButton} from '../components/PickButton';
 import {Pagination} from '../components/Pagination';
@@ -41,7 +43,9 @@ export default function Catalog() {
   const {catalog} = useLibrary();
   const selection = useSelection();
   const [params, setParams] = useSearchParams();
-  const [searchIndex, setSearchIndex] = useState<SearchEntry[] | null>(null);
+  const [allEntries, setSearchIndex] = useState<SearchEntry[] | null>(null);
+  const on = useBackground();
+  const searchIndex = useMemo(() => allEntries && entriesOn(allEntries, on), [allEntries, on]);
   const [searchError, setSearchError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -202,6 +206,7 @@ export default function Catalog() {
             {searching ? 'Searching all characters…' : (<><strong>{result.length}</strong> {result.length === 1 ? 'pack' : 'packs'} · {avatarCount(avatars)}</>)}
           </p>
           <div className="toolbar-selects">
+            {platforms.length && result.some(p => p.dark) ? <BackgroundSwitch /> : null}
             <button className={'button small filters-toggle ' + (fieldFilters ? 'selected' : 'ghost')} aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={() => setFiltersOpen(v => !v)}>
               <Icon name="filter" size={16} /> Filters{fieldFilters ? ` (${fieldFilters})` : ''}
             </button>

@@ -991,3 +991,24 @@ body:has(.pick-bar) .site-footer { padding-bottom: 76px; }
 @media (max-width: 900px) {
   .way-grid, .way-section { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Colour or dark background, for the avatars that come on both. */
+.background-switch { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.background-switch legend { float: left; padding: 0; color: var(--muted); font-size: 14px; }
+.background-switch > div { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.background-switch label { position: relative; cursor: pointer; }
+.background-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.background-switch label > span { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px 0 9px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 600; transition: background .15s, color .15s; }
+.background-switch label:hover > span { color: var(--text); }
+.background-switch input:checked + span { background: var(--surface-3); color: var(--text); }
+.background-switch input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
+.swatch { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff2e; }
+.swatch.is-colour { background: conic-gradient(from 200deg, #6a4fa8, #3f78b8, #3f8f86, #b07a3e, #b04a4a, #6a4fa8); }
+.swatch.is-dark { background: linear-gradient(#3a3c41, #1b1c1f); }
+.pack-hero-copy .background-switch { margin-bottom: 20px; }
+.lightbox .background-switch { justify-content: center; margin-bottom: 18px; }
+.summary-card .background-switch { justify-content: space-between; margin-bottom: 16px; }
+.toolbar-selects .background-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.thumbnail.is-loading, .thumbnail.is-loaded { background-size: cover; background-position: center; }
+@media (pointer: coarse) { .background-switch label > span { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .background-switch label > span { transition: none; } }

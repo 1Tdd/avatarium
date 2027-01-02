@@ -7,6 +7,8 @@ import {buildIndex, search} from '../lib/search';
 import {formatCount} from '../lib/pcloud';
 import {myPack, useMyPack, MAX_PICKS} from '../lib/mypack';
 import {Lightbox, Thumbnail} from '../components/Media';
+import {BackgroundSwitch} from '../components/BackgroundSwitch';
+import {allImages, entriesOn, sameAvatar, useBackground} from '../lib/background';
 import {Icon} from '../components/Icon';
 import {Pagination} from '../components/Pagination';
 import {PickButton} from '../components/PickButton';
@@ -23,7 +25,9 @@ const SORTS = [
 /** Every avatar of the library, one by one instead of pack by pack. */
 export default function Avatars() {
   const {catalog} = useLibrary();
-  const {data: entries, error, retry} = useResource<SearchEntry[]>('/data/search.json');
+  const {data, error, retry} = useResource<SearchEntry[]>('/data/search.json');
+  const on = useBackground();
+  const entries = useMemo(() => data && entriesOn(data, on), [data, on]);
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
@@ -124,7 +128,7 @@ export default function Avatars() {
     const near = [open, open + 1, open - 1].map(i => visible[(i + visible.length) % visible.length].pack);
     for (const id of new Set(near)) {
       loadJson<PackDetail>(`/data/packs/${id}.json`)
-        .then(p => active && setDetails(known => (known.has(p.images[0]?.id) ? known : new Map([...known, ...p.images.map(a => [a.id, a] as const)]))))
+        .then(p => active && setDetails(known => (known.has(p.images[0]?.id) ? known : new Map([...known, ...allImages(p).map(a => [a.id, a] as const)]))))
         .catch(() => {});
     }
     return () => {
@@ -170,6 +174,7 @@ export default function Avatars() {
         <div className="results-toolbar">
           <p role="status" aria-live="polite">{entries ? <><strong>{formatCount(result.length)}</strong> {result.length === 1 ? 'avatar' : 'avatars'}</> : error ? '' : 'Loading the avatars…'}</p>
           <div className="toolbar-selects">
+            {platforms.length && result.some(x => x.dark) ? <BackgroundSwitch /> : null}
             <button className={'chip' + (animated ? ' is-active' : '')} aria-pressed={animated} onClick={() => update('format', animated ? '' : 'animated')}>
               <Icon name="play" size={12} /> Animated
             </button>
@@ -248,7 +253,7 @@ export default function Avatars() {
       ) : (
         <ul className="avatar-grid">
           {visible.map((x, i) => (
-            <li className="avatar" key={x.id}>
+            <li className="avatar" key={sameAvatar(x)}>
               <div className="avatar-tile">
                 <div className="avatar-face">
                   <button className="avatar-button" onClick={() => setOpen(i)} aria-label={`Preview ${x.name}, from ${packs.get(x.pack)!.title}${x.animated ? ', animated' : ''}`}>

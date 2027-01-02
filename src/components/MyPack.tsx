@@ -11,6 +11,7 @@ import {fetchPictures, formatBytes, formatCount} from '../lib/pcloud';
 import {encodeAvatars} from '../lib/share';
 import {useShare} from '../lib/useShare';
 import {Thumbnail} from './Media';
+import {allImages} from '../lib/background';
 import {Icon} from './Icon';
 
 const LIST_PREVIEW = 24;
@@ -35,7 +36,7 @@ export function MyPack({onEmptied}: {onEmptied: (before: Saved) => void}) {
     Promise.all(sources.split('|').filter(id => known.has(id)).map(id => loadJson<PackDetail>(`/data/packs/${id}.json`)))
       .then(packs => {
         if (!active) return;
-        const found = new Map(packs.flatMap(p => p.images.map(a => [a.id, a] as const)));
+        const found = new Map(packs.flatMap(p => allImages(p).map(a => [a.id, a] as const)));
         const lost = avatars.filter(x => !found.has(x.id)).map(x => x.id);
         if (lost.length) {
           setGone(n => n + lost.length);

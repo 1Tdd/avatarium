@@ -9,6 +9,7 @@ import {buildIndex} from '../lib/search';
 import {Icon} from './Icon';
 import type {IconName} from './Icon';
 import {Thumbnail} from './Media';
+import {entriesOn, useBackground} from '../lib/background';
 
 const EXAMPLES = ['Joker', 'Eren', 'Eleven', 'Kratos', 'Stewie', 'Wednesday'];
 
@@ -53,7 +54,8 @@ export const QuickSearch = forwardRef<QuickSearchHandle>(function QuickSearch(_,
     };
   }, [used, entries]);
 
-  const index = useMemo(() => (used ? buildIndex(catalog.packs, entries ?? []) : null), [used, catalog, entries]);
+  const on = useBackground();
+  const index = useMemo(() => (used ? buildIndex(catalog.packs, entriesOn(entries ?? [], on)) : null), [used, catalog, entries, on]);
   const found = useMemo(() => (index && wanted ? quickSearch(index, catalog.packs, wanted) : null), [index, catalog, wanted]);
   const titles = useMemo(() => new Map(catalog.packs.map(p => [p.id, /^(General|Other|Classics)$/.test(p.title) ? p.platform : p.title])), [catalog]);
   const everything = `/packs?q=${encodeURIComponent(query.trim())}`;

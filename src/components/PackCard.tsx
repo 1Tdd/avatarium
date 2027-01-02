@@ -4,6 +4,7 @@ import {useSelection} from '../lib/selection';
 import {formatCount, avatarCount} from '../lib/pcloud';
 import {Thumbnail} from './Media';
 import {Icon} from './Icon';
+import {sameAvatar} from '../lib/background';
 
 export function formatLabel(p: Pack) {
   return !p.animated ? 'Static' : p.animated === p.count ? 'Animated' : 'Static & animated';
@@ -41,7 +42,7 @@ export function PackCard({pack, matches}: {pack: Pack; matches?: string[]}) {
         {/* A pack of one or two pictures fills the rest of its cover with their own colours. */}
         {faces.length && faces.length < 3 ? <span className="cover-glow"><Thumbnail avatar={faces[0]} size={240} alt="" /></span> : null}
         {faces.map(a => (
-          <Thumbnail key={a.id} avatar={a} size={240} alt="" />
+          <Thumbnail key={sameAvatar(a)} avatar={a} size={240} alt="" />
         ))}
         {pack.animated ? (
           <span className="badge badge-animated">

@@ -8,6 +8,8 @@ import {useShare} from '../lib/useShare';
 import {useSwipe} from '../lib/useSwipe';
 import {Icon} from './Icon';
 import {PickButton} from './PickButton';
+import {BackgroundSwitch} from './BackgroundSwitch';
+import {hasBackgrounds, sameAvatar} from '../lib/background';
 
 type Status = 'loading' | 'loaded' | 'failed';
 
@@ -35,13 +37,23 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
   const [status, setStatus] = useState<Status>('loading');
   const [attempt, setAttempt] = useState(0);
   const [local, setLocal] = useState(true);
+  // Changing background: the earlier picture stays underneath until the new one has faded in.
+  const last = useRef('');
+  const [under, setUnder] = useState('');
   const cover = local && size <= COVER_SIZE && covers(catalog).has(avatar.id);
 
   useEffect(() => {
     setAttempt(0);
     setLocal(true);
+    setUnder(last.current);
     setStatus(img.current?.complete && img.current.naturalWidth ? 'loaded' : 'loading');
   }, [avatar.id, size]);
+
+  useEffect(() => {
+    if (!under || status !== 'loaded') return;
+    const timer = setTimeout(() => setUnder(''), 500);
+    return () => clearTimeout(timer);
+  }, [under, status]);
 
   useEffect(() => {
     if (status !== 'failed') return;
@@ -59,7 +71,7 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
 
   const src = cover ? `/covers/${avatar.id}.webp` : thumbUrl(config, avatar, size) + (attempt ? `&retry=${attempt}` : '');
   return (
-    <div className={`thumbnail is-${status}`}>
+    <div className={`thumbnail is-${status}`} style={under && status !== 'failed' ? {backgroundImage: `url("${under}")`} : undefined}>
       {status === 'failed' ? (
         <span className="media-error" role={retry ? undefined : 'img'} aria-label={retry ? undefined : `${alt || avatar.name}: preview unavailable`} title="The preview could not be loaded from pCloud">
           <Icon name="cloud" />
@@ -80,7 +92,7 @@ export function Thumbnail({avatar, eager = false, size = 320, alt, retry = false
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           draggable={false}
-          onLoad={() => setStatus('loaded')}
+          onLoad={() => { last.current = src; setStatus('loaded'); }}
           onError={() => (cover ? setLocal(false) : setStatus('failed'))}
         />
       )}
@@ -250,7 +262,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId: ofAll}: {ava
           {url ? (
             <img className="playing-image" src={url} alt={`${avatar.name}, animated preview`} onError={() => { stop(); setError('This browser could not display the animation.'); }} />
           ) : (
-            <Thumbnail key={avatar.id} avatar={avatar} size={PREVIEW_SIZE} eager retry />
+            <Thumbnail key={sameAvatar(avatar)} avatar={avatar} size={PREVIEW_SIZE} eager retry />
           )}
         </div>
         {many ? (
@@ -268,6 +280,7 @@ export function Lightbox({avatars, index, onIndex, onClose, packId: ofAll}: {ava
         {avatar.pack ? <p className="small"><Link className="text-link" to={`/packs/${avatar.pack}`} replace>{packTitle} <Icon name="arrow" size={16} /></Link></p> : null}
         {avatar.provisional ? <p className="small muted">Descriptive label — the character identity is not confirmed.</p> : null}
       </div>
+      {hasBackgrounds(avatar) ? <BackgroundSwitch /> : null}
       <div className="lightbox-controls">
         {avatar.animated && config.previewsEnabled ? (
           <button className="button" disabled={busy || !known} onClick={url ? stop : play}>

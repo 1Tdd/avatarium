@@ -10,7 +10,7 @@ SIZE = 240  # the size the site asks pCloud for today, so the pictures look the 
 
 catalog = json.loads((ROOT / 'public/data/catalog.json').read_text('utf8'))
 config = json.loads((ROOT / 'public/site-config.json').read_text('utf8'))
-wanted = {a['id'] for p in catalog['packs'] for a in p['preview']}
+wanted = {a['id'] for p in catalog['packs'] for a in p['preview'] + p.get('dark', {}).get('preview', [])}
 OUT.mkdir(exist_ok=True)
 
 

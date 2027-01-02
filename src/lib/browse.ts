@@ -24,7 +24,7 @@ export function mixed(entries: SearchEntry[], seed: string) {
   const packs = new Map<string, {entry: SearchEntry; order: number}[]>();
   for (const entry of entries) {
     const list = packs.get(entry.pack) ?? [];
-    list.push({entry, order: hash(seed + entry.id)});
+    list.push({entry, order: hash(seed + (entry.base ?? entry.id))});
     packs.set(entry.pack, list);
   }
   const rows: {entry: SearchEntry; round: number; order: number}[] = [];
